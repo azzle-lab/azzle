@@ -68,7 +68,7 @@ export async function handleX402Proxy(req, res, serviceName) {
   // Opt-in: CDP_API_KEY_ID + CDP_API_KEY_SECRET switch settlement to the Coinbase CDP facilitator.
   // Without them this function behaves exactly as before (Bankr x402 Cloud proxy).
   if (isCdpEnabled()) {
-    const { handleX402Cdp } = await import("./x402-cdp.js");
+    const { handleX402Cdp } = await import("./x402-cdp.bundle.cjs");
     await handleX402Cdp(req, res, serviceName);
     return;
   }
