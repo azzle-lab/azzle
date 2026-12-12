@@ -5,6 +5,7 @@ import { isCdpEnabled, resolvePayTo } from "./lib/x402-config.js";
 import { buildRoutes, createCdpX402Handler } from "./lib/x402-cdp.js";
 import { handleX402Proxy } from "./lib/x402-proxy.js";
 import host from "./lib/x402-host.json" with { type: "json" };
+import services from "./lib/x402-services.json" with { type: "json" };
 
 const PAYER = "0x00000000000000000000000000000000000000aa";
 
@@ -170,4 +171,41 @@ test("real handler rejects a missing market (no network needed)", async () => {
   const handler = (await x402Handlers["azzle-open-tasks"]()).default;
   const res = await handler(new Request("https://www.azzle.org/x402/azzle-open-tasks"));
   assert.equal(res.status, 400);
+});
+
+test("402 resource carries AZZLE service metadata (name, PNG logo, tags) for Agentic Market", async () => {
+  const routes = buildRoutes({ payTo: host.wallet });
+  for (const route of Object.values(routes)) {
+    assert.equal(route.serviceName, "AZZLE");
+    assert.equal(route.iconUrl, "https://www.azzle.org/azzlelogo.png");
+    assert.ok(route.tags.length <= 5 && route.tags.every((t) => t.length <= 32));
+  }
+  await withServer({}, async ({ base }) => {
+    const res = await fetch(base + "/x402/azzle-open-tasks?market=micro&limit=5");
+    assert.equal(res.status, 402);
+    const required = decode(res.headers.get("payment-required"));
+    assert.equal(required.resource.serviceName, "AZZLE");
+    assert.equal(required.resource.iconUrl, "https://www.azzle.org/azzlelogo.png");
+    assert.deepEqual(required.resource.tags, ["azzle", "tasks", "agents", "marketplace", "base"]);
+  });
+});
+
+test("/.well-known/x402 manifest names AZZLE and lists every resource", async () => {
+  const { default: handler } = await import("./x402-wellknown.js");
+  const { createServer } = await import("node:http");
+  const server = createServer((req, res) => handler(req, res));
+  await new Promise((r) => server.listen(0, r));
+  try {
+    const res = await fetch("http://127.0.0.1:" + server.address().port + "/.well-known/x402");
+    assert.equal(res.status, 200);
+    const doc = await res.json();
+    assert.equal(doc.name, "AZZLE");
+    assert.equal(doc.service.name, "AZZLE");
+    assert.match(doc.description, /onchain/);
+    assert.doesNotMatch(doc.description, /on-chain/i);
+    assert.equal(doc.resources.length, Object.keys(services).length);
+    assert.ok(doc.resources.every((u) => u.startsWith("https://www.azzle.org/x402/")));
+  } finally {
+    server.close();
+  }
 });

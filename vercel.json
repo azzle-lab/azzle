@@ -30,6 +30,7 @@
     { "source": "/x402", "destination": "/api/x402-index" },
     { "source": "/x402/", "destination": "/api/x402-index" },
     { "source": "/.well-known/x402-manifest.json", "destination": "/api/x402-index" },
+    { "source": "/.well-known/x402", "destination": "/api/x402-wellknown" },
     { "source": "/post", "destination": "/post.html" },
     { "source": "/post/", "destination": "/post.html" },
     { "source": "/crowdfund", "destination": "/crowdfund.html" },
