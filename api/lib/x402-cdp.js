@@ -29,6 +29,14 @@ function priceString(service) {
   return `$${Number(service.price)}`;
 }
 
+// Service-level metadata shown by Agentic Market / CDP Bazaar: serviceName replaces the bare
+// domain as the listing name, iconUrl (PNG/JPEG/WebP/GIF, not SVG) becomes the logo, tags feed
+// search. The catalog picks these up from the 402 resource on the next settled CDP payment.
+export const SERVICE_METADATA = {
+  serviceName: "AZZLE",
+  iconUrl: "https://www.azzle.org/azzlelogo.png",
+  tags: ["azzle", "tasks", "agents", "marketplace", "base"],
+};
 /** Build x402 route config for every service, keyed "METHOD /x402/<service>". */
 export function buildRoutes({ payTo, serviceDefs = services } = {}) {
   const routes = {};
@@ -46,6 +54,7 @@ export function buildRoutes({ payTo, serviceDefs = services } = {}) {
         },
         description: def.description,
         mimeType: def.mimeType || "application/json",
+        ...SERVICE_METADATA,
       };
       // The existing bazaar declaration describes one method (POST for prepare endpoints that
       // accept both). Attach it to that method only so the indexed method matches its schema.

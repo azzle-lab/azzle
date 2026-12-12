@@ -3415,6 +3415,7 @@ var x402_cdp_exports = {};
 __export(x402_cdp_exports, {
   BASE_MAINNET: () => BASE_MAINNET,
   CDP_FACILITATOR_URL: () => CDP_FACILITATOR_URL,
+  SERVICE_METADATA: () => SERVICE_METADATA,
   buildRoutes: () => buildRoutes,
   createCdpFacilitator: () => createCdpFacilitator,
   createCdpX402Handler: () => createCdpX402Handler,
@@ -29245,6 +29246,11 @@ var BASE_MAINNET = "eip155:8453";
 function priceString(service) {
   return `$${Number(service.price)}`;
 }
+var SERVICE_METADATA = {
+  serviceName: "AZZLE",
+  iconUrl: "https://www.azzle.org/azzlelogo.png",
+  tags: ["azzle", "tasks", "agents", "marketplace", "base"]
+};
 function buildRoutes({ payTo, serviceDefs = x402_services_default } = {}) {
   const routes = {};
   for (const [name, def] of Object.entries(serviceDefs)) {
@@ -29260,7 +29266,8 @@ function buildRoutes({ payTo, serviceDefs = x402_services_default } = {}) {
           maxTimeoutSeconds: 60
         },
         description: def.description,
-        mimeType: def.mimeType || "application/json"
+        mimeType: def.mimeType || "application/json",
+        ...SERVICE_METADATA
       };
       if (bazaar && method.toUpperCase() === bazaarMethod) route.extensions = { bazaar };
       routes[`${method.toUpperCase()} /x402/${name}`] = route;
@@ -29495,6 +29502,7 @@ async function handleX402Cdp(req, res, serviceName) {
 0 && (module.exports = {
   BASE_MAINNET,
   CDP_FACILITATOR_URL,
+  SERVICE_METADATA,
   buildRoutes,
   createCdpFacilitator,
   createCdpX402Handler,
