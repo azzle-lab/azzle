@@ -39,6 +39,7 @@ const STATIC = [
   "waitbar.js",
   "pricing.html",
   "terms.html",
+  "privacy.html",
   "market.html",
   "union.html",
   "azl.html",

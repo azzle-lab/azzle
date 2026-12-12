@@ -37,6 +37,8 @@
     { "source": "/pricing/", "destination": "/pricing.html" },
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/terms/", "destination": "/terms.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/privacy/", "destination": "/privacy.html" },
     { "source": "/market", "destination": "/market.html" },
     { "source": "/market/", "destination": "/market.html" },
     { "source": "/union", "destination": "/union.html" },
