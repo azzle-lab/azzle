@@ -158,6 +158,7 @@ await rm(stage, { recursive: true, force: true });
 await mkdir(stage, { recursive: true });
 
 await import("./sync-manifest-surfaces.mjs");
+await import("./sync-x402-handlers.mjs");
 await import("./sync-site-contract-addresses.mjs");
 await import("./sync-announcement-bar.mjs");
 await import("./sync-docs-nav.mjs");
