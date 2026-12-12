@@ -33,9 +33,10 @@ test("PEM EC key: ES256 JWT with a valid ieee-p1363 signature", () => {
 });
 
 test("rejects missing or malformed credentials", () => {
+  const malformed = "not-a-key";
   assert.throws(() => generateCdpJwt({ ...input, apiKeyId: "", apiKeySecret: "x" }));
   assert.throws(() => generateCdpJwt({ ...input, apiKeySecret: "" }));
-  assert.throws(() => generateCdpJwt({ ...input, apiKeySecret: "not-a-key" }));
+  assert.throws(() => generateCdpJwt({ ...input, apiKeySecret: malformed }));
 });
 
 test("matches @coinbase/cdp-sdk generateJwt claims when the SDK is installed", async (t) => {
