@@ -1,6 +1,7 @@
 import { paymentRequiredHeaders, toV2PaymentRequired, X402_CORS } from "./x402-v2.js";
 import host from "./x402-host.json" with { type: "json" };
 import services from "./x402-services.json" with { type: "json" };
+import { isCdpEnabled } from "./x402-config.js";
 
 const PAYMENT_HEADER_NAMES = [
   "accept",
@@ -64,6 +65,13 @@ function readBody(req) {
 }
 
 export async function handleX402Proxy(req, res, serviceName) {
+  // Opt-in: CDP_API_KEY_ID + CDP_API_KEY_SECRET switch settlement to the Coinbase CDP facilitator.
+  // Without them this function behaves exactly as before (Bankr x402 Cloud proxy).
+  if (isCdpEnabled()) {
+    const { handleX402Cdp } = await import("./x402-cdp.js");
+    await handleX402Cdp(req, res, serviceName);
+    return;
+  }
   try {
     if (req.method === "OPTIONS") {
       res.writeHead(204, X402_CORS);
