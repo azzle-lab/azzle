@@ -1,5 +1,6 @@
 import services from "./lib/x402-services.json" with { type: "json" };
 import host from "./lib/x402-host.json" with { type: "json" };
+import { isCdpEnabled, resolvePayTo } from "./lib/x402-config.js";
 import contracts from "./lib/contracts.json" with { type: "json" };
 
 function originFor(req) {
@@ -21,7 +22,7 @@ function discoveryDocument(req) {
       network: "eip155:8453",
       amount: String(Math.round(Number(definition.price) * 1_000_000)),
       asset: contracts.usdc,
-      payTo: host.wallet,
+      payTo: isCdpEnabled() ? resolvePayTo() : host.wallet,
       maxTimeoutSeconds: 60,
     }],
     extensions: definition.extensions,
