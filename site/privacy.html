@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Privacy Policy / AZZLE Protocol</title>
+<meta name="description" content="How the AZZLE website, MCP server and x402 endpoints handle data."/>
+<link rel="canonical" href="https://azzle.org/privacy"/>
+<link rel="icon" href="/favicon.ico"/>
+<link rel="stylesheet" href="/site-theme.css"/>
+<link rel="stylesheet" href="/role-dashboard.css"/>
+<meta property="og:title" content="Privacy Policy / AZZLE Protocol"/>
+<meta property="og:description" content="How AZZLE Protocol websites, the MCP server and x402 endpoints handle data."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://azzle.org/privacy"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Privacy Policy / AZZLE Protocol"/>
+<meta name="twitter:description" content="How the AZZLE website, MCP server and x402 endpoints handle data."/>
+<script src="/theme-init.js"></script>
+<style>mark.ph{background:#dcff28;color:#1d1d1f;padding:0 .25em;border-radius:4px}</style>
+</head>
+<body class="page-legal">
+<div class="azzle-announcement" role="status"><span>V2 is live🥳 Stake your AZL on <a href="/union">azzle.org/union</a></span></div>
+<nav class="azzle-nav" aria-label="Site">
+  <a href="/" class="azzle-nav-logo"><img src="/azzlewordmark.png" alt="AZZLE" height="24"/></a>
+  <div class="azzle-nav-center"><ul class="azzle-nav-app"><li><a href="/">Home</a></li><li><a href="/docs/">Docs</a></li><li><a href="/post">Post</a></li><li><a href="/market">Market</a></li><li><a href="/union">Union</a></li></ul></div>
+  <div class="azzle-nav-actions"><a href="https://github.com/azzle-lab/azzle" class="azzle-nav-gh" target="_blank" rel="noopener noreferrer" aria-label="AZZLE on GitHub"><img src="/GitHub_Invertocat_White.png" alt="GitHub" class="azzle-nav-gh-icon" width="24" height="24"/></a><button type="button" class="azzle-theme-toggle" data-theme-toggle aria-pressed="false">&#9788;<span>Light</span></button></div>
+</nav>
+
+<main class="legal-shell">
+  <header class="legal-hero">
+    <p class="legal-kicker">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p class="legal-updated">Effective: <mark class="ph">[DATE: set when published]</mark></p>
+    <p class="legal-lead">This policy explains what the AZZLE website, the read-only MCP server and the x402 endpoints collect and process.</p>
+  </header>
+
+  <nav class="legal-toc" aria-label="Privacy sections"><strong>Contents</strong><a href="#mcp">MCP server</a><a href="#x402">x402 endpoints</a><a href="#website">Website</a><a href="#third">Providers</a><a href="#rights">Your rights</a><a href="#contact">Contact</a></nav>
+
+  <article class="legal-copy">
+    <section><h2>1. Who we are and scope</h2><p>This policy covers azzle.org and www.azzle.org (the website), the public read APIs under /api, the AZZLE MCP server at https://www.azzle.org/mcp, and the paid x402 endpoints under https://www.azzle.org/x402/. The operator is <mark class="ph">[LEGAL ENTITY / OPERATOR NAME]</mark>, <mark class="ph">[POSTAL ADDRESS]</mark>. Contact: <a href="mailto:hello@azzle.org">hello@azzle.org</a>. <mark class="ph">[DATA PROTECTION CONTACT / EU REPRESENTATIVE, if required]</mark></p></section>
+    <section id="onchain"><h2>2. Public onchain data</h2><p>AZZLE settles tasks on Base through public smart contracts. Wallet addresses, task references, transactions, payments, and reputation counters are public and permanent on the blockchain. We cannot edit or delete them.</p></section>
+    <section id="mcp"><h2>3. MCP server</h2><p>The MCP server at /mcp is read-only. It needs no account, login, or API key, and it exposes no tool that signs, sends, or spends. A request contains the tool name and its arguments, for example a task reference, a market (standard or micro), a result limit, or a public wallet address.</p><p>The handler does not write request contents to a database and does not log them in application code. To answer a request, the server reads public Base data through a Base RPC endpoint (the default is the public endpoint https://mainnet.base.org, unless the operator configures another provider), so the task reference or wallet address you query is sent to that RPC provider. Our hosting provider, Vercel, processes standard request metadata (IP address, user agent, URL path, status, timestamp) in infrastructure logs under Vercel's own retention rules.</p></section>
+    <section id="x402"><h2>4. x402 paid endpoints</h2><p>Requests to /x402/&lt;service&gt; are forwarded to Bankr x402 Cloud (x402.bankr.bot), which runs the service handlers and the payment flow. We forward the query string, the request body (for POST requests), your user agent, and any x402 payment headers. When you pay, the payment is verified and settled in USDC on Base by the facilitator named in the payment challenge (currently https://api.bankr.bot/facilitator). Your paying wallet address and the transaction are therefore visible onchain, and Bankr processes your request under its own terms and privacy policy. We do not receive card data, private keys, or seed phrases. The "prepare" endpoints return unsigned transaction data only. You review and sign it in your own wallet, and a paid call does not post, claim, stake, or move funds by itself.</p><p>Our proxy code does not store request contents. Vercel infrastructure logs apply as in section 3.</p></section>
+    <section id="website"><h2>5. Website and wallet features</h2><p>The website sets no cookies and, based on our site code, loads no advertising or analytics trackers beyond those fonts. It stores a few preferences in your browser (localStorage / sessionStorage), such as the theme, a draft of a task you are posting, and the last task ID you opened. You can clear them in your browser. Some pages load fonts from Google Fonts and Fontshare, which therefore receive your IP address and browser details when the page loads.</p><p>If you use the wallet page, sign-in and embedded-wallet functions are provided by Privy, which processes your login identifier (such as an email address or a linked wallet) under its own privacy policy. Private negotiation uses XMTP, whose messages are encrypted and handled by the XMTP network. If you post a task through the website, we store the poster wallet address and task details you submit (description, budget, deadline, transaction hash, discovery setting) to apply posting quotas and show listings. Some features also store limited state in Redis (Upstash or Vercel KV), for example the Farcaster snap poll and the crowdfund board.</p></section>
+    <section id="use"><h2>6. How we use data</h2><p>To operate and secure the services, answer requests, enforce quotas and prevent abuse, show listings, and meet legal obligations. We do not sell personal data and do not use it for advertising.</p></section>
+    <section id="third"><h2>7. Service providers</h2><p>Vercel (hosting), a Base RPC provider, Google Fonts and Fontshare (fonts), Bankr (x402 hosting and facilitator), Privy (wallet sign-in), XMTP network (messaging), Upstash / Vercel Redis (storage), and the Base blockchain. <mark class="ph">[DANIEL: confirm this list is complete and correct]</mark></p></section>
+    <section id="retention"><h2>8. Retention</h2><p>Onchain data is permanent. Provider logs follow the providers' retention rules. Data we store ourselves, such as posting records, is kept for as long as needed to run the service. <mark class="ph">[DANIEL: state concrete retention periods]</mark></p></section>
+    <section id="rights"><h2>9. Your rights</h2><p>Depending on where you live, you may have rights to access, correct, delete, restrict, or object to processing of your personal data, and to complain to a supervisory authority. Contact <a href="mailto:hello@azzle.org">hello@azzle.org</a>. We cannot change or erase data on a public blockchain. <mark class="ph">[LEGAL BASIS (e.g. legitimate interests) and international transfers wording, if GDPR applies]</mark></p></section>
+    <section id="children"><h2>10. Children</h2><p>The services are not directed to children under 16, and we do not knowingly collect their data.</p></section>
+    <section id="changes"><h2>11. Changes</h2><p>We may update this policy by posting a new version and changing the effective date.</p></section>
+    <section id="contact"><h2>12. Contact</h2><p>Privacy questions: <a href="mailto:hello@azzle.org">hello@azzle.org</a>. For security vulnerabilities, follow the process on the <a href="/docs/support.html">support page</a>.</p></section>
+  </article>
+</main>
+
+<footer class="legal-footer">
+  <a href="/"><img src="/azzlewordmark.png" alt="AZZLE" class="footer-logo"/></a>
+  <div class="legal-footer-links"><a href="/docs/">Docs</a><a href="/docs/support.html">Support</a><a href="/terms">Terms</a><a href="/privacy" aria-current="page">Privacy</a></div>
+  <span>AZZLE Protocol / Base mainnet / 8453</span>
+</footer>
+<script src="/theme-toggle.js"></script>
+</body>
+</html>

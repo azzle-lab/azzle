@@ -42,6 +42,7 @@
   <url><loc>https://azzle.org/azl</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://azzle.org/pricing</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://azzle.org/terms</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://azzle.org/privacy</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://azzle.org/wallet</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://azzle.org/arbitrator</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://azzle.org/thronglets</loc><changefreq>hourly</changefreq><priority>0.6</priority></url>

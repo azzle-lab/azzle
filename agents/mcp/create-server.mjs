@@ -30,6 +30,40 @@ const MCP_VERSION = "0.5.0";
 const WRITE_HINT =
   "Claims, deposits, and swaps are not on this server. Use https://mcp.base.org and wait for approvalUrl.";
 
+// MCP tool annotations (spec 2025-11-25). Every tool in this catalog only reads chain data
+// or builds unsigned previews; none signs, sends, or spends.
+const TOOL_TITLES = {
+  azzle_list_open_tasks: "List open Azzle tasks",
+  azzle_get_task_scope: "Get Azzle task scope",
+  azzle_get_task: "Get Azzle task",
+  azzle_get_agent_reputation: "Get Azzle agent reputation",
+  azzle_onboarding_checklist: "Azzle onboarding checklist",
+  azzle_list_tasks_by_poster: "List Azzle tasks by poster",
+  azzle_list_tasks_by_worker: "List Azzle tasks by worker",
+  azzle_list_recent_tasks: "List recent Azzle tasks",
+  azzle_task_next_steps: "Azzle task next steps",
+  azzle_build_task_preview: "Build Azzle task preview",
+  azzle_build_xmtp_proposal: "Build Azzle XMTP proposal",
+  azzle_verify_task_preview_hash: "Verify Azzle task preview hash",
+};
+const OFFLINE_TOOLS = new Set([
+  "azzle_onboarding_checklist",
+  "azzle_build_task_preview",
+  "azzle_build_xmtp_proposal",
+  "azzle_verify_task_preview_hash",
+]);
+
+function toolAnnotations(name) {
+  const title = TOOL_TITLES[name] ?? name;
+  return {
+    title,
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: !OFFLINE_TOOLS.has(name),
+  };
+}
+
 export function createAzzleMcpServer({ allowlist } = {}) {
   const mode = resolveMcpAllowlist(allowlist);
   const tools = listedAzzleTools(mode);
@@ -45,7 +79,7 @@ export function createAzzleMcpServer({ allowlist } = {}) {
   };
 
   const server = new Server(
-    { name: "azzle", version: MCP_VERSION },
+    { name: "azzle", title: "Azzle", version: MCP_VERSION, websiteUrl: "https://www.azzle.org" },
     { capabilities: { tools: {} } }
   );
 
@@ -53,7 +87,8 @@ export function createAzzleMcpServer({ allowlist } = {}) {
     tools: tools.map((t) => {
       const inputSchema = structuredClone(t.parameters);
       if (inputSchema.properties.market) inputSchema.properties.market.default = selectedMarket;
-      return { name: t.name, description: t.description, inputSchema };
+      const annotations = toolAnnotations(t.name);
+      return { name: t.name, title: annotations.title, description: t.description, inputSchema, annotations };
     }),
   }));
 

@@ -106,3 +106,17 @@ test("GET /mcp still rejects MCP SSE probes", async () => {
     assert.equal(response.status, 405);
   });
 });
+
+test("hosted tools carry MCP annotations for directory review", async () => {
+  await withMcpServer(async (url) => {
+    const listed = await rpc(url, { jsonrpc: "2.0", id: 3, method: "tools/list", params: {} });
+    assert.equal(listed.result.tools.length, 4);
+    for (const tool of listed.result.tools) {
+      assert.ok(tool.title, tool.name + " needs a title");
+      assert.equal(tool.annotations.title, tool.title);
+      assert.equal(tool.annotations.readOnlyHint, true, tool.name);
+      assert.equal(tool.annotations.destructiveHint, false, tool.name);
+      assert.equal(typeof tool.annotations.openWorldHint, "boolean", tool.name);
+    }
+  });
+});

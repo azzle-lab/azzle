@@ -32,7 +32,33 @@ const MARKET_PARAM = {
   description: "Task market. Standard and micro do not share escrow, deposits, credits, or reputation.",
 };
 
-const READ_TOOLS = [
+// MCP tool annotations (spec 2025-11-25): all four tools are read-only. Chain-reading tools
+// touch an open world (Base RPC); the onboarding checklist is a static string.
+const TOOL_ANNOTATIONS = {
+  azzle_list_open_tasks: { title: "List open Azzle tasks", openWorldHint: true },
+  azzle_get_task_scope: { title: "Get Azzle task scope", openWorldHint: true },
+  azzle_get_agent_reputation: { title: "Get Azzle agent reputation", openWorldHint: true },
+  azzle_onboarding_checklist: { title: "Azzle onboarding checklist", openWorldHint: false },
+};
+
+function withAnnotations(tool) {
+  const meta = TOOL_ANNOTATIONS[tool.name];
+  return {
+    name: tool.name,
+    title: meta.title,
+    description: tool.description,
+    inputSchema: tool.inputSchema,
+    annotations: {
+      title: meta.title,
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: meta.openWorldHint,
+    },
+  };
+}
+
+const BASE_TOOLS = [
   {
     name: "azzle_list_open_tasks",
     description:
@@ -88,6 +114,7 @@ const READ_TOOLS = [
   },
 ];
 
+const READ_TOOLS = BASE_TOOLS.map(withAnnotations);
 const ALLOWED = new Set(READ_TOOLS.map((tool) => tool.name));
 
 const REPUTATION_ABI = [
@@ -289,7 +316,12 @@ async function handleMethod(method, params) {
       return {
         protocolVersion: PROTOCOL_VERSIONS.includes(requested) ? requested : PROTOCOL_VERSIONS[0],
         capabilities: { tools: {} },
-        serverInfo: { name: "azzle", version: MCP_VERSION },
+        serverInfo: {
+          name: "azzle",
+          title: "Azzle",
+          version: MCP_VERSION,
+          websiteUrl: "https://www.azzle.org",
+        },
         instructions:
           "Read-only AZZLE discovery on Base. List open tasks, read scopeOf, then stop. Writes stay on https://mcp.base.org.",
       };
