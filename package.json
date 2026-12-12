@@ -13,7 +13,7 @@
     "check:bankr-skill": "node scripts/check-bankr-skill.mjs",
     "check:openapi": "node scripts/check-openapi-contract.mjs",
     "check:site-links": "node scripts/check-site-links.mjs",
-    "test:mcp": "node --test api/mcp.test.mjs",
+    "test:mcp": "node --test api/mcp.test.mjs api/openai-challenge.test.mjs",
     "test:x402": "node --test api/x402.test.mjs",
     "prestart": "node scripts/build-wallet.mjs",
     "start": "node scripts/site-server.mjs",
