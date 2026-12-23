@@ -107,6 +107,7 @@ const STATIC = [
   "smolthrong.png",
   "smolthrongscreams.png",
   "noggles.png",
+  "nano.css",
 ];
 
 async function copyDirRecursive(srcDir, destDir) {
@@ -230,6 +231,24 @@ await esbuild.build({
   target: ["es2022", "chrome109", "firefox109", "safari16"],
   logLevel: "warning",
 });
+
+await esbuild.build({
+  entryPoints: [join(root, "src", "nano-app.mjs")],
+  bundle: true,
+  format: "esm",
+  outfile: join(stage, "nano.bundle.js"),
+  target: ["es2022", "chrome109", "firefox109", "safari16"],
+  logLevel: "warning",
+});
+
+const nanoDir = join(site, "nano");
+try {
+  await access(nanoDir, constants.R_OK);
+  await copyDirRecursive(nanoDir, join(stage, "nano"));
+  console.log("[vercel-build] nano/ copied");
+} catch {
+  console.warn("[vercel-build] WARN: site/nano/ missing");
+}
 
 await injectThemeScripts(stage);
 

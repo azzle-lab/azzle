@@ -16,6 +16,7 @@ import { handleSiteApi, loadEnvFile, sendApiResult } from "./site-api.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = normalize(join(__dirname, ".."));
 const ROOT = join(REPO_ROOT, "site");
+const PUBLIC = join(REPO_ROOT, "public");
 
 loadEnvFile(resolve(REPO_ROOT, "azzle-force", ".env"));
 const PORT = Number(process.env.AZZLE_SITE_PORT ?? "8080");
@@ -69,6 +70,11 @@ async function serveStatic(pathname, res) {
   if (rel === "/my-tasks" || rel === "/my-tasks/") rel = "/my-tasks.html";
   if (rel === "/my-work" || rel === "/my-work/") rel = "/my-work.html";
   if (rel === "/wallet" || rel === "/wallet/") rel = "/wallet.html";
+  if (rel === "/nano" || rel === "/nano/") rel = "/nano/index.html";
+  if (rel === "/nano/wallet" || rel === "/nano/wallet/") rel = "/nano/wallet.html";
+  if (rel === "/nano/post" || rel === "/nano/post/") rel = "/nano/post.html";
+  if (rel === "/nano/market" || rel === "/nano/market/") rel = "/nano/market.html";
+  if (rel === "/nano/task" || rel === "/nano/task/") rel = "/nano/task.html";
   if (rel === "/arbitrator" || rel === "/arbitrator/") rel = "/arbitrator.html";
   if (rel === "/docs" || rel === "/docs/") rel = "/docs/index.html";
   if (rel === "/getting-started" || rel === "/getting-started/") rel = "/docs/getting-started.html";
@@ -98,15 +104,22 @@ async function serveStatic(pathname, res) {
   if (rel === "/herd" || rel === "/herd/" || rel === "/thronglets" || rel === "/thronglets/") rel = "/thronglets.html";
   if (rel === "/ads-film" || rel === "/ads-film/" || rel === "/brand-the-herd") rel = "/ads-film.html";
   if (rel === "/waitlist" || rel === "/waitlist/") rel = "/waitlist/waitlist.html";
-  const filePath = normalize(join(ROOT, rel.replace(/^\//, "")));
-  if (!filePath.startsWith(ROOT) || !existsSync(filePath) || !statSync(filePath).isFile()) return false;
-  const ext = filePath.includes(".") ? filePath.slice(filePath.lastIndexOf(".")) : "";
-  const body = await readFile(filePath);
-  const headers = { "Content-Type": MIME[ext] ?? "application/octet-stream" };
-  if (/herd|thronglets/i.test(rel)) headers["Cache-Control"] = "no-store";
-  res.writeHead(200, headers);
-  res.end(body);
-  return true;
+  const candidates = [
+    normalize(join(ROOT, rel.replace(/^\//, ""))),
+    normalize(join(PUBLIC, rel.replace(/^\//, ""))),
+  ];
+  for (const filePath of candidates) {
+    const root = filePath.startsWith(PUBLIC) ? PUBLIC : ROOT;
+    if (!filePath.startsWith(root) || !existsSync(filePath) || !statSync(filePath).isFile()) continue;
+    const ext = filePath.includes(".") ? filePath.slice(filePath.lastIndexOf(".")) : "";
+    const body = await readFile(filePath);
+    const headers = { "Content-Type": MIME[ext] ?? "application/octet-stream" };
+    if (/herd|thronglets/i.test(rel)) headers["Cache-Control"] = "no-store";
+    res.writeHead(200, headers);
+    res.end(body);
+    return true;
+  }
+  return false;
 }
 
 const server = createServer(async (req, res) => {
