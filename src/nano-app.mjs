@@ -901,7 +901,7 @@ export async function bootNano() {
         const bal = await readBalances();
         if (bal.available < amount) {
           throw new Error(
-            `Need at least ${formatUsdc(amount)} USDC available in the deposit vault (plus entry/reserve). Deposit first.`
+            `Need at least ${formatUsdc(amount)} USDC available as Nano collateral (plus entry/reserve). Deposit first.`
           );
         }
 
