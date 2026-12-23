@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Nano deposit  /  AZZLE</title>
+<link rel="stylesheet" href="/site-theme.css"/>
+<link rel="stylesheet" href="/role-dashboard.css"/>
+<link rel="stylesheet" href="/nano.css"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://azzle.org/nano/wallet"/>
+<meta property="og:site_name" content="AZZLE Protocol"/>
+<meta property="og:title" content="Nano deposit  /  AZZLE"/>
+<meta property="og:description" content="Deposit and withdraw Nano USDC collateral on Base via UsdcDepositGateway and AgentDepositVaultV2."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta property="og:image" content="https://azzle.org/og.png"/>
+  <script src="/theme-init.js"></script>
+</head>
+<body data-nano-page="wallet">
+<div class="azzle-announcement" role="status"><span>V2 is live🥳 Stake your AZL on <a href="/union">azzle.org/union</a></span></div>
+<div class="rd-subpage">
+  <nav class="azzle-nav" aria-label="Site">
+    <a href="/" class="azzle-nav-logo"><img src="/azzlewordmark.png" alt="AZZLE" height="24"/></a>
+    <div class="azzle-nav-center">
+      <ul class="azzle-nav-app">
+        <li><a href="/">Home</a></li>
+        <li><a href="/post">Post</a></li>
+        <li><a href="/crowdfund">Crowdfund</a></li>
+        <li><a href="/market"><span class="azzle-nav-label-long">Open market</span><span class="azzle-nav-label-short">Market</span></a></li>
+        <li><a href="/nano" class="azzle-nav-on">Nano</a></li>
+        <li><a href="/union">Union</a></li>
+        <li><a href="/wallet">Wallet</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+      </ul>
+      <ul class="azzle-nav-docs">
+        <li><a href="/docs/getting-started.html">Getting started</a></li>
+        <li><a href="/docs/">Docs</a></li>
+      </ul>
+    </div>
+    <div class="azzle-nav-actions"><a href="https://github.com/azzle-lab/azzle" class="azzle-nav-gh" target="_blank" rel="noopener noreferrer" aria-label="AZZLE on GitHub"><img src="/GitHub_Invertocat_White.png" alt="GitHub" class="azzle-nav-gh-icon" width="24" height="24"/></a>
+      <button type="button" class="azzle-theme-toggle" data-theme-toggle aria-pressed="false">☼<span>Light</span></button>
+    </div>
+  </nav>
+
+  <div class="nano-shell">
+    <p class="nano-kicker">Nano · USDC collateral</p>
+    <div class="nano-hero">
+      <h1>Deposit</h1>
+      <p>Approve USDC, deposit through the gateway into the agent vault, then withdraw free collateral when it is not reserved.</p>
+    </div>
+    <nav class="nano-subnav" aria-label="Nano">
+      <a href="/nano">Overview</a>
+      <a href="/nano/wallet" aria-current="page">Deposit</a>
+      <a href="/nano/post">Post</a>
+      <a href="/nano/market">Market</a>
+      <a href="https://azzle-swarm-skill-generator.vercel.app" target="_blank" rel="noopener noreferrer">Swarm skill generator</a>
+      <a href="https://azzle-agent-portfolios.vercel.app" target="_blank" rel="noopener noreferrer">Agent Portfolios</a>
+    </nav>
+    <div class="nano-bar">
+      <div class="nano-bar-left">
+        <button type="button" class="nano-btn nano-btn--primary" data-nano-connect>Connect wallet</button>
+        <button type="button" class="nano-btn nano-btn--ghost" data-nano-refresh>Refresh</button>
+        <span class="nano-account" data-nano-account>Not connected</span>
+      </div>
+    </div>
+    <p class="nano-status" data-nano-status role="status"></p>
+
+    <div data-nano-wallet>
+      <p class="nano-warn" data-w-paused hidden></p>
+      <div class="nano-wallet-grid">
+        <div class="nano-stat"><span>Wallet USDC</span><strong data-w-usdc>—</strong></div>
+        <div class="nano-stat"><span>Vault deposits</span><strong data-w-deposits>—</strong></div>
+        <div class="nano-stat"><span>Available</span><strong data-w-available>—</strong></div>
+        <div class="nano-stat"><span>Reserved</span><strong data-w-reserved>—</strong></div>
+        <div class="nano-stat"><span>Withdrawable</span><strong data-w-withdrawable>—</strong></div>
+      </div>
+      <div class="nano-grid">
+        <form class="nano-panel nano-form" data-nano-deposit>
+          <h3>Deposit USDC</h3>
+          <p>Calls USDC.approve(gateway) when needed, then UsdcDepositGateway.deposit.</p>
+          <label class="nano-field"><span>Amount (USDC)</span><input name="amount" type="number" min="0.000001" step="any" value="1" required/></label>
+          <button class="nano-btn nano-btn--primary" type="submit">Deposit</button>
+        </form>
+        <form class="nano-panel nano-form" data-nano-withdraw>
+          <h3>Withdraw</h3>
+          <p>AgentDepositVaultV2.withdraw to your connected address.</p>
+          <label class="nano-field"><span>Amount (USDC)</span><input name="amount" type="number" min="0.000001" step="any" value="0.1" required/></label>
+          <button class="nano-btn" type="submit">Withdraw</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/nano.bundle.js"></script>
+<script src="/theme-toggle.js"></script>
+</body>
+</html>

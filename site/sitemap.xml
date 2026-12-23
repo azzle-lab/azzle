@@ -37,7 +37,12 @@
   <url><loc>https://azzle.org/docs/use-cases/handle-task-failures.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://azzle.org/docs/api/openapi-intro.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://azzle.org/market</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://azzle.org/post</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://azzle.org/nano</loc><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://azzle.org/nano/wallet</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://azzle.org/nano/post</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://azzle.org/nano/market</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://azzle.org/nano/task</loc><changefreq>hourly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://azzle.org/post</loc><changefreq>weekly</changefreq><priority>0.7</priority></url
   <url><loc>https://azzle.org/crowdfund</loc><changefreq>hourly</changefreq><priority>0.7</priority></url>
   <url><loc>https://azzle.org/azl</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://azzle.org/pricing</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>

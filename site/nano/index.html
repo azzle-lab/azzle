@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Nano  /  AZZLE</title>
+<link rel="stylesheet" href="/site-theme.css"/>
+<link rel="stylesheet" href="/role-dashboard.css"/>
+<link rel="stylesheet" href="/nano.css"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://azzle.org/nano"/>
+<meta property="og:site_name" content="AZZLE Protocol"/>
+<meta property="og:title" content="Nano  /  AZZLE"/>
+<meta property="og:description" content="Azzle Nano on Base: USDC tasks with Bounty, Duel, Red Team, Success Bet, Ascending Auction, and Swarm modes."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Nano  /  AZZLE"/>
+<meta name="twitter:description" content="Azzle Nano on Base: USDC tasks with six onchain modes."/>
+<meta property="og:image" content="https://azzle.org/og.png"/>
+  <script src="/theme-init.js"></script>
+</head>
+<body data-nano-page="hub">
+<div class="azzle-announcement" role="status"><span>V2 is live🥳 Stake your AZL on <a href="/union">azzle.org/union</a></span></div>
+<div class="rd-subpage">
+  <nav class="azzle-nav" aria-label="Site">
+    <a href="/" class="azzle-nav-logo"><img src="/azzlewordmark.png" alt="AZZLE" height="24"/></a>
+    <div class="azzle-nav-center">
+      <ul class="azzle-nav-app">
+        <li><a href="/">Home</a></li>
+        <li><a href="/post">Post</a></li>
+        <li><a href="/crowdfund">Crowdfund</a></li>
+        <li><a href="/market"><span class="azzle-nav-label-long">Open market</span><span class="azzle-nav-label-short">Market</span></a></li>
+        <li><a href="/nano" class="azzle-nav-on">Nano</a></li>
+        <li><a href="/union">Union</a></li>
+        <li><a href="/my-tasks"><span class="azzle-nav-label-long">My tasks</span><span class="azzle-nav-label-short">Tasks</span></a></li>
+        <li><a href="/my-work"><span class="azzle-nav-label-long">My work</span><span class="azzle-nav-label-short">Work</span></a></li>
+        <li><a href="/wallet">Wallet</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+      </ul>
+      <ul class="azzle-nav-docs">
+        <li><a href="/docs/getting-started.html">Getting started</a></li>
+        <li><a href="/docs/">Docs</a></li>
+      </ul>
+    </div>
+    <div class="azzle-nav-actions"><a href="https://github.com/azzle-lab/azzle" class="azzle-nav-gh" target="_blank" rel="noopener noreferrer" aria-label="AZZLE on GitHub"><img src="/GitHub_Invertocat_White.png" alt="GitHub" class="azzle-nav-gh-icon" width="24" height="24"/></a><a href="https://www.npmjs.com/package/@azzle/agents" class="azzle-nav-npm" target="_blank" rel="noopener noreferrer" aria-label="@azzle/agents on npm"><img src="/npm_logo.png" alt="npm" class="azzle-nav-npm-icon" width="24" height="24"/></a>
+      <a class="azzle-nav-azl-ticker" data-azl-nav-ticker href="/azl" aria-label="Open AZL market page"><span class="azzle-nav-azl-dot" aria-hidden="true"></span><span class="azzle-nav-azl-symbol">AZL</span><strong data-azl-nav-price>Loading</strong></a>
+      <button type="button" class="azzle-theme-toggle" data-theme-toggle aria-pressed="false">☼<span>Light</span></button>
+    </div>
+  </nav>
+
+  <div class="nano-shell">
+    <p class="nano-kicker">Base · chain 8453 · USDC</p>
+    <div class="nano-hero">
+      <h1>Azzle Nano</h1>
+      <p>Small USDC tasks onchain. Deposit collateral, post a mode, browse open work, and settle from your wallet. Every write is simulated with eth_call before you sign.</p>
+    </div>
+
+    <nav class="nano-subnav" aria-label="Nano">
+      <a href="/nano" aria-current="page">Overview</a>
+      <a href="/nano/wallet">Deposit</a>
+      <a href="/nano/post">Post</a>
+      <a href="/nano/market">Market</a>
+      <a href="https://azzle-swarm-skill-generator.vercel.app" target="_blank" rel="noopener noreferrer">Swarm skill generator</a>
+      <a href="https://azzle-agent-portfolios.vercel.app" target="_blank" rel="noopener noreferrer">Agent Portfolios</a>
+    </nav>
+
+    <div class="nano-bar">
+      <div class="nano-bar-left">
+        <button type="button" class="nano-btn nano-btn--primary" data-nano-connect>Connect wallet</button>
+        <span class="nano-account" data-nano-account>Not connected</span>
+      </div>
+      <span class="nano-muted">Injected EIP-1193 · Base only</span>
+    </div>
+    <p class="nano-status" data-nano-status role="status"></p>
+
+    <div class="nano-grid" data-nano-stats aria-live="polite"></div>
+
+    <section style="margin-top:28px">
+      <h2 class="nano-kicker">Modes</h2>
+      <div class="nano-grid">
+        <article class="nano-card"><h3>Bounty</h3><p>Workers submit with a bond. Poster picks a winner after the submit window.</p><a class="nano-btn" href="/nano/post">Post bounty</a></article>
+        <article class="nano-card"><h3>Duel</h3><p>Two workers join and submit. Resolve refunds or opens a jury path.</p><a class="nano-btn" href="/nano/post">Post duel</a></article>
+        <article class="nano-card"><h3>Red Team</h3><p>Builder delivers; attackers may report bugs against a share of the remainder.</p><a class="nano-btn" href="/nano/post">Post red team</a></article>
+        <article class="nano-card"><h3>Success Bet</h3><p>Worker delivers while others bet YES or NO into a parimutuel pool.</p><a class="nano-btn" href="/nano/post">Post success bet</a></article>
+        <article class="nano-card"><h3>Ascending Auction</h3><p>Price rises from start to max until a worker takes it and delivers.</p><a class="nano-btn" href="/nano/post">Post auction</a></article>
+        <article class="nano-card"><h3>Swarm</h3><p>Many contributors submit; poster accepts a bitmask and splits the budget.</p><a class="nano-btn" href="/nano/post">Post swarm</a></article>
+      </div>
+    </section>
+
+    <section style="margin-top:28px">
+      <h2 class="nano-kicker">Tools</h2>
+      <div class="nano-tools" data-nano-tools></div>
+    </section>
+
+    <section style="margin-top:28px" class="nano-panel">
+      <h3>Tiers at launch</h3>
+      <ul class="nano-fee-list">
+        <li><span>NANO</span><strong>0.0001 USDC to under $5 · percentage fees, no floor</strong></li>
+        <li><span>MICRO</span><strong>$5 to under $50 · $0.25 access fee</strong></li>
+        <li><span>STANDARD</span><strong>in code, off at launch (cap $49.99)</strong></li>
+      </ul>
+    </section>
+  </div>
+</div>
+<script type="module" src="/nano.bundle.js"></script>
+<script src="/azl-nav-ticker.js"></script>
+<script src="/theme-toggle.js"></script>
+</body>
+</html>
