@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Crowdfund  /  AZZLE</title>
 <link rel="stylesheet" href="site-theme.css"/>
-<link rel="stylesheet" href="role-dashboard.css"/>
+<link rel="stylesheet" href="role-dashboard.css?v=20261120-min-pledge"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://azzle.org/crowdfund"/>
 <meta property="og:site_name" content="AZZLE Protocol"/>
@@ -61,8 +61,8 @@
           <p class="rd-crowd-point">Start here</p>
         </div>
       </div>
-      <figure class="rd-crowd-teach">
-        <figcaption>How it works</figcaption>
+      <details class="rd-crowd-teach">
+        <summary>How it works</summary>
         <label class="rd-crowd-slide">
           <span><b id="rd-crowd-slide-n">69</b> <span id="rd-crowd-slide-word">people contributing</span></span>
           <input id="rd-crowd-slide" type="range" min="1" max="200" value="69" aria-label="People contributing"/>
@@ -91,8 +91,8 @@
               <svg viewBox="0 0 32 32"><circle cx="8" cy="14" r="3.2"/><circle cx="16" cy="14" r="3.2"/><circle class="on" cx="26" cy="10" r="3"/><path class="on" d="M22 18h7M26 15l3 3-3 3"/></svg>
             </div>
             <div class="rd-crowd-step">
-              <b>Leave</b>
-              <p>Walk away before escrow. The Safe sends their AZL back.</p>
+              <b>Withdraw</b>
+              <p>Take AZL back before escrow. A smaller amount returns the whole pledge, then puts the rest back.</p>
               <small>Open until fund</small>
             </div>
           </li>
@@ -128,7 +128,7 @@
           </li>
         </ol>
         <p class="rd-crowd-lead">Filled seats sign together. <a href="/docs/crowdfund-explorer.html">Explorer</a>.</p>
-      </figure>
+      </details>
       <p class="rd-crowd-status" id="rd-crowd-status"></p>
       <div id="rd-crowd-list"></div>
       <article id="rd-crowd-detail" hidden></article>
@@ -142,7 +142,11 @@
       <button type="button" class="rd-crowd-modal-close" id="rd-crowd-modal-close" aria-label="Close">×</button>
     </div>
     <label class="rd-field"><span>Title</span><input name="title" required maxlength="80"/></label>
-    <label class="rd-field"><span>What you want done</span><textarea name="brief" required maxlength="600" rows="3"></textarea></label>
+    <label class="rd-field">
+      <span>What you want done</span>
+      <textarea name="brief" required maxlength="4000" rows="8" placeholder="Markdown works. **bold**, [links](https://…), and lists."></textarea>
+      <small class="rd-crowd-brief-note" id="rd-crowd-brief-note">0 / 4000</small>
+    </label>
     <div class="rd-crowd-budget">
       <div class="rd-crowd-budget-top">
         <span>Budget</span>
@@ -164,12 +168,12 @@
     <p class="rd-crowd-form-error" id="rd-crowd-create-error"></p>
   </form>
 </dialog>
-<script type="module" src="role-wallet.bundle.js?v=20260826-inbox14"></script>
+<script type="module" src="role-wallet.bundle.js?v=20261120-withdraw"></script>
 <script src="inbox-dock.js?v=20260826-inbox14"></script>
 <script src="social-card.js?v=20261030-social"></script>
 <script src="waitbar.js?v=20261030-wait"></script>
 <script src="markets.js"></script>
-<script src="crowdfund.js?v=20261103-market"></script>
+<script src="crowdfund.js?v=20261120-min-pledge"></script>
 <script src="azl-nav-ticker.js"></script>
 <script src="theme-toggle.js"></script>
 <script src="/ascii-beach-waves.js"></script>

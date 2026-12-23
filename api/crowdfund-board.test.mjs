@@ -136,6 +136,45 @@ test("leave returns the roster to the previous pass count", () => {
   assert.equal(left.members.length, 0);
 });
 
+test("the opener can withdraw once someone else has joined", () => {
+  const state = { campaigns: [] };
+  const opener = "0x1111111111111111111111111111111111111111";
+  const created = createCampaign(state, {
+    title: "Shared delivery",
+    brief: "Opener leaves after a second wallet joins.",
+    market: "standard",
+    totalAzl: "20",
+    minJoinAzl: "1",
+    openerName: "Opener",
+    openerWallet: opener,
+    openerAmountAzl: "5",
+    ...live,
+  });
+  assert.throws(
+    () => leaveCampaign(state, { id: created.id, wallet: opener }),
+    /last owner cannot withdraw/,
+  );
+  joinCampaign(state, {
+    id: created.id,
+    name: "Guest",
+    wallet: "0xcccccccccccccccccccccccccccccccccccccccc",
+    amountAzl: "2",
+  });
+  const left = leaveCampaign(state, { id: created.id, wallet: opener });
+  assert.equal(left.signaturesLabel, "1 of 1");
+  assert.equal(left.opener.amountAzl, "0");
+  assert.equal(left.pledgedAzl, "2");
+  const back = joinCampaign(state, {
+    id: created.id,
+    name: "Opener",
+    wallet: opener,
+    amountAzl: "3",
+  });
+  assert.equal(back.signaturesLabel, "2 of 2");
+  assert.equal(back.opener.amountAzl, "3");
+  assert.equal(back.members.length, 1);
+});
+
 test("AZL amounts keep six decimals", () => {
   assert.equal(formatAzl(parseAzl("1.5", "Goal")), "1.5");
   assert.equal(formatAzl(parseAzl("0.000001", "Goal")), "0.000001");
@@ -153,6 +192,50 @@ test("create requires a live Safe", () => {
       openerWallet: "0x1111111111111111111111111111111111111111",
     }),
     /Safe is missing/,
+  );
+});
+
+test("a brief keeps markdown and line breaks up to 4000 characters", () => {
+  const state = { campaigns: [] };
+  const brief = "  **Ship it.**  \n\n\nUse the [template](https://github.com/azzle-lab/azzle).  ";
+  const created = createCampaign(state, {
+    title: "Agent service",
+    brief,
+    market: "standard",
+    totalAzl: "20",
+    minJoinAzl: "1",
+    openerName: "Opener",
+    openerWallet: "0x1111111111111111111111111111111111111111",
+    openerAmountAzl: "0",
+    ...live,
+  });
+  assert.equal(created.brief, "**Ship it.**\n\nUse the [template](https://github.com/azzle-lab/azzle).");
+  const long = `${"Need a worker. ".repeat(40)}\n\n**Done** when the notes match.`;
+  assert.ok(long.length > 600);
+  assert.equal(createCampaign({ campaigns: [] }, {
+    title: "Longer brief",
+    brief: long,
+    market: "standard",
+    totalAzl: "20",
+    minJoinAzl: "1",
+    openerName: "Opener",
+    openerWallet: "0x1111111111111111111111111111111111111111",
+    openerAmountAzl: "0",
+    ...live,
+  }).brief, `${"Need a worker. ".repeat(39)}Need a worker.\n\n**Done** when the notes match.`);
+  assert.throws(
+    () => createCampaign({ campaigns: [] }, {
+      title: "Too long",
+      brief: "x".repeat(4001),
+      market: "standard",
+      totalAzl: "20",
+      minJoinAzl: "1",
+      openerName: "Opener",
+      openerWallet: "0x1111111111111111111111111111111111111111",
+      openerAmountAzl: "0",
+      ...live,
+    }),
+    /4000 characters or fewer/,
   );
 });
 

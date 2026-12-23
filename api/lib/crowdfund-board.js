@@ -12,6 +12,10 @@ import { normalizeMarket } from "./markets.js";
 
 const MAX_OWNERS = 200;
 const MAX_CAMPAIGNS = 100;
+const MAX_BRIEF = 4000;
+const DISPLAY_TITLE = {
+  m3Xy7C3WEIdG: "AZZLE x LOOPERS x HOMEBASE x PEGGERS x BANKR",
+};
 const KV_KEY = "crowdfund:campaigns:v1";
 const SCALE = 1_000_000n;
 
@@ -59,6 +63,18 @@ function cleanText(value, label, max) {
   return text;
 }
 
+function cleanBrief(value) {
+  const text = String(value ?? "")
+    .replace(/\r\n/g, "\n")
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  if (!text) throw boardError("Enter what you want done.");
+  if (text.length > MAX_BRIEF) throw boardError(`what you want done must be ${MAX_BRIEF} characters or fewer.`);
+  return text;
+}
+
 function cleanWallet(value, required) {
   const text = String(value ?? "").trim();
   if (!text) {
@@ -92,12 +108,17 @@ function unitsOf(text) {
   return parseAzl(raw, "Amount");
 }
 
+function openerSeated(campaign) {
+  return campaign.openerSeated !== false;
+}
+
 function pledgedUnits(campaign) {
-  return unitsOf(campaign.openerAmountAzl) + campaign.members.reduce((sum, member) => sum + unitsOf(member.amountAzl), 0n);
+  const opener = openerSeated(campaign) ? unitsOf(campaign.openerAmountAzl) : 0n;
+  return opener + campaign.members.reduce((sum, member) => sum + unitsOf(member.amountAzl), 0n);
 }
 
 function viewOf(campaign) {
-  const owners = 1 + campaign.members.length;
+  const owners = (openerSeated(campaign) ? 1 : 0) + campaign.members.length;
   const signaturesRequired = quorum(owners);
   const blockers = owners - signaturesRequired + 1;
   const next = owners < MAX_OWNERS
@@ -106,7 +127,7 @@ function viewOf(campaign) {
   const pledged = pledgedUnits(campaign);
   return {
     id: campaign.id,
-    title: campaign.title,
+    title: DISPLAY_TITLE[campaign.id] || campaign.title,
     brief: campaign.brief,
     market: campaign.market,
     totalAzl: campaign.totalAzl,
@@ -159,7 +180,7 @@ export function createCampaign(state, input) {
     throw boardError("The board holds 100 bounties.");
   }
   const title = cleanText(input.title, "a task title", 80);
-  const brief = cleanText(input.brief, "what you want done", 600);
+  const brief = cleanBrief(input.brief);
   const market = input.market === "micro" ? "micro" : input.market === "standard" ? "standard" : null;
   if (!market) throw boardError("Pick Standard or Micro.");
   const total = parseAzl(input.totalAzl, "Goal");
@@ -205,7 +226,8 @@ export function joinCampaign(state, input) {
   if (campaign.members.length + 1 >= MAX_OWNERS) throw boardError("This bounty is full at 200 wallets.");
   const name = cleanText(input.name, "your name", 40);
   const wallet = cleanWallet(input.wallet, true);
-  if (wallet === campaign.openerWallet || campaign.members.some((member) => member.wallet === wallet)) {
+  const openerReturning = wallet === campaign.openerWallet && !openerSeated(campaign);
+  if (!openerReturning && (wallet === campaign.openerWallet || campaign.members.some((member) => member.wallet === wallet))) {
     throw boardError("That wallet is already on this bounty.");
   }
   const amount = parseAzl(input.amountAzl, "Pledge");
@@ -213,6 +235,11 @@ export function joinCampaign(state, input) {
   if (amount < minJoin) throw boardError(`Minimum join for this task is ${campaign.minJoinAzl} AZL.`);
   if (pledgedUnits(campaign) + amount > unitsOf(campaign.totalAzl)) {
     throw boardError("That pledge would pass the goal.");
+  }
+  if (openerReturning) {
+    campaign.openerSeated = true;
+    campaign.openerAmountAzl = formatAzl(amount);
+    return viewOf(campaign);
   }
   campaign.members.push({
     name,
@@ -226,6 +253,13 @@ export function joinCampaign(state, input) {
 export function leaveCampaign(state, input) {
   const campaign = find(state, input.id);
   const wallet = cleanWallet(input.wallet, true);
+  if (wallet === campaign.openerWallet) {
+    if (!openerSeated(campaign)) throw boardError("That wallet is not a contributor on this bounty.");
+    if (campaign.members.length === 0) throw boardError("The last owner cannot withdraw.");
+    campaign.openerSeated = false;
+    campaign.openerAmountAzl = "0";
+    return viewOf(campaign);
+  }
   const index = campaign.members.findIndex((member) => member.wallet === wallet);
   if (index < 0) throw boardError("That wallet is not a contributor on this bounty.");
   campaign.members.splice(index, 1);
@@ -239,6 +273,7 @@ export function contributeCampaign(state, input) {
   const nextTotal = pledgedUnits(campaign) + amount;
   if (nextTotal > unitsOf(campaign.totalAzl)) throw boardError("That pledge would pass the goal.");
   if (wallet === campaign.openerWallet) {
+    if (!openerSeated(campaign)) throw boardError("Join again. This wallet left the bounty.");
     campaign.openerAmountAzl = formatAzl(unitsOf(campaign.openerAmountAzl) + amount);
     return viewOf(campaign);
   }

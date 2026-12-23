@@ -74,6 +74,10 @@
   --radius:14px;
   --radius-sm:10px;
   --radius-pill:999px;
+  --corner:bevel;
+  --rule-signal:var(--brand-green);
+  --rule-paper:#0c0c10;
+  --rule-seam:rgba(255,255,255,.34);
   --shadow:0 8px 28px rgba(0,0,0,.32);
   --nav-h:64px;
   --edge-2:0 0 0 1px var(--b);
@@ -123,6 +127,9 @@ html[data-theme="light"]{
   --shadow:0 8px 28px rgba(0,0,0,.08);
   --panel:var(--surface);
   --line:var(--b);
+  --rule-signal:var(--brand-green);
+  --rule-paper:#f7f6f3;
+  --rule-seam:rgba(26,26,26,.55);
 }
 
 :root{

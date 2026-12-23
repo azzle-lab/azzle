@@ -772,6 +772,55 @@ const CROWDFUND_MODULE_ABI = [
     inputs: [],
     outputs: [],
   },
+  {
+    type: "function",
+    name: "claim",
+    stateMutability: "nonpayable",
+    inputs: [],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "syncRefund",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "taskId", type: "uint256" }],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "locked",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "bool" }],
+  },
+  {
+    type: "function",
+    name: "claimable",
+    stateMutability: "view",
+    inputs: [{ name: "account", type: "address" }],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "contribution",
+    stateMutability: "view",
+    inputs: [{ name: "account", type: "address" }],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "boundTask",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "totalRefund",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
 ];
 
 const CROWDFUND_ERROR_ABI = [
@@ -785,12 +834,16 @@ const CROWDFUND_ERROR_ABI = [
   { type: "error", name: "NotBound", inputs: [] },
   { type: "error", name: "ModuleCallFailed", inputs: [] },
   { type: "error", name: "TransferFailed", inputs: [] },
+  { type: "error", name: "NothingToClaim", inputs: [] },
+  { type: "error", name: "WrongTask", inputs: [] },
+  { type: "error", name: "NotTerminal", inputs: [] },
+  { type: "error", name: "RefundAlreadySet", inputs: [] },
 ];
 
 const CROWDFUND_ERROR_TEXT = {
   AlreadyOwner: "That wallet is already on this bounty.",
   NotOwner: "That wallet is not on this bounty.",
-  SoleOwner: "The opener cannot leave.",
+  SoleOwner: "The last owner cannot withdraw.",
   LockedMembership: "This bounty is locked.",
   BadAmount: "That AZL amount is below the minimum or is not allowed.",
   Cap: "That pledge would pass the goal.",
@@ -798,6 +851,10 @@ const CROWDFUND_ERROR_TEXT = {
   NotBound: "This bounty is not bound to a Safe.",
   ModuleCallFailed: "The Safe rejected the membership change.",
   TransferFailed: "The Safe could not send AZL.",
+  NothingToClaim: "Nothing to withdraw.",
+  WrongTask: "That task is not this bounty.",
+  NotTerminal: "The bounty has not finished, so there is nothing to withdraw.",
+  RefundAlreadySet: "The refund is already recorded.",
 };
 
 function crowdfundErrorName(err) {
@@ -1478,6 +1535,12 @@ export function createPosterApi({ ready, authenticated, wallet, signAuthorizatio
       throw new Error("Sign in first");
     },
     async leaveCrowdfund() {
+      throw new Error("Sign in first");
+    },
+    async crowdfundSeat() {
+      throw new Error("Sign in first");
+    },
+    async claimCrowdfund() {
       throw new Error("Sign in first");
     },
     async contributeCrowdfund() {
@@ -2732,6 +2795,66 @@ export function createPosterApi({ ready, authenticated, wallet, signAuthorizatio
         return { hash, alreadyLeft: false };
       } catch (err) {
         if (crowdfundErrorName(err) === "NotOwner") return { alreadyLeft: true };
+        throw new Error(formatCrowdfundError(err));
+      }
+    },
+
+    async crowdfundSeat({ module } = {}) {
+      const cfg = await loadSiteConfig();
+      const moduleAddr = requireConfiguredAddress("crowdfund module", module);
+      const publicClient = getPublicClient(cfg);
+      const read = (functionName, args) => publicClient.readContract({
+        address: moduleAddr,
+        abi: CROWDFUND_MODULE_ABI,
+        functionName,
+        args,
+      });
+      const [locked, claimable, contribution, boundTask, totalRefund] = await Promise.all([
+        read("locked"),
+        read("claimable", [address]),
+        read("contribution", [address]),
+        read("boundTask"),
+        read("totalRefund"),
+      ]);
+      return {
+        locked: Boolean(locked),
+        claimable,
+        contribution,
+        boundTask,
+        totalRefund,
+        claimableAzl: formatUnits(claimable, 18),
+      };
+    },
+
+    async claimCrowdfund({ module, onProgress } = {}) {
+      const cfg = await loadSiteConfig();
+      const moduleAddr = requireConfiguredAddress("crowdfund module", module);
+      const walletClient = await getWalletClient(wallet, cfg);
+      const publicClient = getPublicClient(cfg);
+      try {
+        let seat = await this.crowdfundSeat({ module });
+        if (seat.claimable === 0n && seat.locked && seat.boundTask > 0n && seat.totalRefund === 0n) {
+          onProgress?.("Recording the refund…");
+          const syncHash = await walletClient.writeContract({
+            address: moduleAddr,
+            abi: CROWDFUND_MODULE_ABI,
+            functionName: "syncRefund",
+            args: [seat.boundTask],
+          });
+          await publicClient.waitForTransactionReceipt({ hash: syncHash });
+          seat = await this.crowdfundSeat({ module });
+        }
+        if (seat.claimable === 0n) throw new Error("Nothing to withdraw.");
+        onProgress?.("The Safe is sending your AZL…");
+        const hash = await walletClient.writeContract({
+          address: moduleAddr,
+          abi: CROWDFUND_MODULE_ABI,
+          functionName: "claim",
+        });
+        await publicClient.waitForTransactionReceipt({ hash });
+        return { hash, amountAzl: formatUnits(seat.claimable, 18) };
+      } catch (err) {
+        if (err instanceof Error && err.message === "Nothing to withdraw.") throw err;
         throw new Error(formatCrowdfundError(err));
       }
     },

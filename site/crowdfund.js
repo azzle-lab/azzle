@@ -32,12 +32,119 @@
     }[ch]));
   }
 
+  function safeHref(url) {
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+      return parsed.href;
+    } catch {
+      return "";
+    }
+  }
+
+  function inlineMd(text) {
+    const re = /(\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+`|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/g;
+    let html = "";
+    let last = 0;
+    for (const match of text.matchAll(re)) {
+      html += esc(text.slice(last, match.index));
+      const token = match[0];
+      if (token.startsWith("**")) html += `<strong>${esc(token.slice(2, -2))}</strong>`;
+      else if (token.startsWith("`")) html += `<code>${esc(token.slice(1, -1))}</code>`;
+      else if (token.startsWith("*")) html += `<em>${esc(token.slice(1, -1))}</em>`;
+      else {
+        const link = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+        const href = link ? safeHref(link[2]) : "";
+        html += href
+          ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(link[1])}</a>`
+          : esc(token);
+      }
+      last = match.index + token.length;
+    }
+    html += esc(text.slice(last));
+    return html;
+  }
+
+  function renderBrief(raw) {
+    const blocks = String(raw ?? "").replace(/\r\n/g, "\n").split(/\n{2,}/);
+    return blocks.map((block) => {
+      const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+      if (!lines.length) return "";
+      if (lines.every((line) => /^[-*]\s+/.test(line))) {
+        return `<ul>${lines.map((line) => `<li>${inlineMd(line.replace(/^[-*]\s+/, ""))}</li>`).join("")}</ul>`;
+      }
+      if (lines.every((line) => /^\d+\.\s+/.test(line))) {
+        return `<ol>${lines.map((line) => `<li>${inlineMd(line.replace(/^\d+\.\s+/, ""))}</li>`).join("")}</ol>`;
+      }
+      return `<p>${lines.map(inlineMd).join("<br>")}</p>`;
+    }).join("");
+  }
+
+  function taskFileName(title) {
+    const slug = String(title || "bounty")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60);
+    return `${slug || "bounty"}-task.md`;
+  }
+
+  function downloadTask(campaign) {
+    const title = String(campaign.title || "Bounty").trim();
+    const brief = String(campaign.brief || "").trim();
+    const file = [
+      `# ${title}`,
+      "",
+      brief,
+      "",
+      `Budget: ${campaign.totalAzl} AZL`,
+      `Bounty: ${inviteUrl(campaign.id)}`,
+      "",
+    ].join("\n");
+    const blob = new Blob([file], { type: "text/markdown;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = taskFileName(title);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
   function setStatus(text, kind) {
     const el = $("rd-crowd-status");
     if (!el) return;
     el.textContent = text || "";
     el.classList.remove("ok", "err");
     if (kind) el.classList.add(kind);
+  }
+
+  function prettyAzl(value) {
+    const text = String(value ?? "");
+    const [whole, frac = ""] = text.split(".");
+    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return frac ? `${grouped}.${frac}` : grouped;
+  }
+
+  function weiToAzl(value) {
+    const wei = BigInt(value);
+    const scale = 10n ** 18n;
+    const whole = wei / scale;
+    const frac = (wei % scale).toString().padStart(18, "0").replace(/0+$/, "");
+    return frac ? `${whole}.${frac}` : whole.toString();
+  }
+
+  function azlToWei(value) {
+    const text = String(value ?? "").trim().replace(/,/g, "");
+    if (!/^\d+(\.\d{1,18})?$/.test(text)) throw new Error("Enter an AZL amount.");
+    const [whole, frac = ""] = text.split(".");
+    return BigInt(whole) * 10n ** 18n + BigInt(frac.padEnd(18, "0"));
+  }
+
+  function passMarkup(label) {
+    const match = String(label ?? "").match(/^(\d+)\s+of\s+(\d+)$/);
+    if (!match) return `<strong>${esc(label)}</strong>`;
+    return `<strong>${esc(match[1])}</strong><span>of</span><strong>${esc(match[2])}</strong>`;
   }
 
   function shortWallet(addr) {
@@ -109,6 +216,17 @@
     input.readOnly = true;
   }
 
+  function sameWallet(value) {
+    return Boolean(wallet) && String(value || "").toLowerCase() === wallet;
+  }
+
+  function seatOf(campaign) {
+    if (!campaign || !wallet) return "visitor";
+    if (sameWallet(campaign.opener?.wallet)) return "opener";
+    if (campaign.members?.some((member) => sameWallet(member.wallet))) return "member";
+    return "visitor";
+  }
+
   function adoptWallet(address) {
     wallet = address ? String(address).toLowerCase() : sessionWallet();
     document.querySelectorAll("#rd-crowd-create input[name='openerWallet'], #rd-crowd-join input[name='wallet']").forEach((input) => {
@@ -122,6 +240,15 @@
       }
     });
     paintWalletPrompt();
+  }
+
+  function refreshSeat() {
+    const campaign = campaigns.find((item) => item.id === openId);
+    const detail = $("rd-crowd-detail");
+    if (!campaign || !detail || detail.hidden) return;
+    const next = seatOf(campaign);
+    if (detail.dataset.seat === next && (next === "visitor" || $("rd-crowd-withdraw"))) return;
+    renderDetail(campaign);
   }
 
   function paintWalletPrompt() {
@@ -163,9 +290,19 @@
     list.innerHTML = campaigns.map((campaign) => `
       <button type="button" class="rd-crowd-row" data-crowd-open="${esc(campaign.id)}">
         <span class="rd-crowd-row-title">${esc(campaign.title)}</span>
-        <span class="rd-crowd-row-meta">${esc(campaign.pledgedAzl)} / ${esc(campaign.totalAzl)} AZL · ${esc(campaign.signaturesLabel)}</span>
+        <span class="rd-crowd-row-meta">${esc(prettyAzl(campaign.pledgedAzl))} / ${esc(prettyAzl(campaign.totalAzl))} AZL · min ${esc(prettyAzl(campaign.minJoinAzl))} · ${esc(campaign.signaturesLabel)}</span>
       </button>
     `).join("");
+  }
+
+  function withdrawForm() {
+    return `
+      <form id="rd-crowd-withdraw" class="rd-crowd-form">
+        <label class="rd-field" id="rd-crowd-withdraw-amount"><span>AZL to take back</span><input name="amountAzl" inputmode="decimal"/></label>
+        <p class="rd-crowd-leave-note" id="rd-crowd-withdraw-note">Checking your AZL…</p>
+        <button type="submit" class="rd-action" id="rd-crowd-withdraw-btn" disabled>Withdraw</button>
+        <p class="rd-crowd-form-error" id="rd-crowd-withdraw-error"></p>
+      </form>`;
   }
 
   function renderDetail(campaign) {
@@ -175,8 +312,10 @@
     list.hidden = true;
     detail.hidden = false;
     closeCreate();
-    const yours = wallet && campaign.members.some((member) => member.wallet === wallet.toLowerCase());
-    const isOpener = wallet && campaign.opener.wallet === wallet.toLowerCase();
+    const seat = seatOf(campaign);
+    const yours = seat === "member";
+    const isOpener = seat === "opener";
+    detail.dataset.seat = seat;
     const members = [
       `<li><span>${esc(campaign.opener.name)}</span><small>${esc(shortWallet(campaign.opener.wallet))} · ${esc(campaign.opener.amountAzl)} AZL</small></li>`,
       ...campaign.members.map((member) => `
@@ -184,21 +323,9 @@
       `),
     ].join("");
     let action = "";
-    if (yours) {
+    if (yours || isOpener) {
       action = `
-        <form id="rd-crowd-contribute" class="rd-crowd-form">
-          <label class="rd-field"><span>Add AZL</span><input name="amountAzl" required inputmode="decimal"/></label>
-          <button type="submit" class="rd-action">Add AZL</button>
-          <p class="rd-crowd-form-error" id="rd-crowd-contribute-error"></p>
-        </form>
-        <form id="rd-crowd-leave" class="rd-crowd-form">
-          <input type="hidden" name="wallet" value="${esc(wallet)}"/>
-          <p class="rd-crowd-leave-note">Removes you from this bounty. The Safe sends your AZL back.</p>
-          <button type="submit" class="rd-action">Leave</button>
-          <p class="rd-crowd-form-error" id="rd-crowd-leave-error"></p>
-        </form>`;
-    } else if (isOpener) {
-      action = `
+        ${withdrawForm()}
         <form id="rd-crowd-contribute" class="rd-crowd-form">
           <label class="rd-field"><span>Add AZL</span><input name="amountAzl" required inputmode="decimal"/></label>
           <button type="submit" class="rd-action">Add AZL</button>
@@ -211,16 +338,21 @@
           <button type="button" class="rd-crowd-connect" data-crowd-connect>Connect your wallet</button>
           <p class="rd-crowd-wallet-known" data-crowd-wallet-known hidden></p>
           <input type="hidden" name="wallet" value=""/>
-          <label class="rd-field"><span>Pledge AZL</span><input name="amountAzl" required inputmode="decimal"/></label>
+          <label class="rd-field"><span>Pledge AZL</span><small>Minimum ${esc(prettyAzl(campaign.minJoinAzl))} AZL</small><input name="amountAzl" required inputmode="decimal"/></label>
           <button type="submit" class="rd-action rd-action--primary">Join</button>
           <p class="rd-crowd-form-error" id="rd-crowd-join-error"></p>
         </form>`;
     }
     detail.innerHTML = `
-      <button type="button" class="rd-crowd-back" id="rd-crowd-back">Back</button>
+      <div class="rd-crowd-detail-bar">
+        <button type="button" class="rd-crowd-back" id="rd-crowd-back"><span aria-hidden="true">←</span> Back</button>
+        <p class="rd-crowd-count" aria-label="${esc(campaign.signaturesLabel)}">${passMarkup(campaign.signaturesLabel)}</p>
+      </div>
       <h2>${esc(campaign.title)}</h2>
-      <p class="rd-crowd-brief">${esc(campaign.brief)}</p>
-      <p class="rd-crowd-figures"><strong>${esc(campaign.pledgedAzl)}</strong> / ${esc(campaign.totalAzl)} AZL<span>${esc(campaign.signaturesLabel)}</span></p>
+      <div class="rd-crowd-brief">${renderBrief(campaign.brief)}</div>
+      <button type="button" class="rd-action rd-crowd-download" id="rd-crowd-download">Download task description for agent</button>
+      <p class="rd-crowd-figures"><strong>${esc(prettyAzl(campaign.pledgedAzl))}</strong><span>/ ${esc(prettyAzl(campaign.totalAzl))} AZL</span></p>
+      <p class="rd-crowd-min">Minimum pledge ${esc(prettyAzl(campaign.minJoinAzl))} AZL</p>
       ${campaign.safe ? `<p class="rd-crowd-safe"><a href="https://basescan.org/address/${esc(campaign.safe)}" target="_blank" rel="noopener noreferrer">Poster Safe</a></p>` : ""}
       <ol class="rd-crowd-members">${members}</ol>
       <div class="rd-crowd-actions">
@@ -231,6 +363,7 @@
     `;
     const walletInput = detail.querySelector('input[name="wallet"]');
     adoptWallet();
+    $("rd-crowd-download")?.addEventListener("click", () => downloadTask(campaign));
     $("rd-crowd-back")?.addEventListener("click", () => {
       openId = null;
       const url = new URL(window.location.href);
@@ -248,8 +381,56 @@
       }
     });
     $("rd-crowd-join")?.addEventListener("submit", (event) => submitJoin(event, campaign));
-    $("rd-crowd-leave")?.addEventListener("submit", (event) => submitLeave(event, campaign));
+    $("rd-crowd-withdraw")?.addEventListener("submit", (event) => submitWithdraw(event, campaign));
     $("rd-crowd-contribute")?.addEventListener("submit", (event) => submitContribute(event, campaign));
+    paintWithdraw(campaign, yours || isOpener);
+  }
+
+  async function paintWithdraw(campaign, canLeave) {
+    const note = $("rd-crowd-withdraw-note");
+    const button = $("rd-crowd-withdraw-btn");
+    const form = $("rd-crowd-withdraw");
+    if (!note || !button || !form) return;
+    form.dataset.mode = "";
+    const amountField = $("rd-crowd-withdraw-amount");
+    const amountInput = amountField?.querySelector("input");
+    let poster;
+    try {
+      poster = requirePoster();
+    } catch {
+      note.textContent = "Connect your wallet.";
+      return;
+    }
+    if (!campaign.module) {
+      note.textContent = "This bounty is not on-chain.";
+      return;
+    }
+    try {
+      const seat = await poster.crowdfundSeat({ module: campaign.module });
+      const refundReady = seat.claimable > 0n || (seat.locked && seat.boundTask > 0n && seat.totalRefund === 0n);
+      if (refundReady) {
+        form.dataset.mode = "claim";
+        if (amountField) amountField.hidden = true;
+        if (amountInput) amountInput.disabled = true;
+        note.textContent = seat.claimable > 0n
+          ? `The Safe will send ${prettyAzl(seat.claimableAzl)} AZL.`
+          : "Record the refund, then the Safe sends your share.";
+        button.disabled = false;
+        return;
+      }
+      if (canLeave && !seat.locked && seat.contribution > 0n) {
+        form.dataset.mode = "leave";
+        if (amountField) amountField.hidden = false;
+        if (amountInput) amountInput.disabled = false;
+        note.textContent = `Your pledge is ${prettyAzl(weiToAzl(seat.contribution))} AZL. A smaller amount returns the whole pledge, then puts the rest back. That is two wallet confirms.`;
+        button.disabled = false;
+        return;
+      }
+      if (amountField) amountField.hidden = true;
+      note.textContent = "Nothing to withdraw yet.";
+    } catch (err) {
+      note.textContent = err.message;
+    }
   }
 
   async function show(id) {
@@ -343,11 +524,20 @@
     form.querySelector("input[name='title']")?.focus();
   }
 
+  function paintBriefCount(form) {
+    const note = $("rd-crowd-brief-note");
+    const brief = form?.elements?.brief;
+    if (!note || !brief) return;
+    note.textContent = `${brief.value.length} / 4000`;
+  }
+
   function bindBudget(form) {
     const range = form?.querySelector(".rd-crowd-budget-range");
     if (!range) return;
     range.addEventListener("input", () => paintBudget(form));
     paintBudget(form);
+    form.elements.brief?.addEventListener("input", () => paintBriefCount(form));
+    paintBriefCount(form);
   }
 
   async function submitCreate(event) {
@@ -396,6 +586,7 @@
       }
       form.reset();
       paintBudget(form);
+      paintBriefCount(form);
       fillWallet(form.elements.openerWallet);
       openId = data.campaign.id;
       if (onCrowdPage()) {
@@ -464,10 +655,10 @@
     }
   }
 
-  async function submitLeave(event, campaign) {
+  async function submitWithdraw(event, campaign) {
     event.preventDefault();
     const form = event.currentTarget;
-    const error = $("rd-crowd-leave-error");
+    const error = $("rd-crowd-withdraw-error");
     error.textContent = "";
     let poster;
     try {
@@ -479,12 +670,40 @@
     setBusy(form, true);
     error.textContent = "Confirm in wallet.";
     try {
-      await poster.leaveCrowdfund({
+      if (form.dataset.mode === "claim") {
+        await poster.claimCrowdfund({
+          module: campaign.module,
+          onProgress: (text) => {
+            error.textContent = text;
+          },
+        });
+        openId = campaign.id;
+        await show(openId);
+        return;
+      }
+      if (form.dataset.mode !== "leave") {
+        error.textContent = "Nothing to withdraw yet.";
+        return;
+      }
+      const body = Object.fromEntries(new FormData(form).entries());
+      const seat = await poster.crowdfundSeat({ module: campaign.module });
+      const take = azlToWei(body.amountAzl);
+      if (take <= 0n || take > seat.contribution) {
+        error.textContent = `Enter up to ${prettyAzl(weiToAzl(seat.contribution))} AZL.`;
+        return;
+      }
+      const keep = seat.contribution - take;
+      if (keep > 0n && keep < azlToWei(campaign.minJoinAzl)) {
+        error.textContent = `The AZL left in has to be at least ${prettyAzl(campaign.minJoinAzl)}, or take the whole pledge back.`;
+        return;
+      }
+      const left = await poster.leaveCrowdfund({
         module: campaign.module,
         onProgress: (text) => {
           error.textContent = text;
         },
       });
+      if (left.alreadyLeft) throw new Error("This wallet is not an owner on the Safe.");
       let data;
       try {
         data = await recordBoard({
@@ -493,8 +712,38 @@
           wallet: poster.address,
         });
       } catch (err) {
-        if (!/not a contributor/.test(err.message)) throw err;
+        if (!/not a contributor|last owner cannot withdraw/.test(err.message)) throw err;
         data = { campaign };
+      }
+      if (keep > 0n) {
+        const keepAzl = weiToAzl(keep);
+        error.textContent = `Putting ${prettyAzl(keepAzl)} AZL back. Confirm in wallet.`;
+        try {
+          const joined = await poster.joinCrowdfund({
+            module: campaign.module,
+            amountAzl: keepAzl,
+            onProgress: (text) => {
+              error.textContent = text;
+            },
+          });
+          if (joined.alreadyOwner) throw new Error("This wallet is still an owner, so the rest was not pledged again.");
+        } catch (err) {
+          throw new Error(`${err.message} The whole pledge is already back in this wallet. Join again with ${prettyAzl(keepAzl)} AZL.`);
+        }
+        const member = campaign.members.find((item) => sameWallet(item.wallet));
+        const name = sameWallet(campaign.opener.wallet) ? campaign.opener.name : (member?.name || "Owner");
+        try {
+          data = await recordBoard({
+            action: "join",
+            id: campaign.id,
+            name,
+            wallet: poster.address,
+            amountAzl: keepAzl,
+          });
+        } catch (err) {
+          if (!/already on this bounty/.test(err.message)) throw err;
+          data = { campaign };
+        }
       }
       openId = data.campaign.id;
       await show(openId);
@@ -623,8 +872,12 @@
     adoptWallet();
     window.addEventListener("azzle-wallet-change", (event) => {
       adoptWallet(event.detail?.address || "");
+      refreshSeat();
     });
-    window.addEventListener("azzle-poster-ready", () => adoptWallet());
+    window.addEventListener("azzle-poster-ready", () => {
+      adoptWallet();
+      refreshSeat();
+    });
     const params = new URLSearchParams(window.location.search);
     if (onCrowdPage()) {
       openId = params.get("crowd");
