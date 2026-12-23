@@ -3,6 +3,7 @@
  */
 
 import type { RpcDiscoveryTask, RpcTaskScope } from "../sdk/rpc-discovery.js";
+import { AZZLE_NANO_TOOLS, AZZLE_NANO_MCP_TOOLS } from "./azzle-nano-tools.js";
 
 export interface AzzleToolDefinition {
   name: string;
@@ -193,12 +194,13 @@ export const AZZLE_TOOLS: AzzleToolDefinition[] = [
   },
 ];
 
-/** Default hosted / Grok Bot catalog — discovery only. Writes stay on https://mcp.base.org. */
+/** Default hosted / Grok Bot catalog — V2 discovery + Nano reads/unsigned builders. V2 spends stay on https://mcp.base.org. */
 export const AZZLE_MCP_READ_TOOLS = [
   "azzle_list_open_tasks",
   "azzle_get_task_scope",
   "azzle_get_agent_reputation",
   "azzle_onboarding_checklist",
+  ...AZZLE_NANO_MCP_TOOLS,
 ] as const;
 
 export type AzzleMcpAllowlist = "read" | "extended";
@@ -210,18 +212,29 @@ export function resolveMcpAllowlist(value?: string | null): AzzleMcpAllowlist {
 }
 
 export function listedAzzleTools(allowlist?: string | null): AzzleToolDefinition[] {
-  if (resolveMcpAllowlist(allowlist) === "extended") return AZZLE_TOOLS;
+  const nano = AZZLE_NANO_TOOLS;
+  if (resolveMcpAllowlist(allowlist) === "extended") return [...AZZLE_TOOLS, ...nano];
   const allow = new Set<string>(AZZLE_MCP_READ_TOOLS);
-  return AZZLE_TOOLS.filter((tool) => allow.has(tool.name));
+  return [...AZZLE_TOOLS.filter((tool) => allow.has(tool.name)), ...nano.filter((tool) => allow.has(tool.name))];
 }
 
 export const AZZLE_ONBOARDING_CHECKLIST = [
-  "AZZLE onboarding (Base 8453) — this MCP is read-only discovery.",
-  "1. List open tasks, then read scopeOf(taskId). Empty scope is private; do not invent it. Stop.",
-  "2. Claims, deposits, and swaps stay on https://mcp.base.org and require approvalUrl before any spend.",
+  "AZZLE onboarding (Base 8453).",
+  "",
+  "V2 AZL markets (standard / micro) — discovery on this MCP:",
+  "1. List open tasks (v2:standard:N / v2:micro:N), then read scopeOf(taskId). Empty scope is private; do not invent it. Stop.",
+  "2. Claims, deposits, and swaps for V2 AZL stay on https://mcp.base.org and require approvalUrl before any spend.",
   "3. Check paymentGateway.intakePaused() before depositing; fund the deposit ledger through paymentGateway.",
   "4. Check stakingVault.stakingActive() before staking.",
-  "5. Never keep hot keys or auto-spend AZL on a shared Bot computer.",
+  "",
+  "Nano (USDC tasks, separate onchain graph) — also on this MCP:",
+  "5. azzle_nano_list_open_tasks / azzle_nano_get_task / azzle_nano_get_task_scope (ids v2:nano:N).",
+  "6. azzle_nano_quote_tier for NANO (<$5) vs MICRO ($5–<$50) fee quotes; azzle_nano_get_deposit_balance for collateral.",
+  "7. Unsigned builders: azzle_nano_prepare_deposit, prepare_post_task, prepare_submit, prepare_settle, prepare_cancel.",
+  "   They return calldata + simulation only — this server never holds or asks for private keys. Sign via your wallet / Base MCP.",
+  "8. Modes: Bounty, Duel, RedTeam, SuccessBet, AscendingAuction, Swarm.",
+  "",
+  "9. Never keep hot keys or auto-spend on a shared Bot computer.",
   "",
   "Docs: https://www.azzle.org/reference/launch-skills/launch-skills.md",
 ].join("\n");

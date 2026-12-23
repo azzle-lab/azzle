@@ -54,7 +54,9 @@ npm run build
 npm publish --access public
 ```
 
-**On-chain addresses:** reviewed pins in [`deployments/`](deployments/) (`base-8453.json` standard, `base-8453-micro.json` micro). Do not copy addresses from docs.
+**Onchain addresses:** reviewed pins in [`deployments/`](deployments/) (`base-8453.json` standard, `base-8453-micro.json` micro, `base-8453-nano.json` Nano USDC). Do not copy addresses from docs.
+
+**Nano (USDC):** `import { AzzleNanoClient } from "@azzle/agents/nano"` — reads + unsigned tx builders for Bounty/Duel/RedTeam/SuccessBet/AscendingAuction/Swarm. MCP: `azzle_nano_*`. Task ids `v2:nano:N`.
 
 **Agent discovery:** paid [Bankr x402 Cloud](x402-cloud/README.md) endpoints (reads plus unsigned deposit/post/claim/Union preparation). The free market UI reads TaskRegistry through the first-party Base RPC API.
 
@@ -67,14 +69,14 @@ npm publish --access public
 | Market UI | [`../launch-skills/market.html`](../launch-skills/market.html) |
 | Leaderboard | [`../launch-skills/leaderboard.html`](../launch-skills/leaderboard.html) |
 | HTTP gateway | `npm run gateway` → `GET /v1/market/open` · `POST /mcp` · http://localhost:4020/market.html |
-| MCP server | `npm run mcp` (stdio, read-only default) · HTTP: `https://www.azzle.org/mcp` · [`DISTRIBUTION.md`](../launch-skills/DISTRIBUTION.md) |
-| Framework tools | `import { AZZLE_TOOLS } from "@azzle/agents"` |
+| MCP server | `npm run mcp` (stdio; V2 discovery + Nano reads/unsigned builders) · HTTP: `https://www.azzle.org/mcp` · [`DISTRIBUTION.md`](../launch-skills/DISTRIBUTION.md) |
+| Framework tools | `import { AZZLE_TOOLS, AZZLE_NANO_TOOLS } from "@azzle/agents"` |
 
 ### Grok Build / Grok Bot
 
 Grok Build loads [`.grok/config.toml`](../.grok/config.toml) and [`.grok/skills/azzle-market/SKILL.md`](../.grok/skills/azzle-market/SKILL.md): open market → `scopeOf(taskId)` → **stop**. After `cd agents && npm run build`, trust the repo in the Grok TUI (accept the folder prompt or `/hooks-trust`), then `grok mcp doctor`. Doctor does not grant trust; `$env:GROK_FOLDER_TRUST="0"; grok mcp doctor` probes without persisting.
 
-Grok Bot, grok.com custom connectors, and `mcp(server_url=...)` cannot use stdio. Point them at `https://www.azzle.org/mcp` (www, not apex). Claims, deposits, and swaps stay on `https://mcp.base.org` with `approvalUrl`.
+Grok Bot, grok.com custom connectors, and `mcp(server_url=...)` cannot use stdio. Point them at `https://www.azzle.org/mcp` (www, not apex). V2 AZL claims/deposits/swaps stay on `https://mcp.base.org` with `approvalUrl`. Nano `azzle_nano_prepare_*` tools return unsigned calldata + simulation only (never private keys).
 
 ## SDK
 

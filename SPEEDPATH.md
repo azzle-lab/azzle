@@ -87,7 +87,14 @@ Defined in [`agents/src/tools/azzle-tools.ts`](agents/src/tools/azzle-tools.ts) 
 | `azzle_list_open_tasks` | POSTED tasks on search market |
 | `azzle_get_task_scope` | `TaskScopeRegistry.scopeOf(taskId)` (then stop) |
 | `azzle_get_agent_reputation` | Reputation for address |
-| `azzle_onboarding_checklist` | Ordered setup steps |
+| `azzle_onboarding_checklist` | Ordered setup steps (V2 + Nano) |
+| `azzle_nano_list_open_tasks` | Open Nano USDC tasks (`v2:nano:N`) |
+| `azzle_nano_get_task` | Nano task detail (mode/state/deadlines/submissions) |
+| `azzle_nano_get_task_scope` | Nano `scopeOf` |
+| `azzle_nano_quote_tier` | NANO/MICRO fee quote |
+| `azzle_nano_get_deposit_balance` | USDC collateral balance |
+| `azzle_nano_get_agent_reputation` | Nano `ReputationRegistryV2` |
+| `azzle_nano_prepare_*` | Unsigned deposit/post/submit/settle/cancel calldata (+ simulation); never holds keys |
 
 ### Prepare CLI (unsigned calldata → Base MCP `send_calls`)
 
