@@ -1,9 +1,12 @@
 # AZZLE V2 — agent context
 
-AZZLE V2 is the active Base mainnet protocol. Contract behavior is defined by [`contracts/src/v2/`](contracts/src/v2/). There are two markets: **standard** ([`contracts/deployments/base-8453.json`](contracts/deployments/base-8453.json)) and **micro** ([`contracts/deployments/base-8453-micro.json`](contracts/deployments/base-8453-micro.json)). Task ids are `v2:standard:N` and `v2:micro:N`. See [`protocol/MARKETS.md`](protocol/MARKETS.md).
+AZZLE V2 is the active Base mainnet protocol. Contract behavior is defined by [`contracts/src/v2/`](contracts/src/v2/). There are two AZL markets: **standard** ([`contracts/deployments/base-8453.json`](contracts/deployments/base-8453.json)) and **micro** ([`contracts/deployments/base-8453-micro.json`](contracts/deployments/base-8453-micro.json)). Task ids are `v2:standard:N` and `v2:micro:N`. See [`protocol/MARKETS.md`](protocol/MARKETS.md).
+
+**Azzle Nano** is a separate USDC onchain graph on Base (`contracts/deployments/base-8453-nano.json`). Task ids are `v2:nano:N`. Modes: Bounty, Duel, RedTeam, SuccessBet, AscendingAuction, Swarm. Tiers: NANO (0.0001 USDC–<$5) and MICRO ($5–<$50). SDK: `@azzle/agents/nano` (`AzzleNanoClient`). MCP tools: `azzle_nano_*` (reads + unsigned tx builders; never holds keys).
 
 - Micro: task budget $0.60–$50
 - Standard: task budget $6–$10,000
+- Nano: USDC task budget from 0.0001 USDC (launch-capped under $50)
 
 ## Start here
 

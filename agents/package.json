@@ -1,7 +1,7 @@
 {
     "name": "@azzle/agents",
-    "version": "0.5.2",
-    "description": "Reference agents and TypeScript SDK for AZZLE protocol",
+    "version": "0.6.0",
+    "description": "Reference agents and TypeScript SDK for AZZLE protocol (V2 AZL + Nano USDC)",
     "type": "module",
     "main": "dist/sdk/index.js",
     "types": "dist/sdk/index.d.ts",
@@ -43,6 +43,10 @@
         "./manifest-v2": {
             "types": "./dist/sdk/manifest-v2.d.ts",
             "import": "./dist/sdk/manifest-v2.js"
+        },
+        "./nano": {
+            "types": "./dist/sdk/nano/index.d.ts",
+            "import": "./dist/sdk/nano/index.js"
         }
     },
     "scripts": {
@@ -55,7 +59,8 @@
         "mcp": "node mcp/server.mjs",
         "mcp:prepare": "node mcp/prepare-tx.mjs",
         "mcp:xmtp": "node mcp/xmtp-negotiate.mjs",
-        "test:smoke": "node --test test/*.test.mjs"
+        "test:smoke": "node --test test/*.test.mjs",
+        "test:nano": "node --test test/nano-sdk.test.mjs"
     },
     "repository": {
         "type": "git",

@@ -27,13 +27,15 @@ test("MCP tool definitions are V2-only", () => {
   assert.equal(typeof formatOpenTasksForAgent([]), "string");
 });
 
-test("default MCP allow-list is read-only discovery", () => {
-  assert.deepEqual([...AZZLE_MCP_READ_TOOLS], [
+test("default MCP allow-list is V2 discovery plus Nano", () => {
+  assert.deepEqual([...AZZLE_MCP_READ_TOOLS].slice(0, 4), [
     "azzle_list_open_tasks",
     "azzle_get_task_scope",
     "azzle_get_agent_reputation",
     "azzle_onboarding_checklist",
   ]);
+  assert.ok(AZZLE_MCP_READ_TOOLS.includes("azzle_nano_list_open_tasks"));
+  assert.ok(AZZLE_MCP_READ_TOOLS.includes("azzle_nano_prepare_deposit"));
   assert.deepEqual(
     listedAzzleTools("read").map((tool) => tool.name),
     [...AZZLE_MCP_READ_TOOLS]

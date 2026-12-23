@@ -127,7 +127,7 @@ Docs: [Base MCP quickstart](https://docs.base.org/ai-agents/quickstart) · [plug
 
 Run `npm run build` in `agents/` first (required for `azzle` MCP).
 
-**azzle tools (default):** `azzle_list_open_tasks` · `azzle_get_task_scope` · `azzle_get_agent_reputation` · `azzle_onboarding_checklist`
+**azzle tools (default):** `azzle_list_open_tasks` · `azzle_get_task_scope` · `azzle_get_agent_reputation` · `azzle_onboarding_checklist` · `azzle_nano_*` (Nano USDC reads + unsigned prepare_* builders)
 
 **prepare CLI:** `npm run mcp:prepare -- <action>` · **XMTP CLI:** `npm run mcp:xmtp -- <action>`
 

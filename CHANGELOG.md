@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Azzle Nano MCP + SDK (2026-12-23)
+
+Nano USDC graph on Base (8453): bundled `base-8453-nano.json` + ABIs, `AzzleNanoClient` (`@azzle/agents/nano`) with reads and unsigned tx builders, MCP `azzle_nano_*` tools (list/get/scope/quote/deposit/reputation + prepare deposit/post/submit/settle/cancel). Modes: Bounty, Duel, RedTeam, SuccessBet, AscendingAuction, Swarm. Server never holds keys. Existing V2 AZL tools unchanged.
+
 ## Unreleased — x402 Union writes (2026-08-25)
 
 Bankr x402 Cloud gains `azzle-stake`, `azzle-unstake`, `azzle-bank-credits`, and `azzle-claim-earnings`: paid unsigned calldata for Union `approve`+`stake`, immediate `unstake`, `bankCredits()`, and `claim`/`claimPayout`. Paying the API does not mutate the vault; the caller still signs on Base. Union UI Withdrawable AZL now shows the wallet's staked balance (V2 has no unstake queue).

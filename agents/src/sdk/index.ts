@@ -127,6 +127,37 @@ export {
   resolveMcpAllowlist,
 } from "../tools/azzle-tools.js";
 export type { AzzleMcpAllowlist, AzzleToolDefinition } from "../tools/azzle-tools.js";
+export {
+  AZZLE_NANO_TOOLS,
+  AZZLE_NANO_MCP_TOOLS,
+  formatNanoOpenTasks,
+} from "../tools/azzle-nano-tools.js";
+export {
+  AzzleNanoClient,
+  loadNanoManifest,
+  loadNanoAbis,
+  namespacedNanoTaskId,
+  parseNanoTaskRef,
+  normalizeNanoMode,
+  encodeModeParams,
+  modeParamSchema,
+  asWorkHash,
+  NANO_TASK_STATE_NAMES,
+  NANO_TIER_NAMES,
+} from "./nano/index.js";
+export type {
+  AzzleNanoClientOptions,
+  NanoModeName,
+  NanoTaskRef,
+  NanoTaskDetail,
+  NanoOpenTaskSummary,
+  NanoTaskQuote,
+  NanoDepositBalance,
+  NanoReputation,
+  SimulatedTxBatch,
+  UnsignedTx,
+  NanoManifest,
+} from "./nano/index.js";
 export { ChainEventRpcDiscovery } from "./xmtp/chain-event-indexer.js";
 export type { RpcDiscoveryConfig, RpcDiscoveryTask, RpcTaskScope } from "./rpc-discovery.js";
 export type { TaskTerms, ExecutionReceipt } from "./types.js";

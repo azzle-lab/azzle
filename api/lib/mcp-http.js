@@ -9,18 +9,42 @@ import { base } from "viem/chains";
 import { normalizeMarket, parseTaskRef, requireLiveMarket } from "./markets.js";
 import { readOnchainTaskScope } from "./task-scope.js";
 import { listV2Tasks } from "./tasks-rpc-v2.js";
+import {
+  formatNanoOpenTasks,
+  nanoGetDepositBalance,
+  nanoGetReputation,
+  nanoGetTask,
+  nanoGetTaskScope,
+  nanoListOpenTasks,
+  nanoPrepareCancel,
+  nanoPrepareDeposit,
+  nanoPreparePostTask,
+  nanoPrepareSettle,
+  nanoPrepareSubmit,
+  nanoQuoteTier,
+} from "./nano/handler.js";
 
-const MCP_VERSION = "0.5.0";
+const MCP_VERSION = "0.6.0";
 const PROTOCOL_VERSIONS = ["2025-11-25", "2024-11-05"];
 const WRITE_HINT =
-  "Claims, deposits, and swaps are not on this server. Use https://mcp.base.org and wait for approvalUrl.";
+  "V2 AZL claims, deposits, and swaps are not on this server. Use https://mcp.base.org and wait for approvalUrl. Nano prepare_* tools return unsigned calldata only.";
 const ONBOARDING = [
-  "AZZLE onboarding (Base 8453) — this MCP is read-only discovery.",
-  "1. List open tasks, then read scopeOf(taskId). Empty scope is private; do not invent it. Stop.",
-  "2. Claims, deposits, and swaps stay on https://mcp.base.org and require approvalUrl before any spend.",
+  "AZZLE onboarding (Base 8453).",
+  "",
+  "V2 AZL markets (standard / micro) — discovery on this MCP:",
+  "1. List open tasks (v2:standard:N / v2:micro:N), then read scopeOf(taskId). Empty scope is private; do not invent it. Stop.",
+  "2. Claims, deposits, and swaps for V2 AZL stay on https://mcp.base.org and require approvalUrl before any spend.",
   "3. Check paymentGateway.intakePaused() before depositing; fund the deposit ledger through paymentGateway.",
   "4. Check stakingVault.stakingActive() before staking.",
-  "5. Never keep hot keys or auto-spend AZL on a shared Bot computer.",
+  "",
+  "Nano (USDC tasks, separate onchain graph) — also on this MCP:",
+  "5. azzle_nano_list_open_tasks / azzle_nano_get_task / azzle_nano_get_task_scope (ids v2:nano:N).",
+  "6. azzle_nano_quote_tier for NANO (<$5) vs MICRO ($5–<$50) fee quotes; azzle_nano_get_deposit_balance for collateral.",
+  "7. Unsigned builders: azzle_nano_prepare_deposit, prepare_post_task, prepare_submit, prepare_settle, prepare_cancel.",
+  "   They return calldata + simulation only — this server never holds or asks for private keys. Sign via your wallet / Base MCP.",
+  "8. Modes: Bounty, Duel, RedTeam, SuccessBet, AscendingAuction, Swarm.",
+  "",
+  "9. Never keep hot keys or auto-spend on a shared Bot computer.",
   "",
   "Docs: https://www.azzle.org/reference/launch-skills/launch-skills.md",
 ].join("\n");
@@ -32,13 +56,24 @@ const MARKET_PARAM = {
   description: "Task market. Standard and micro do not share escrow, deposits, credits, or reputation.",
 };
 
-// MCP tool annotations (spec 2025-11-25): all four tools are read-only. Chain-reading tools
-// touch an open world (Base RPC); the onboarding checklist is a static string.
+// MCP tool annotations (spec 2025-11-25): V2 discovery + Nano reads/unsigned builders.
+// Unsigned builders do not sign or spend; they only return calldata + simulation.
 const TOOL_ANNOTATIONS = {
   azzle_list_open_tasks: { title: "List open Azzle tasks", openWorldHint: true },
   azzle_get_task_scope: { title: "Get Azzle task scope", openWorldHint: true },
   azzle_get_agent_reputation: { title: "Get Azzle agent reputation", openWorldHint: true },
   azzle_onboarding_checklist: { title: "Azzle onboarding checklist", openWorldHint: false },
+  azzle_nano_list_open_tasks: { title: "List open Azzle Nano tasks", openWorldHint: true },
+  azzle_nano_get_task: { title: "Get Azzle Nano task", openWorldHint: true },
+  azzle_nano_get_task_scope: { title: "Get Azzle Nano task scope", openWorldHint: true },
+  azzle_nano_quote_tier: { title: "Quote Azzle Nano tier fees", openWorldHint: true },
+  azzle_nano_get_deposit_balance: { title: "Get Azzle Nano deposit balance", openWorldHint: true },
+  azzle_nano_get_agent_reputation: { title: "Get Azzle Nano reputation", openWorldHint: true },
+  azzle_nano_prepare_deposit: { title: "Prepare Nano USDC deposit txs", openWorldHint: true },
+  azzle_nano_prepare_post_task: { title: "Prepare Nano postMode tx", openWorldHint: true },
+  azzle_nano_prepare_submit: { title: "Prepare Nano submit/bid/bet txs", openWorldHint: true },
+  azzle_nano_prepare_settle: { title: "Prepare Nano pick/settle txs", openWorldHint: true },
+  azzle_nano_prepare_cancel: { title: "Prepare Nano cancel tx", openWorldHint: true },
 };
 
 function withAnnotations(tool) {
@@ -103,13 +138,170 @@ const BASE_TOOLS = [
   {
     name: "azzle_onboarding_checklist",
     description:
-      "Return the ordered AZZLE onboarding steps. Discovery is read-only; claims, deposits, and swaps stay on Base MCP with approvalUrl.",
+      "Return the ordered AZZLE onboarding steps (V2 AZL discovery + Nano USDC). Nano prepare_* tools return unsigned calldata only.",
     inputSchema: {
       type: "object",
       properties: {
-        protocolVersion: { type: "string", enum: ["v2"], default: "v2", description: "Canonical AZZLE V2 protocol." },
+        protocolVersion: { type: "string", enum: ["v2", "nano"], default: "v2", description: "v2 or nano (checklist covers both)." },
       },
       required: [],
+    },
+  },
+  {
+    name: "azzle_nano_list_open_tasks",
+    description: "List open Azzle Nano tasks (POSTED + MODE). Amounts are USDC. Task ids are v2:nano:N.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        protocolVersion: { type: "string", enum: ["nano"], default: "nano" },
+        limit: { type: "number", description: "Max tasks (default 25)" },
+        mode: {
+          type: "string",
+          enum: ["bounty", "duel", "redTeam", "successBet", "ascendingAuction", "swarm"],
+          description: "Optional mode filter",
+        },
+      },
+      required: [],
+    },
+  },
+  {
+    name: "azzle_nano_get_task",
+    description: "Fetch one Nano task: state, mode, deadlines, quote/tier, submissions when available.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        protocolVersion: { type: "string", enum: ["nano"], default: "nano" },
+        taskId: { type: "string", description: "v2:nano:N" },
+      },
+      required: ["taskId"],
+    },
+  },
+  {
+    name: "azzle_nano_get_task_scope",
+    description: "Read Nano TaskScopeRegistry.scopeOf(taskId). Empty scope is private.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        protocolVersion: { type: "string", enum: ["nano"], default: "nano" },
+        taskId: { type: "string", description: "v2:nano:N" },
+      },
+      required: ["taskId"],
+    },
+  },
+  {
+    name: "azzle_nano_quote_tier",
+    description: "Quote Nano tier fees for a USDC amount (usd6). NANO (<$5) or MICRO ($5–<$50).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        protocolVersion: { type: "string", enum: ["nano"], default: "nano" },
+        amountUsd6: { type: "string", description: "USDC base units (6 decimals)" },
+      },
+      required: ["amountUsd6"],
+    },
+  },
+  {
+    name: "azzle_nano_get_deposit_balance",
+    description: "Read Nano AgentDepositVault balance for an address.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        protocolVersion: { type: "string", enum: ["nano"], default: "nano" },
+        address: { type: "string", description: "EVM address" },
+      },
+      required: ["address"],
+    },
+  },
+  {
+    name: "azzle_nano_get_agent_reputation",
+    description: "Read Nano ReputationRegistryV2 for an address.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        protocolVersion: { type: "string", enum: ["nano"], default: "nano" },
+        address: { type: "string", description: "EVM address" },
+      },
+      required: ["address"],
+    },
+  },
+  {
+    name: "azzle_nano_prepare_deposit",
+    description: "Build unsigned USDC approve+deposit txs. Returns calldata + simulation. Never asks for keys.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        protocolVersion: { type: "string", enum: ["nano"], default: "nano" },
+        from: { type: "string", description: "Sender address" },
+        amountUsd6: { type: "string", description: "USDC base units" },
+      },
+      required: ["from", "amountUsd6"],
+    },
+  },
+  {
+    name: "azzle_nano_prepare_post_task",
+    description: "Build unsigned postMode tx for a Nano mode. paramsJson holds mode abi.encode fields.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        protocolVersion: { type: "string", enum: ["nano"], default: "nano" },
+        from: { type: "string" },
+        mode: {
+          type: "string",
+          enum: ["bounty", "duel", "redTeam", "successBet", "ascendingAuction", "swarm"],
+        },
+        amountUsd6: { type: "string" },
+        taskDeadline: { type: "number" },
+        paramsJson: { type: "string", description: "JSON object of mode params" },
+      },
+      required: ["from", "mode", "amountUsd6", "taskDeadline", "paramsJson"],
+    },
+  },
+  {
+    name: "azzle_nano_prepare_submit",
+    description: "Build unsigned submit/join/bet/take/contribute txs for a Nano mode task.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        protocolVersion: { type: "string", enum: ["nano"], default: "nano" },
+        from: { type: "string" },
+        taskId: { type: "string" },
+        action: { type: "string" },
+        workHash: { type: "string" },
+        betYes: { type: "boolean" },
+        stakeUsd6: { type: "string" },
+        minPriceUsd6: { type: "string" },
+      },
+      required: ["from", "taskId"],
+    },
+  },
+  {
+    name: "azzle_nano_prepare_settle",
+    description: "Build unsigned pick/settle/approve/accept/resolve/reject/close/claim txs.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        protocolVersion: { type: "string", enum: ["nano"], default: "nano" },
+        from: { type: "string" },
+        taskId: { type: "string" },
+        action: { type: "string" },
+        indexOrMask: { type: "string" },
+        bettor: { type: "string" },
+        recipient: { type: "string" },
+      },
+      required: ["from", "taskId", "action"],
+    },
+  },
+  {
+    name: "azzle_nano_prepare_cancel",
+    description: "Build unsigned TaskRegistry.cancel for a classic (non-MODE) Nano task.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        protocolVersion: { type: "string", enum: ["nano"], default: "nano" },
+        from: { type: "string" },
+        taskId: { type: "string" },
+      },
+      required: ["from", "taskId"],
     },
   },
 ];
@@ -262,15 +454,19 @@ async function getAgentReputation(address, market) {
 }
 
 async function callTool(name, args = {}) {
-  const requestedVersion = String(args?.protocolVersion ?? "v2");
-  if (requestedVersion !== "v2") {
-    return textResult("Only AZZLE V2 is supported.", true);
+  const isNano = String(name).startsWith("azzle_nano_");
+  const requestedVersion = String(args?.protocolVersion ?? (isNano ? "nano" : "v2"));
+  if (isNano) {
+    if (requestedVersion !== "nano" && requestedVersion !== "v2") {
+      return textResult("Nano tools use protocolVersion nano.", true);
+    }
+  } else if (name === "azzle_onboarding_checklist") {
+    /* checklist covers both */
+  } else if (requestedVersion !== "v2") {
+    return textResult("Only AZZLE V2 is supported for this tool (or use azzle_nano_* for Nano).", true);
   }
   if (!ALLOWED.has(name)) {
-    return textResult(
-      `Tool ${name} is not in the default read-only catalog (open tasks, scopeOf, reputation, onboarding). ${WRITE_HINT}`,
-      true
-    );
+    return textResult(`Tool ${name} is not in the default catalog. ${WRITE_HINT}`, true);
   }
 
   switch (name) {
@@ -298,6 +494,91 @@ async function callTool(name, args = {}) {
       return textResult(JSON.stringify(await getAgentReputation(String(args?.address ?? ""), args?.market), null, 2));
     case "azzle_onboarding_checklist":
       return textResult(ONBOARDING);
+    case "azzle_nano_list_open_tasks": {
+      const tasks = await nanoListOpenTasks({ limit: args?.limit, mode: args?.mode });
+      return textResult(formatNanoOpenTasks(tasks));
+    }
+    case "azzle_nano_get_task": {
+      const task = await nanoGetTask(String(args?.taskId ?? ""));
+      return textResult(task ? JSON.stringify(task, null, 2) : `Task ${args?.taskId} not found`);
+    }
+    case "azzle_nano_get_task_scope": {
+      const row = await nanoGetTaskScope(String(args?.taskId ?? ""));
+      if (row.discovery === "private" || !row.scope) {
+        return textResult(`task ${row.taskId} · private — TaskScopeRegistry.scopeOf is empty. Do not invent scope. Stop.`);
+      }
+      return textResult(`task ${row.taskId} · open\n${row.scope}`);
+    }
+    case "azzle_nano_quote_tier":
+      return textResult(JSON.stringify(await nanoQuoteTier(String(args?.amountUsd6 ?? "0")), null, 2));
+    case "azzle_nano_get_deposit_balance":
+      return textResult(JSON.stringify(await nanoGetDepositBalance(String(args?.address ?? "")), null, 2));
+    case "azzle_nano_get_agent_reputation":
+      return textResult(JSON.stringify(await nanoGetReputation(String(args?.address ?? "")), null, 2));
+    case "azzle_nano_prepare_deposit":
+      return textResult(
+        JSON.stringify(await nanoPrepareDeposit(String(args?.from ?? ""), String(args?.amountUsd6 ?? "0")), null, 2)
+      );
+    case "azzle_nano_prepare_post_task": {
+      let params = {};
+      try {
+        params = JSON.parse(String(args?.paramsJson ?? "{}"));
+      } catch {
+        throw new Error("paramsJson must be valid JSON");
+      }
+      return textResult(
+        JSON.stringify(
+          await nanoPreparePostTask({
+            from: String(args?.from ?? ""),
+            mode: String(args?.mode ?? ""),
+            amountUsd6: String(args?.amountUsd6 ?? "0"),
+            taskDeadline: Number(args?.taskDeadline ?? 0),
+            params,
+          }),
+          null,
+          2
+        )
+      );
+    }
+    case "azzle_nano_prepare_submit":
+      return textResult(
+        JSON.stringify(
+          await nanoPrepareSubmit({
+            from: String(args?.from ?? ""),
+            taskId: String(args?.taskId ?? ""),
+            action: args?.action ? String(args.action) : undefined,
+            workHash: args?.workHash ? String(args.workHash) : undefined,
+            betYes: typeof args?.betYes === "boolean" ? args.betYes : undefined,
+            stakeUsd6: args?.stakeUsd6 != null ? String(args.stakeUsd6) : undefined,
+            minPriceUsd6: args?.minPriceUsd6 != null ? String(args.minPriceUsd6) : undefined,
+          }),
+          null,
+          2
+        )
+      );
+    case "azzle_nano_prepare_settle":
+      return textResult(
+        JSON.stringify(
+          await nanoPrepareSettle({
+            from: String(args?.from ?? ""),
+            taskId: String(args?.taskId ?? ""),
+            action: String(args?.action ?? ""),
+            indexOrMask: args?.indexOrMask != null ? String(args.indexOrMask) : undefined,
+            bettor: args?.bettor ? String(args.bettor) : undefined,
+            recipient: args?.recipient ? String(args.recipient) : undefined,
+          }),
+          null,
+          2
+        )
+      );
+    case "azzle_nano_prepare_cancel":
+      return textResult(
+        JSON.stringify(
+          await nanoPrepareCancel({ from: String(args?.from ?? ""), taskId: String(args?.taskId ?? "") }),
+          null,
+          2
+        )
+      );
     default:
       return textResult(`Unknown tool: ${name}`, true);
   }
@@ -323,7 +604,7 @@ async function handleMethod(method, params) {
           websiteUrl: "https://www.azzle.org",
         },
         instructions:
-          "Read-only AZZLE discovery on Base. List open tasks, read scopeOf, then stop. Writes stay on https://mcp.base.org.",
+          "AZZLE discovery on Base: V2 AZL markets (read-only) plus Nano USDC reads and unsigned tx builders. Nano prepare_* never holds keys. V2 spends stay on https://mcp.base.org.",
       };
     }
     case "ping":

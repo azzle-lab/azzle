@@ -65,8 +65,11 @@ test("stateless POST /mcp initializes and lists the read-only catalog", async ()
       params: { name: "azzle_onboarding_checklist", arguments: { protocolVersion: "v2" } },
     });
     const text = onboarded.result.content[0].text;
-    assert.match(text, /read-only/);
+    assert.match(text, /Nano/);
     assert.match(text, /mcp\.base\.org/);
+    assert.match(text, /never holds or asks for private keys/i);
+    assert.ok(names.includes("azzle_nano_list_open_tasks"));
+    assert.ok(names.includes("azzle_nano_prepare_deposit"));
 
     const blocked = await rpc(url, {
       jsonrpc: "2.0",
@@ -75,7 +78,7 @@ test("stateless POST /mcp initializes and lists the read-only catalog", async ()
       params: { name: "azzle_get_task", arguments: { protocolVersion: "v2", taskId: "v2:standard:1" } },
     });
     assert.equal(blocked.result.isError, true);
-    assert.match(blocked.result.content[0].text, /read-only catalog/);
+    assert.match(blocked.result.content[0].text, /catalog/);
   });
 });
 

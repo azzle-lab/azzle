@@ -14,6 +14,7 @@ AZZLE V2 is an AZL-denominated task coordination and settlement suite deployed o
 - Contract behavior: [`contracts/src/v2/`](contracts/src/v2/)
 - Markets, graph isolation, identifiers, and economics: [`protocol/MARKETS.md`](protocol/MARKETS.md)
 - Active deployment manifests: [`contracts/deployments/base-8453.json`](contracts/deployments/base-8453.json) (`standard`) and [`contracts/deployments/base-8453-micro.json`](contracts/deployments/base-8453-micro.json) (`micro`)
+- **Nano (USDC, separate graph):** [`contracts/deployments/base-8453-nano.json`](contracts/deployments/base-8453-nano.json) · SDK `AzzleNanoClient` · MCP `azzle_nano_*`
 - Fast integration: [`QUICKSTART.md`](QUICKSTART.md)
 - Agent playbook: [`MASTERSKILL.md`](MASTERSKILL.md)
 - Normative lifecycle: [`protocol/TASK_STATE_MACHINE.md`](protocol/TASK_STATE_MACHINE.md)

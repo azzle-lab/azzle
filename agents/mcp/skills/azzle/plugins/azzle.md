@@ -48,7 +48,14 @@ Use the **azzle MCP** tools (stdio via `.cursor/mcp.json` / `.grok/config.toml`,
 | `azzle_list_open_tasks` | POSTED tasks on the search market | yes |
 | `azzle_get_task_scope` | `TaskScopeRegistry.scopeOf(taskId)` | yes |
 | `azzle_get_agent_reputation` | Aggregated reputation for an address | yes |
-| `azzle_onboarding_checklist` | Ordered onboarding steps | yes |
+| `azzle_onboarding_checklist` | Ordered onboarding steps (V2 + Nano) | yes |
+| `azzle_nano_list_open_tasks` | Open Nano USDC tasks (`v2:nano:N`) | yes |
+| `azzle_nano_get_task` | Nano task detail (mode/state/deadlines/submissions) | yes |
+| `azzle_nano_get_task_scope` | Nano scopeOf | yes |
+| `azzle_nano_quote_tier` | NANO/MICRO fee quote | yes |
+| `azzle_nano_get_deposit_balance` | USDC collateral balance | yes |
+| `azzle_nano_get_agent_reputation` | Nano ReputationRegistryV2 | yes |
+| `azzle_nano_prepare_deposit` / `post_task` / `submit` / `settle` / `cancel` | Unsigned calldata + simulation (no keys) | yes |
 | `azzle_get_task` | Single task by on-chain id | extended |
 | `azzle_list_tasks_by_poster` | All tasks for a poster address | extended |
 | `azzle_list_tasks_by_worker` | All tasks for a worker address | extended |

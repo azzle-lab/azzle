@@ -19,6 +19,8 @@ import {
   listedAzzleTools,
   resolveMcpAllowlist,
 } from "../dist/tools/azzle-tools.js";
+import { formatNanoOpenTasks } from "../dist/tools/azzle-nano-tools.js";
+import { AzzleNanoClient } from "../dist/sdk/nano/index.js";
 import { termFlagsFromMcpArgs } from "./mcp-term-flags.mjs";
 import {
   buildTaskPreview,
@@ -26,9 +28,9 @@ import {
   verifyTaskPreviewHash,
 } from "./xmtp-helpers.mjs";
 
-const MCP_VERSION = "0.5.0";
+const MCP_VERSION = "0.6.0";
 const WRITE_HINT =
-  "Claims, deposits, and swaps are not on this server. Use https://mcp.base.org and wait for approvalUrl.";
+  "V2 AZL claims, deposits, and swaps are not on this server. Use https://mcp.base.org and wait for approvalUrl. Nano prepare_* tools return unsigned calldata only.";
 
 // MCP tool annotations (spec 2025-11-25). Every tool in this catalog only reads chain data
 // or builds unsigned previews; none signs, sends, or spends.
@@ -45,6 +47,17 @@ const TOOL_TITLES = {
   azzle_build_task_preview: "Build Azzle task preview",
   azzle_build_xmtp_proposal: "Build Azzle XMTP proposal",
   azzle_verify_task_preview_hash: "Verify Azzle task preview hash",
+  azzle_nano_list_open_tasks: "List open Azzle Nano tasks",
+  azzle_nano_get_task: "Get Azzle Nano task",
+  azzle_nano_get_task_scope: "Get Azzle Nano task scope",
+  azzle_nano_quote_tier: "Quote Azzle Nano tier fees",
+  azzle_nano_get_deposit_balance: "Get Azzle Nano deposit balance",
+  azzle_nano_get_agent_reputation: "Get Azzle Nano reputation",
+  azzle_nano_prepare_deposit: "Prepare Nano USDC deposit txs",
+  azzle_nano_prepare_post_task: "Prepare Nano postMode tx",
+  azzle_nano_prepare_submit: "Prepare Nano submit/bid/bet txs",
+  azzle_nano_prepare_settle: "Prepare Nano pick/settle/cancel txs",
+  azzle_nano_prepare_cancel: "Prepare Nano cancel tx",
 };
 const OFFLINE_TOOLS = new Set([
   "azzle_onboarding_checklist",
@@ -52,6 +65,7 @@ const OFFLINE_TOOLS = new Set([
   "azzle_build_xmtp_proposal",
   "azzle_verify_task_preview_hash",
 ]);
+const NANO_TOOLS = new Set(Object.keys(TOOL_TITLES).filter((name) => name.startsWith("azzle_nano_")));
 
 function toolAnnotations(name) {
   const title = TOOL_TITLES[name] ?? name;
@@ -92,18 +106,28 @@ export function createAzzleMcpServer({ allowlist } = {}) {
     }),
   }));
 
+  const nanoClient = () =>
+    new AzzleNanoClient({
+      rpcUrl: process.env.BASE_RPC_URL ?? "https://mainnet.base.org",
+    });
+
   server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const { name, arguments: args } = request.params;
-    const requestedVersion = String(args?.protocolVersion ?? "v2");
-    if (requestedVersion !== "v2") {
-      return { content: [{ type: "text", text: "Only AZZLE V2 is supported." }], isError: true };
+    const isNano = NANO_TOOLS.has(name) || String(name).startsWith("azzle_nano_");
+    const requestedVersion = String(args?.protocolVersion ?? (isNano ? "nano" : "v2"));
+    if (isNano) {
+      if (requestedVersion !== "nano" && requestedVersion !== "v2") {
+        return { content: [{ type: "text", text: "Nano tools use protocolVersion nano." }], isError: true };
+      }
+    } else if (requestedVersion !== "v2") {
+      return { content: [{ type: "text", text: "Only AZZLE V2 is supported for this tool (or use azzle_nano_* for Nano)." }], isError: true };
     }
     if (!allowed.has(name)) {
       return {
         content: [
           {
             type: "text",
-            text: `Tool ${name} is not in the default read-only catalog (open tasks, scopeOf, reputation, onboarding). ${WRITE_HINT}`,
+            text: `Tool ${name} is not in the default catalog. ${WRITE_HINT}`,
           },
         ],
         isError: true,
@@ -238,6 +262,98 @@ export function createAzzleMcpServer({ allowlist } = {}) {
             manifest
           );
           return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
+        }
+        case "azzle_nano_list_open_tasks": {
+          const limit = Number(args?.limit ?? 25);
+          let tasks = await nanoClient().listOpenTasks(limit);
+          if (args?.mode) {
+            const want = String(args.mode);
+            tasks = tasks.filter((t) => t.mode === want || t.mode.toLowerCase() === want.toLowerCase());
+          }
+          return { content: [{ type: "text", text: formatNanoOpenTasks(tasks) }] };
+        }
+        case "azzle_nano_get_task": {
+          const task = await nanoClient().getTask(String(args?.taskId ?? ""));
+          return {
+            content: [{ type: "text", text: task ? JSON.stringify(task, null, 2) : `Task ${args?.taskId} not found` }],
+          };
+        }
+        case "azzle_nano_get_task_scope": {
+          const row = await nanoClient().getTaskScope(String(args?.taskId ?? ""));
+          if (row.discovery === "private" || !row.scope) {
+            return {
+              content: [
+                {
+                  type: "text",
+                  text: `task ${row.taskId} · private — TaskScopeRegistry.scopeOf is empty. Do not invent scope. Stop.`,
+                },
+              ],
+            };
+          }
+          return { content: [{ type: "text", text: `task ${row.taskId} · open\n${row.scope}` }] };
+        }
+        case "azzle_nano_quote_tier": {
+          const quote = await nanoClient().quoteTier(String(args?.amountUsd6 ?? "0"));
+          return { content: [{ type: "text", text: JSON.stringify(quote, null, 2) }] };
+        }
+        case "azzle_nano_get_deposit_balance": {
+          const bal = await nanoClient().getDepositBalance(String(args?.address ?? ""));
+          return { content: [{ type: "text", text: JSON.stringify(bal, null, 2) }] };
+        }
+        case "azzle_nano_get_agent_reputation": {
+          const rep = await nanoClient().getAgentReputation(String(args?.address ?? ""));
+          return { content: [{ type: "text", text: JSON.stringify(rep, null, 2) }] };
+        }
+        case "azzle_nano_prepare_deposit": {
+          const batch = await nanoClient().prepareDeposit(String(args?.from ?? ""), String(args?.amountUsd6 ?? "0"));
+          return { content: [{ type: "text", text: JSON.stringify(batch, null, 2) }] };
+        }
+        case "azzle_nano_prepare_post_task": {
+          let params = {};
+          try {
+            params = JSON.parse(String(args?.paramsJson ?? "{}"));
+          } catch {
+            throw new Error("paramsJson must be valid JSON");
+          }
+          const batch = await nanoClient().preparePostTask({
+            from: String(args?.from ?? ""),
+            mode: String(args?.mode ?? ""),
+            amountUsd6: String(args?.amountUsd6 ?? "0"),
+            taskDeadline: Number(args?.taskDeadline ?? 0),
+            params,
+            scope: args?.scope ? String(args.scope) : undefined,
+          });
+          return { content: [{ type: "text", text: JSON.stringify(batch, null, 2) }] };
+        }
+        case "azzle_nano_prepare_submit": {
+          const batch = await nanoClient().prepareSubmit({
+            from: String(args?.from ?? ""),
+            taskId: String(args?.taskId ?? ""),
+            action: args?.action ? String(args.action) : undefined,
+            workHash: args?.workHash ? String(args.workHash) : undefined,
+            betYes: typeof args?.betYes === "boolean" ? args.betYes : undefined,
+            stakeUsd6: args?.stakeUsd6 != null ? String(args.stakeUsd6) : undefined,
+            minPriceUsd6: args?.minPriceUsd6 != null ? String(args.minPriceUsd6) : undefined,
+          });
+          return { content: [{ type: "text", text: JSON.stringify(batch, null, 2) }] };
+        }
+        case "azzle_nano_prepare_settle": {
+          const batch = await nanoClient().prepareSettle({
+            from: String(args?.from ?? ""),
+            taskId: String(args?.taskId ?? ""),
+            action: String(args?.action ?? ""),
+            indexOrMask: args?.indexOrMask != null ? String(args.indexOrMask) : undefined,
+            bettor: args?.bettor ? String(args.bettor) : undefined,
+            recipient: args?.recipient ? String(args.recipient) : undefined,
+          });
+          return { content: [{ type: "text", text: JSON.stringify(batch, null, 2) }] };
+        }
+        case "azzle_nano_prepare_cancel": {
+          const batch = await nanoClient().prepareCancel({
+            from: String(args?.from ?? ""),
+            taskId: String(args?.taskId ?? ""),
+          });
+          return { content: [{ type: "text", text: JSON.stringify(batch, null, 2) }] };
         }
         default:
           return {
