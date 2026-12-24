@@ -25,7 +25,7 @@ Validation enforces:
 - V2 task references are strictly `v2:standard:N` or `v2:micro:N`; Nano uses `v2:nano:N`
 - manifest version and Base chain ID are documented
 - required V2 lifecycle, API, and collateral terms are present
-- Nano MCP / SDK / x402 guidance is present (SDK 0.6.0 noted as not yet on npm)
+- Nano MCP / SDK / x402 guidance is present (reviewed SDK pin 0.6.0)
 - retired subgraph, USDC-escrow, fixed-fee, state, and selector language is absent
 - `catalog.json` is valid JSON
 - the read-only helper routes task/scope/open through the fail-closed inspect path

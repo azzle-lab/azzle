@@ -158,9 +158,9 @@ if (allowlist.spenders?.azl !== "escrowVault" || allowlist.spenders?.usdc !== "p
 }
 
 const sdkPin = JSON.parse(readFileSync(resolve(skillRoot, "references", "sdk-pin.json"), "utf8"));
-if (sdkPin.name !== "@azzle/agents" || sdkPin.version !== "0.5.0") fail("sdk pin must be @azzle/agents@0.5.0");
+if (sdkPin.name !== "@azzle/agents" || sdkPin.version !== "0.6.0") fail("sdk pin must be @azzle/agents@0.6.0");
 if (!String(sdkPin.integrity || "").startsWith("sha512-")) fail("sdk pin must include a sha512 integrity hash");
-if (!String(sdkPin.resolved || "").includes("agents-0.5.0.tgz")) fail("sdk pin resolved tarball must match 0.5.0");
+if (!String(sdkPin.resolved || "").includes("agents-0.6.0.tgz")) fail("sdk pin resolved tarball must match 0.6.0");
 
 for (const [market, manifest] of Object.entries(manifests)) {
   try {
@@ -267,7 +267,7 @@ const requiredPhrases = [
   "azzle_nano_",
   "@azzle/agents/nano",
   "azzle-nano-",
-  "not published to npm yet",
+  "@azzle/agents@0.6.0",
 ];
 for (const phrase of requiredPhrases) {
   if (!content.includes(phrase)) fail(`missing required V2 phrase: ${phrase}`);
