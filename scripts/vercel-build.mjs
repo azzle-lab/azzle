@@ -241,6 +241,15 @@ await esbuild.build({
   logLevel: "warning",
 });
 
+await esbuild.build({
+  entryPoints: [join(root, "src", "nano-market-read.mjs")],
+  bundle: true,
+  format: "esm",
+  outfile: join(stage, "nano-market.bundle.js"),
+  target: ["es2022", "chrome109", "firefox109", "safari16"],
+  logLevel: "warning",
+});
+
 const nanoDir = join(site, "nano");
 try {
   await access(nanoDir, constants.R_OK);

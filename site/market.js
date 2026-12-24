@@ -136,13 +136,38 @@
     if (element) element.textContent = String(value);
   }
 
+  function lockedUsdAmount(lockedAzlWei, lockedUsdc) {
+    let usd = 0;
+    let known = false;
+    const azl = Number(lockedAzlWei);
+    const price = Number(azlUsdPrice);
+    if (Number.isFinite(azl) && Number.isFinite(price) && price > 0) {
+      usd += (azl / 1e18) * price;
+      known = true;
+    }
+    try {
+      usd += Number(BigInt(lockedUsdc ?? "0")) / 1e6;
+      known = true;
+    } catch {
+      /* ignore bad USDC totals */
+    }
+    if (!known) return "USD unavailable";
+    return "$" + usd.toLocaleString(undefined, {
+      minimumFractionDigits: usd < 1 ? 4 : 2,
+      maximumFractionDigits: usd < 1 ? 4 : 2,
+    });
+  }
+
   async function loadMarketTotals() {
     try {
+      await fetchAzlUsdPrice();
       const res = await fetch("/api/market/totals", { cache: "no-store" });
       const totals = await parseJsonResponse(res);
       if (!res.ok) throw new Error(totals.message || totals.error || "Market totals unavailable");
       const standard = totals.markets?.standard ?? {};
       const micro = totals.markets?.micro ?? {};
+      let lockedUsdc = "0";
+      let nanoIncluded = false;
       setBoardValue("rd-market-board-completed", totals.completed ?? 0);
       setBoardValue("rd-market-board-open", totals.open ?? 0);
       setBoardValue("rd-market-board-claimed", totals.claimed ?? 0);
@@ -155,12 +180,40 @@
       setBoardValue("rd-market-board-micro", micro.taskCount ?? 0);
       setBoardValue("rd-market-board-disputed-meta", totals.disputed ?? 0);
       setBoardValue("rd-market-board-resolved-meta", totals.resolved ?? 0);
+      try {
+        const nano = await window.azzleNanoMarket?.summarizeNanoTasks?.();
+        if (nano) {
+          nanoIncluded = true;
+          lockedUsdc = nano.lockedUsdc ?? "0";
+          setBoardValue("rd-market-board-nano", nano.taskCount ?? 0);
+          setBoardValue("rd-market-board-open", (totals.open ?? 0) + (nano.open ?? 0));
+          setBoardValue("rd-market-board-claimed", (totals.claimed ?? 0) + (nano.claimed ?? 0));
+          setBoardValue("rd-market-board-active", (totals.active ?? 0) + (nano.active ?? 0));
+          setBoardValue("rd-market-board-disputed", (totals.disputed ?? 0) + (nano.disputed ?? 0));
+          setBoardValue("rd-market-board-resolved", (totals.resolved ?? 0) + (nano.resolved ?? 0));
+          setBoardValue("rd-market-board-completed", (totals.completed ?? 0) + (nano.completed ?? 0));
+          setBoardValue("rd-market-board-total", (totals.taskCount ?? 0) + (nano.taskCount ?? 0));
+          setBoardValue("rd-market-board-disputed-meta", (totals.disputed ?? 0) + (nano.disputed ?? 0));
+          setBoardValue("rd-market-board-resolved-meta", (totals.resolved ?? 0) + (nano.resolved ?? 0));
+        }
+      } catch (nanoError) {
+        console.error("[nano market totals]", nanoError);
+      }
+      setBoardValue(
+        "rd-market-board-locked",
+        nanoIncluded
+          ? formatWholeAzl(totals.lockedAzlWei) + " · " + fmtUsdc(lockedUsdc)
+          : formatWholeAzl(totals.lockedAzlWei)
+      );
       setBoardValue("rd-market-board-funded", formatWholeAzl(totals.fundedAzlWei));
       setBoardValue("rd-market-board-paid", formatWholeAzl(totals.releasedAzlWei));
       const completedNote = $("rd-market-board-completed-note");
       if (completedNote) completedNote.textContent = formatWholeAzl(totals.releasedAzlWei) + " paid to workers";
       const lockedUsd = $("rd-market-board-locked-usd");
-      if (lockedUsd) lockedUsd.textContent = fmtUsd(totals.lockedAzlWei) + " ? Standard + Micro";
+      if (lockedUsd) {
+        lockedUsd.textContent = lockedUsdAmount(totals.lockedAzlWei, lockedUsdc) +
+          (nanoIncluded ? " · Standard + Micro + Nano" : " · Standard + Micro");
+      }
     } catch (error) {
       console.error("[market totals]", error);
     }
@@ -186,7 +239,51 @@
 
 
 
+  function fmtUsdc(raw) {
+
+    if (window.azzleNanoMarket?.formatUsdc) return window.azzleNanoMarket.formatUsdc(raw) + " USDC";
+
+    try {
+
+      const n = Number(BigInt(raw ?? "0")) / 1e6;
+
+      return Number.isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: 6 }) + " USDC" : " / ";
+
+    } catch {
+
+      return " / ";
+
+    }
+
+  }
+
+
+
+  function taskAmountCell(task) {
+
+    if (taskMarket(task) === "nano") {
+
+      return (
+
+        '<span class="rd-market-amount">' +
+
+        escapeHtml(fmtUsdc(task.totalAmountUsdc)) +
+
+        '</span><span class="rd-market-usd">USDC Nano</span>'
+
+      );
+
+    }
+
+    return amountCell(taskAmount(task));
+
+  }
+
+
+
   function taskAmount(task) {
+
+    if (taskMarket(task) === "nano") return task?.totalAmountUsdc;
 
     return task?.taskAmountAzl ?? task?.totalAmountAzlWei ?? task?.budgetAzl;
 
@@ -284,6 +381,8 @@
 
   function taskMarket(task) {
 
+    if (task?.market === "nano" || /^v2:nano:/i.test(String(task?.id || ""))) return "nano";
+
     if (task?.market === "micro" || /^v2:micro:/i.test(String(task?.id || ""))) return "micro";
 
     return "standard";
@@ -292,9 +391,23 @@
 
 
 
+  function marketLabel(task) {
+
+    const market = taskMarket(task);
+
+    if (market === "nano") return "Nano";
+
+    if (market === "micro") return "Micro";
+
+    return "Standard";
+
+  }
+
+
+
   function displayTaskId(task) {
 
-    return String(task?.localTaskId || task?.id || "").replace(/^v2:(standard|micro):/i, "");
+    return String(task?.localTaskId || task?.id || "").replace(/^v2:(standard|micro|nano):/i, "");
 
   }
 
@@ -304,7 +417,7 @@
 
     const id = String(task?.id || "");
 
-    if (/^v2:(standard|micro):[1-9]\d*$/i.test(id)) return id;
+    if (/^v2:(standard|micro|nano):[1-9]\d*$/i.test(id)) return id;
 
     return "v2:" + taskMarket(task) + ":" + displayTaskId(task);
 
@@ -354,13 +467,35 @@
 
 
 
+  async function fetchNanoTasks({ openOnly = false, state = null } = {}) {
+
+    const api = window.azzleNanoMarket;
+
+    if (!api?.listNanoTasks) throw new Error("Nano market reader unavailable");
+
+    const data = await api.listNanoTasks({ limit: 50, openOnly, state });
+
+    return data.tasks ?? [];
+
+  }
+
+
+
   async function fetchBothMarkets(params) {
+
+    const requested = String(params?.state || "").toUpperCase();
+
+    const openOnly = !requested || requested === "POSTED";
+
+    const nanoState = !requested || requested === "POSTED" || requested === "ALL" ? null : requested;
 
     const results = await Promise.allSettled([
 
       fetchMarketTasks(params, "standard"),
 
       fetchMarketTasks(params, "micro"),
+
+      fetchNanoTasks({ openOnly, state: nanoState }),
 
     ]);
 
@@ -376,7 +511,7 @@
 
     });
 
-    if (!tasks.length && errors.length === 2) {
+    if (!tasks.length && errors.length === 3) {
 
       throw errors[0] || new Error("Could not load open tasks");
 
@@ -414,9 +549,15 @@
 
     const tasks = await fetchBothMarkets(params);
 
-    tasks.forEach((task) => v2Tasks.set(task.id, task));
+    const filtered = tasks.filter((task) => {
+      if (taskMarket(task) !== "nano") return true;
+      if (type || capability || minimum) return false;
+      return true;
+    });
 
-    return tasks;
+    filtered.forEach((task) => v2Tasks.set(task.id, task));
+
+    return filtered;
 
   }
 
@@ -429,6 +570,38 @@
     tasks.forEach((task) => v2Tasks.set(task.id, task));
 
     return tasks;
+
+  }
+
+
+
+  async function fetchStateTasks(state) {
+
+    const params = { limit: "100", state };
+
+    const type = $("rd-market-filter-type")?.value.trim();
+
+    const capability = $("rd-market-filter-capability")?.value.trim();
+
+    const minimum = $("rd-market-filter-min")?.value.trim();
+
+    if (type) params.taskType = type;
+
+    if (capability) params.capability = capability;
+
+    if (minimum) params.minAmountAzlWei = (BigInt(Math.max(0, Number(minimum))) * 10n ** 18n).toString();
+
+    const tasks = await fetchBothMarkets(params);
+
+    const filtered = tasks.filter((task) => {
+      if (taskMarket(task) !== "nano") return true;
+      if (type || capability || minimum) return false;
+      return String(task.state || "").toUpperCase() === String(state).toUpperCase();
+    });
+
+    filtered.forEach((task) => v2Tasks.set(task.id, task));
+
+    return filtered;
 
   }
 
@@ -507,7 +680,7 @@
     tbody.querySelectorAll(".rd-market-row").forEach((row) => {
 
       row.addEventListener("click", (event) => {
-        if (event.target.closest("[data-claim-task]")) return;
+        if (event.target.closest("[data-claim-task], .rd-market-row-claim")) return;
         openDetail(row.dataset.id);
       });
 
@@ -534,6 +707,15 @@
     if (currentView === "legacy" && legacyTasks.has(taskId)) return legacyTasks.get(taskId);
 
     const cached = v2Tasks.get(taskId);
+
+    if (cached && taskMarket(cached) === "nano") return cached;
+
+    if (/^v2:nano:/i.test(String(taskId))) {
+      const localId = String(taskId).replace(/^v2:nano:/i, "");
+      const task = await window.azzleNanoMarket.loadTask(localId);
+      v2Tasks.set(task.id, task);
+      return task;
+    }
 
     const market = cached?.market || (/^v2:micro:/i.test(String(taskId)) ? "micro" : "standard");
 
@@ -635,7 +817,7 @@
 
           ? "V1 archive task #" + task.id
 
-          : (taskMarket(task) === "micro" ? "Micro" : "Standard") + " · Task #" + displayTaskId(task);
+          : marketLabel(task) + " · Task #" + displayTaskId(task);
 
     }
 
@@ -653,7 +835,9 @@
 
         : task.claimable
 
-          ? "Open on " + (taskMarket(task) === "micro" ? "Micro" : "Standard") + " · claim access is an oracle-priced AZL fee; Action Credits cover eligible claims"
+          ? (taskMarket(task) === "nano"
+            ? "Open on Nano · USDC task. Join or submit from the Nano task page."
+            : "Open on " + marketLabel(task) + " · claim access is an oracle-priced AZL fee; Action Credits cover eligible claims")
 
           : "State: " + task.state;
 
@@ -715,7 +899,7 @@
 
     grid.innerHTML =
 
-      detailRow("Market", taskMarket(task) === "micro" ? "Micro" : "Standard") +
+      detailRow("Market", marketLabel(task)) +
 
       detailRow("Status", stateBadge) +
 
@@ -723,7 +907,9 @@
 
         "Task amount",
 
-        '<span class="rd-market-amount">' +
+        taskMarket(task) === "nano"
+          ? '<span class="rd-market-amount">' + escapeHtml(fmtUsdc(task.totalAmountUsdc)) + "</span>"
+          : '<span class="rd-market-amount">' +
 
           escapeHtml(fmtAzl(taskAmount(task))) +
 
@@ -735,7 +921,7 @@
 
       ) +
 
-      detailRow("Escrow locked", escapeHtml(fmtAzl(task.lockedAzl))) +
+      detailRow("Escrow locked", taskMarket(task) === "nano" ? escapeHtml(fmtUsdc(task.fundedUsdc)) : escapeHtml(fmtAzl(task.lockedAzl))) +
 
       detailRow(
 
@@ -809,7 +995,9 @@
 
           ? '<span class="rd-market-archive-inline">Archived V1 only  /  do not use with the V2 wallet.</span>'
 
-          : "");
+          : taskMarket(task) === "nano"
+            ? '<a href="' + escapeHtml(task.nanoHref || ("/nano/task?id=" + displayTaskId(task))) + '">Open Nano task</a>'
+            : "");
 
       links.hidden = false;
 
@@ -826,6 +1014,8 @@
       const canClaim =
 
         task.protocolVersion !== "v1-archived" &&
+
+        taskMarket(task) !== "nano" &&
 
         task.state === "POSTED" &&
 
@@ -869,7 +1059,7 @@
 
       ? "V1 archive"
 
-      : taskMarket(task) === "micro" ? "Micro" : "Standard";
+      : marketLabel(task);
 
     const publicScope = Boolean(task.description) && !task.discoveryPrivate;
 
@@ -893,7 +1083,7 @@
 
       meta: [
 
-        fmtAzl(taskAmount(task)),
+        taskMarket(task) === "nano" ? fmtUsdc(task.totalAmountUsdc) : fmtAzl(taskAmount(task)),
 
         publicScope ? "Public scope onchain" : task.discoveryPrivate ? "Private" : task.state,
 
@@ -1289,17 +1479,19 @@
 
   function marketBadge(task) {
 
-    const micro = taskMarket(task) === "micro";
+    const market = taskMarket(task);
 
     return (
 
       '<span class="rd-market-lane' +
 
-      (micro ? " rd-market-lane--micro" : "") +
+      (market === "micro" ? " rd-market-lane--micro" : "") +
+
+      (market === "nano" ? " rd-market-lane--nano" : "") +
 
       '">' +
 
-      (micro ? "Micro" : "Standard") +
+      marketLabel(task) +
 
       "</span>"
 
@@ -1343,7 +1535,7 @@
 
           "<td>" +
 
-          amountCell(taskAmount(t)) +
+          taskAmountCell(t) +
 
           "</td>" +
 
@@ -1363,11 +1555,15 @@
 
           "</td>" +
 
-          "<td><span class=\"rd-market-row-actions\"><button type=\"button\" class=\"rd-market-row-claim\" data-claim-task=\"" +
-          escapeHtml(t.id) +
-          "\">Claim <span class=\"rd-market-claim-dot\" aria-hidden=\"true\"></span> " +
-          (taskMarket(t) === "micro" ? "$0.50" : "$5") +
-          "</button><span class=\"rd-market-open-hint\">View</span></span></td>" +
+          "<td><span class=\"rd-market-row-actions\">" +
+          (taskMarket(t) === "nano"
+            ? "<a class=\"rd-market-row-claim\" href=\"" + escapeHtml(t.nanoHref || ("/nano/task?id=" + displayTaskId(t))) + "\">Open Nano</a>"
+            : "<button type=\"button\" class=\"rd-market-row-claim\" data-claim-task=\"" +
+              escapeHtml(t.id) +
+              "\">Claim <span class=\"rd-market-claim-dot\" aria-hidden=\"true\"></span> " +
+              (taskMarket(t) === "micro" ? "$0.50" : "$5") +
+              "</button>") +
+          "<span class=\"rd-market-open-hint\">View</span></span></td>" +
 
           "</tr>"
 
@@ -1381,7 +1577,7 @@
         event.preventDefault();
         event.stopPropagation();
         const task = v2Tasks.get(button.dataset.claimTask);
-        if (!task) return;
+        if (!task || taskMarket(task) === "nano") return;
         await openClaimConfirmation(task);
       });
     });
@@ -1389,9 +1585,9 @@
   }
 
 
-  function renderHistoryRows(tasks) {
+  function renderHistoryRows(tasks, tbodyId) {
 
-    const tbody = $("rd-market-history-rows");
+    const tbody = $(tbodyId || "rd-market-history-rows");
 
     if (!tbody) return;
 
@@ -1429,7 +1625,7 @@
 
           "<td>" +
 
-          amountCell(taskAmount(t)) +
+          taskAmountCell(t) +
 
           "</td>" +
 
@@ -1511,7 +1707,7 @@
 
 
 
-    setStatus("Loading Standard and Micro tasks…", "busy");
+    setStatus("Loading Standard, Micro, and Nano tasks…", "busy");
 
     if (tableWrap) tableWrap.hidden = true;
 
@@ -1527,7 +1723,7 @@
 
       if (!tasks.length) {
 
-        setStatus("No POSTED tasks on Standard or Micro.", undefined);
+        setStatus("No open tasks on Standard, Micro, or Nano.", undefined);
 
         if (empty) empty.hidden = false;
 
@@ -1553,7 +1749,7 @@
 
           (tasks.length === 1 ? "" : "s") +
 
-          " on Standard and Micro · click a row for details.",
+          " on Standard, Micro, and Nano · click a row for details.",
 
         "ok"
 
@@ -1661,6 +1857,92 @@
 
 
 
+  const STATE_VIEWS = {
+
+    claimed: { state: "CLAIMED", title: "Claimed tasks", lead: "Claimed Standard, Micro, and Nano jobs waiting on the next lifecycle step." },
+
+    active: { state: "ACTIVE", title: "Active tasks", lead: "Funded Standard, Micro, and Nano jobs with work underway." },
+
+    completed: { state: "COMPLETED", title: "Completed tasks", lead: "Settled Standard, Micro, and Nano jobs after the worker was paid." },
+
+    disputed: { state: "DISPUTED", title: "Disputed tasks", lead: "Standard, Micro, and Nano jobs with escrow frozen until a ruling or timeout." },
+
+    resolved: { state: "RESOLVED", title: "Resolved tasks", lead: "Standard, Micro, and Nano jobs closed by a ruling." },
+
+  };
+
+
+
+  async function loadStateTasks(view) {
+
+    const meta = STATE_VIEWS[view];
+
+    if (!meta) return loadOpenTasks();
+
+    const tableWrap = $("rd-market-" + view + "-wrap");
+
+    const empty = $("rd-market-" + view + "-empty");
+
+    const foot = $("rd-market-" + view + "-foot");
+
+    setStatus("Loading " + view + " tasks…", "busy");
+
+    if (tableWrap) tableWrap.hidden = true;
+
+    if (empty) empty.hidden = true;
+
+    if (foot) foot.hidden = true;
+
+    try {
+
+      const [, tasks] = await Promise.all([fetchAzlUsdPrice(), fetchStateTasks(meta.state)]);
+
+      if (!tasks.length) {
+
+        setStatus("No " + view + " tasks on Standard, Micro, or Nano.", undefined);
+
+        if (empty) empty.hidden = false;
+
+        if (currentView === view) closeDetail();
+
+        return;
+
+      }
+
+      renderHistoryRows(tasks, "rd-market-" + view + "-rows");
+
+      if (tableWrap) tableWrap.hidden = false;
+
+      if (foot) foot.hidden = false;
+
+      setStatus(
+
+        tasks.length + " " + view + " task" + (tasks.length === 1 ? "" : "s") + " on Standard, Micro, and Nano · click a row for details.",
+
+        "ok"
+
+      );
+
+      if (openTaskId) openDetail(openTaskId);
+
+    } catch (e) {
+
+      const msg = (e && e.message) || ("Could not load " + view + " tasks");
+
+      setStatus(msg, "err");
+
+      if (msg.includes("429") || msg.toLowerCase().includes("rate")) {
+
+        setTimeout(() => loadStateTasks(view), 30000);
+
+      }
+
+    }
+
+  }
+
+
+
   async function loadLegacyTasks() {
 
     const tableWrap = $("rd-market-legacy-wrap");
@@ -1743,6 +2025,8 @@
 
     if (currentView === "legacy") return loadLegacyTasks();
 
+    if (STATE_VIEWS[currentView]) return loadStateTasks(currentView);
+
     return loadOpenTasks();
 
   }
@@ -1753,7 +2037,7 @@
 
     const url = new URL(window.location.href);
 
-    if (currentView === "history" || currentView === "legacy") {
+    if (currentView && currentView !== "open") {
 
       url.searchParams.set("view", currentView);
 
@@ -1771,23 +2055,11 @@
 
   function setView(view) {
 
-    const next = view === "history" || view === "legacy" ? view : "open";
+    const allowed = ["open", "claimed", "active", "completed", "disputed", "resolved", "history", "legacy"];
+
+    const next = allowed.includes(view) ? view : "open";
 
     currentView = next;
-
-
-
-    const openTab = $("rd-market-view-open");
-
-    const historyTab = $("rd-market-view-history");
-
-    const legacyTab = $("rd-market-view-legacy");
-
-    const openPanel = $("rd-market-panel-open");
-
-    const historyPanel = $("rd-market-panel-history");
-
-    const legacyPanel = $("rd-market-panel-legacy");
 
     const filters = $("rd-market-filters");
 
@@ -1795,41 +2067,25 @@
 
     const lead = $("rd-market-lead");
 
+    allowed.forEach((name) => {
 
+      const tab = $("rd-market-view-" + name);
 
-    if (openTab) {
+      const panel = $("rd-market-panel-" + name);
 
-      openTab.classList.toggle("on", next === "open");
+      if (tab) {
 
-      openTab.setAttribute("aria-selected", next === "open" ? "true" : "false");
+        tab.classList.toggle("on", next === name);
 
-    }
+        tab.setAttribute("aria-selected", next === name ? "true" : "false");
 
-    if (historyTab) {
+      }
 
-      historyTab.classList.toggle("on", next === "history");
+      if (panel) panel.hidden = next !== name;
 
-      historyTab.setAttribute("aria-selected", next === "history" ? "true" : "false");
+    });
 
-    }
-
-    if (legacyTab) {
-
-      legacyTab.classList.toggle("on", next === "legacy");
-
-      legacyTab.setAttribute("aria-selected", next === "legacy" ? "true" : "false");
-
-    }
-
-    if (openPanel) openPanel.hidden = next !== "open";
-
-    if (historyPanel) historyPanel.hidden = next !== "history";
-
-    if (legacyPanel) legacyPanel.hidden = next !== "legacy";
-
-    if (filters) filters.hidden = false;
-
-
+    if (filters) filters.hidden = next === "legacy";
 
     if (title) {
 
@@ -1841,7 +2097,11 @@
 
           ? "V1 archive"
 
-          : "Open market";
+          : STATE_VIEWS[next]
+
+            ? STATE_VIEWS[next].title
+
+            : "Open market";
 
     }
 
@@ -1857,11 +2117,13 @@
 
             ? "Archived V1 tasks  /  read-only historical reference, not part of the actively maintained protocol."
 
-          : "All POSTED v2 tasks on Base  /  access is oracle-priced in AZL; Action Credits cover eligible claims.";
+          : STATE_VIEWS[next]
+
+            ? STATE_VIEWS[next].lead
+
+            : "Open Standard, Micro, and Nano tasks on Base. AZL claims use oracle-priced access; Nano jobs settle in USDC.";
 
     }
-
-
 
     syncViewUrl();
 
@@ -1892,11 +2154,17 @@
 
     $("rd-market-filter-apply")?.addEventListener("click", loadCurrentView);
 
-    $("rd-market-view-open")?.addEventListener("click", () => setView("open"));
+    ["open", "claimed", "active", "completed", "disputed", "resolved", "history", "legacy"].forEach((name) => {
 
-    $("rd-market-view-history")?.addEventListener("click", () => setView("history"));
+      $("rd-market-view-" + name)?.addEventListener("click", () => setView(name));
 
-    $("rd-market-view-legacy")?.addEventListener("click", () => setView("legacy"));
+    });
+
+    document.querySelectorAll("[data-board-view]").forEach((cell) => {
+
+      cell.addEventListener("click", () => setView(cell.getAttribute("data-board-view")));
+
+    });
 
     $("rd-claim-confirm-cancel")?.addEventListener("click", closeClaimConfirmation);
     $("rd-claim-confirm-backdrop")?.addEventListener("click", closeClaimConfirmation);
@@ -1931,7 +2199,7 @@
       return;
     }
 
-    if (view === "history" || view === "legacy") currentView = view;
+    if (["claimed", "active", "completed", "disputed", "resolved", "history", "legacy"].includes(view)) currentView = view;
 
 
 

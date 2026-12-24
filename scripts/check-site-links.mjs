@@ -13,6 +13,7 @@ const generatedFrom = new Map([
   [normalize(join(siteRoot, "role-wallet.bundle.js")), join(root, "src", "wallet-entry.jsx")],
   [normalize(join(siteRoot, "wallet-qr.js")), join(root, "src", "wallet-qr.mjs")],
   [normalize(join(siteRoot, "nano.bundle.js")), join(root, "src", "nano-app.mjs")],
+  [normalize(join(siteRoot, "nano-market.bundle.js")), join(root, "src", "nano-market-read.mjs")],
 ]);
 const failures = [];
 

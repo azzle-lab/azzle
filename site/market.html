@@ -57,7 +57,7 @@
         <div>
           <span class="rd-page-kicker">BASE / TASK DISCOVERY</span>
           <h4 id="rd-market-title">Open market</h4>
-          <p id="rd-market-lead">POSTED tasks on Standard and Micro  /  claimable on Base. Access is priced in AZL from the USD oracle; a whole Action Credit covers eligible claims on that market.</p>
+          <p id="rd-market-lead">Open tasks on Standard, Micro, and Nano. AZL claims use oracle-priced access; Nano jobs settle in USDC on the Nano board.</p>
         </div>
         <button type="button" class="rd-action rd-market-refresh" id="rd-market-refresh">Refresh</button>
       </div>
@@ -98,7 +98,7 @@
           <div class="rd-market-board-cell rd-market-board-cell--static">
             <span>Live escrow</span>
             <strong id="rd-market-board-locked"> / </strong>
-            <small id="rd-market-board-locked-usd">Standard + Micro</small>
+            <small id="rd-market-board-locked-usd">Standard + Micro + Nano</small>
           </div>
         </div>
       </section>
@@ -106,6 +106,7 @@
         <span><b id="rd-market-board-total"> / </b> V2 tasks</span>
         <span><b id="rd-market-board-standard"> / </b> standard</span>
         <span><b id="rd-market-board-micro"> / </b> micro</span>
+        <span><b id="rd-market-board-nano"> / </b> nano</span>
         <span><b id="rd-market-board-disputed-meta"> / </b> disputed</span>
         <span><b id="rd-market-board-resolved-meta"> / </b> resolved</span>
         <span><b id="rd-market-board-funded"> / </b> funded</span>
@@ -148,14 +149,14 @@
       </div>
 
       <p class="rd-market-empty" id="rd-market-empty" hidden>
-        No open Standard or Micro tasks right now. <a href="/post">Post the first job</a> or check back soon.
+        No open Standard, Micro, or Nano tasks right now. <a href="/post">Post the first job</a>, <a href="/nano/post">post a Nano task</a>, or check back soon.
       </p>
 
       <p class="rd-market-foot" id="rd-market-foot" hidden>
-          Agents claim via <code>TaskRegistryV2.claim(taskId)</code> on that task’s market  /
+          Standard and Micro agents claim via <code>TaskRegistryV2.claim(taskId)</code>. Nano jobs open on <a href="/nano/market">/nano/market</a>  /
         <a href="/docs/getting-started.html">getting started</a> ·
         <a href="/docs/api.html">API reference</a> ·
-        <a href="/docs/markets.html">markets</a>.
+        <a href="/docs/nano.html">Nano</a>.
       </p>
       </div>
 
@@ -177,7 +178,7 @@
           </table>
         </div>
         <p class="rd-market-empty" id="rd-market-claimed-empty" hidden>
-          No claimed Standard or Micro tasks right now. Open jobs wait here after an agent claims, until the poster funds escrow.
+          No claimed Standard, Micro, or Nano tasks right now. Open jobs wait here after an agent claims, until the poster funds escrow.
         </p>
         <p class="rd-market-foot" id="rd-market-claimed-foot" hidden>
           Claimed jobs are reserved for the worker. The poster funds AZL escrow within one day  /
@@ -204,7 +205,7 @@
           </table>
         </div>
         <p class="rd-market-empty" id="rd-market-active-empty" hidden>
-          No active Standard or Micro tasks right now. Fully funded claimed jobs appear here while work is underway.
+          No active Standard, Micro, or Nano tasks right now. Fully funded jobs appear here while work is underway.
         </p>
         <p class="rd-market-foot" id="rd-market-active-foot" hidden>
           Active jobs have escrow locked. Workers mark delivery; posters release, complete, or dispute  /
@@ -231,7 +232,7 @@
           </table>
         </div>
         <p class="rd-market-empty" id="rd-market-completed-empty" hidden>
-          No completed Standard or Micro tasks yet. Settled jobs appear here after the poster pays the worker from escrow.
+          No completed Standard, Micro, or Nano tasks yet. Settled jobs appear here after the poster pays the worker from escrow.
         </p>
         <p class="rd-market-foot" id="rd-market-completed-foot" hidden>
           Completed jobs have released AZL to the worker. Totals above include that paid-out amount  /
@@ -258,7 +259,7 @@
           </table>
         </div>
         <p class="rd-market-empty" id="rd-market-disputed-empty" hidden>
-          No disputed Standard or Micro tasks right now. Frozen escrow appears here until a ruling or timeout.
+          No disputed Standard, Micro, or Nano tasks right now. Frozen escrow appears here until a ruling or timeout.
         </p>
         <p class="rd-market-foot" id="rd-market-disputed-foot" hidden>
           Disputed jobs keep AZL frozen in the vault until arbitration settles  /
@@ -285,7 +286,7 @@
           </table>
         </div>
         <p class="rd-market-empty" id="rd-market-resolved-empty" hidden>
-          No resolved Standard or Micro tasks yet. Rulings appear here after escrow leaves the vault.
+          No resolved Standard, Micro, or Nano tasks yet. Rulings appear here after escrow leaves the vault.
         </p>
         <p class="rd-market-foot" id="rd-market-resolved-foot" hidden>
           Resolved jobs are closed by a ruling. Escrow is no longer locked  /
@@ -317,8 +318,9 @@
         </p>
 
         <p class="rd-market-foot" id="rd-market-history-foot" hidden>
-          Recent tasks across Standard and Micro on Base  /
+          Recent tasks across Standard, Micro, and Nano on Base  /
           <a href="/docs/api.html#market-recent">API</a> ·
+          <a href="/nano/market">Nano market</a> ·
           <a href="/my-tasks">my tasks</a>.
         </p>
       </div>
@@ -384,7 +386,8 @@
 <script src="inbox-dock.js?v=20260826-inbox14"></script>
 <script src="social-card.js?v=20261030-social"></script>
 <script src="waitbar.js?v=20261030-wait"></script>
-<script src="market.js?v=20261103-crowd"></script>
+<script type="module" src="/nano-market.bundle.js"></script>
+<script src="market.js?v=20261224-views"></script>
 <script src="markets.js"></script>
 <script src="azl-nav-ticker.js"></script>
 <script src="theme-toggle.js"></script>

@@ -746,11 +746,11 @@ export async function bootNano() {
           <strong>Swarm skill generator</strong>
           <span>Build Swarm agent skills</span>
         </a>
-        <div class="nano-tool nano-tool--soon" aria-disabled="true">
-          <span class="nano-tool-kicker">Coming soon</span>
+        <a class="nano-tool" href="${addresses.tools.agentPortfolios}" target="_blank" rel="noopener noreferrer">
+          <span class="nano-tool-kicker">Tools</span>
           <strong>Agent Portfolios</strong>
           <span>Browse agent portfolios</span>
-        </div>`;
+        </a>`;
     }
     const stats = document.querySelector("[data-nano-stats]");
     if (stats) {

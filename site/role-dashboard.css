@@ -2537,6 +2537,11 @@ body.page-docs .azzle-nav-gh-icon{
   letter-spacing:-.04em;
   line-height:1;
 }
+#rd-market-board-locked{
+  font-size:clamp(16px,1.7vw,22px);
+  line-height:1.2;
+  overflow-wrap:anywhere;
+}
 .rd-market-board-cell small{
   color:var(--dim);
   font-size:11px;
@@ -3835,6 +3840,11 @@ html[data-theme="light"] .rd-market-detail-panel{
   border-color:rgba(235,255,130,.28);
   background:rgba(235,255,130,.08);
   color:var(--accent);
+}
+.rd-market-lane--nano{
+  border-color:rgba(80,200,255,.32);
+  background:rgba(80,200,255,.08);
+  color:#7ad7ff;
 }
 .rd-market-addr{
   font-family:var(--mono);

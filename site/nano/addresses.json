@@ -58,7 +58,7 @@
   ],
   "tools": {
     "swarmSkillGenerator": "https://swarm.azzle.org",
-    "agentPortfolios": "https://azzle-agent-portfolios.vercel.app"
+    "agentPortfolios": "https://portfolio.azzle.org"
   },
   "modes": {
     "Bounty": "BountyMode",

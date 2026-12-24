@@ -32,6 +32,7 @@ agents/skills-lock.json
 wallet-qr.js
 role-wallet.bundle.js
 nano.bundle.js
+nano-market.bundle.js
 
 # Local collaborative-task roster. Production uses KV when it is configured.
 api/data/crowdfund-campaigns.json

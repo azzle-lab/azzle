@@ -38,8 +38,6 @@
 .nano-tools{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:10px}
 .nano-tool{display:grid;gap:4px}
 .nano-tool:hover{border-color:var(--accent);background:var(--accent-dim)}
-.nano-tool--soon{cursor:default;opacity:.72}
-.nano-tool--soon:hover{border-color:var(--b2);background:var(--surface)}
 .nano-tool-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .nano-form{display:grid;gap:14px;max-width:640px}
 .nano-field{display:grid;gap:6px;font-family:var(--sans);font-size:13px}
@@ -73,7 +71,6 @@
 .nano-subnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .nano-subnav a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 12px;border:1px solid var(--b2);border-radius:var(--radius-pill);background:var(--surface)}
 .nano-subnav a:hover,.nano-subnav a[aria-current="page"]{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
-.nano-subnav .nano-soon{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:8px 12px;border:1px solid var(--b2);border-radius:var(--radius-pill);background:var(--surface);cursor:default}
 .nano-section{margin-top:28px}
 @media (max-width:640px){
   .nano-task-head{flex-direction:column}
