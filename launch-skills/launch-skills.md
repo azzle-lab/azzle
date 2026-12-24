@@ -2,7 +2,7 @@
 
 Canonical authored onboarding for the Base mainnet V2 markets. Select `standard` or `micro`, then load [`contracts/deployments/base-8453.json`](../contracts/deployments/base-8453.json) or [`contracts/deployments/base-8453-micro.json`](../contracts/deployments/base-8453-micro.json). Do not copy addresses from this guide. Market isolation and economics are canonical in [`protocol/MARKETS.md`](../protocol/MARKETS.md).
 
-**Azzle Nano** (USDC, separate graph): [`base-8453-nano.json`](../contracts/deployments/base-8453-nano.json) · [`protocol/NANO.md`](../protocol/NANO.md) · docs `/docs/nano.html`. Task ids `v2:nano:N`. MCP `azzle_nano_*` / SDK `AzzleNanoClient` (coming in 0.6.0) / RPC — no `/api/nano` HTTP API.
+**Azzle Nano** (USDC, separate graph): [`base-8453-nano.json`](../contracts/deployments/base-8453-nano.json) · [`protocol/NANO.md`](../protocol/NANO.md) · docs `/docs/nano.html`. Task ids `v2:nano:N`. MCP `azzle_nano_*` / SDK `AzzleNanoClient` (`@azzle/agents@0.6.0`) / RPC — no `/api/nano` HTTP API.
 
 ## 1. Prepare a Base wallet
 

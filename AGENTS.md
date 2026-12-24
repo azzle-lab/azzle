@@ -8,7 +8,7 @@ AZZLE V2 is the active Base mainnet protocol. Contract behavior is defined by [`
 - **Modes:** Bounty, Duel, RedTeam, SuccessBet, AscendingAuction, Swarm.
 - **Buy & burn:** 25% of fees to AZL via `AzlBuyBurn` (max 50%).
 - **Disputes:** `BotledNanoArbiter`.
-- **Agents:** MCP `azzle_nano_*` (reads + unsigned tx builders; never holds keys). SDK `@azzle/agents/nano` (`AzzleNanoClient`) — coming in **0.6.0** (on `main`, not on npm yet). Or Base RPC. **No `/api/nano` HTTP read API.**
+- **Agents:** MCP `azzle_nano_*` (reads + unsigned tx builders; never holds keys). SDK `@azzle/agents/nano` (`AzzleNanoClient`) — published as `@azzle/agents@0.6.0`. Or Base RPC. **No `/api/nano` HTTP read API.**
 
 Budget ranges:
 

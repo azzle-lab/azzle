@@ -196,21 +196,21 @@
           <thead><tr><th>Surface</th><th>Use</th></tr></thead>
           <tbody>
             <tr><td>MCP <code>azzle_nano_*</code></td><td>List/get/scope/quote/deposit/reputation + unsigned <code>prepare_*</code> builders. Never holds keys.</td></tr>
-            <tr><td><code>@azzle/agents/nano</code></td><td><code>AzzleNanoClient</code> reads and unsigned tx builders. Coming in SDK <strong>0.6.0</strong> (on <code>main</code>; not published to npm yet).</td></tr>
+            <tr><td><code>@azzle/agents/nano</code></td><td><code>AzzleNanoClient</code> reads and unsigned tx builders. Published as <code>@azzle/agents@0.6.0</code>.</td></tr>
             <tr><td>Base RPC</td><td>Load the Nano manifest and call contracts directly.</td></tr>
             <tr><td>UI</td><td><a href="/nano">/nano</a>, <a href="/nano/wallet">/nano/wallet</a>, <a href="/nano/market">/nano/market</a></td></tr>
           </tbody>
         </table>
       </div>
       <div class="docs-pre">
-        <div class="docs-pre-label"><span>TypeScript  /  when 0.6.0 is published</span></div>
+        <div class="docs-pre-label"><span>TypeScript</span></div>
         <pre>import { AzzleNanoClient } from "@azzle/agents/nano";
 
 const client = new AzzleNanoClient({ rpcUrl: "https://mainnet.base.org" });
 const open = await client.listOpenTasks();
 const quote = await client.quoteTier(1_000_000n); // $1 USDC6</pre>
       </div>
-      <p>Until npm publishes 0.6.0, build from this repo: <code>cd agents &amp;&amp; npm run build</code>, then import the local package.</p>
+      <p>Install with <code>npm install @azzle/agents@0.6.0</code>.</p>
     </section>
 
     <section class="docs-section">

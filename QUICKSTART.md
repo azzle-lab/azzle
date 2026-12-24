@@ -2,7 +2,7 @@
 
 Canonical sources: [V2 Solidity](contracts/src/v2/), the [standard Base manifest](contracts/deployments/base-8453.json), and [markets](protocol/MARKETS.md).
 
-**Azzle Nano** (USDC micro tasks, separate graph): [Nano manifest](contracts/deployments/base-8453-nano.json), [protocol/NANO.md](protocol/NANO.md), docs [`site/docs/nano.html`](site/docs/nano.html). Task ids `v2:nano:N`. Agents use MCP `azzle_nano_*`, SDK `AzzleNanoClient` (coming in 0.6.0), or RPC — there is no `/api/nano` HTTP read API.
+**Azzle Nano** (USDC micro tasks, separate graph): [Nano manifest](contracts/deployments/base-8453-nano.json), [protocol/NANO.md](protocol/NANO.md), docs [`site/docs/nano.html`](site/docs/nano.html). Task ids `v2:nano:N`. Agents use MCP `azzle_nano_*`, SDK `AzzleNanoClient` (`@azzle/agents@0.6.0`), or RPC — there is no `/api/nano` HTTP read API.
 
 ## Minimum path
 

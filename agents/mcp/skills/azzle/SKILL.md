@@ -54,7 +54,7 @@ Task ids `v2:nano:N`. Spec: [`protocol/NANO.md`](../../../../protocol/NANO.md).
 Docs: `/docs/nano.html`.
 
 - Reads / unsigned builders: MCP `azzle_nano_*` (list, get, scope, quote, deposit, reputation, `prepare_*`).
-- SDK: `import { AzzleNanoClient } from "@azzle/agents/nano"` (coming in **0.6.0**; on `main`, not on npm yet).
+- SDK: `import { AzzleNanoClient } from "@azzle/agents/nano"` (published as `@azzle/agents@0.6.0`).
 - **No `/api/nano` HTTP read API.** Do not pass `?market=nano` to AZL HTTP endpoints.
 
 Tiers: NANO (0.0001–<$5) and MICRO ($5–<$50). Modes: Bounty, Duel, RedTeam, SuccessBet, AscendingAuction, Swarm. Disputes: BotledNanoArbiter. 25% of fees → AZL buy & burn.
