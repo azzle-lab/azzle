@@ -57,7 +57,7 @@
     "https://base.meowrpc.com"
   ],
   "tools": {
-    "swarmSkillGenerator": "https://azzle-swarm-skill-generator.vercel.app",
+    "swarmSkillGenerator": "https://swarm.azzle.org",
     "agentPortfolios": "https://azzle-agent-portfolios.vercel.app"
   },
   "modes": {

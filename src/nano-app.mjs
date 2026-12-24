@@ -166,6 +166,43 @@ function getInjectedProvider() {
   return eth;
 }
 
+async function getSiteProvider() {
+  if (typeof window.azzleGetEthereumProvider === "function") {
+    try {
+      const provider = await window.azzleGetEthereumProvider();
+      if (provider) return provider;
+    } catch {
+      /* fall through to an injected wallet */
+    }
+  }
+  return getInjectedProvider();
+}
+
+function siteWalletAddress() {
+  const address = window.azzleWalletMeta?.address;
+  return address ? String(address) : null;
+}
+
+function requestSiteLogin() {
+  const button = document.querySelector(".rd-wallet-btn");
+  if (!button || button.classList.contains("rd-wallet-btn--on")) return false;
+  button.click();
+  return true;
+}
+
+function waitForSiteWallet(timeoutMs = 8000) {
+  if (window.azzleWalletMeta) return Promise.resolve();
+  return new Promise((resolve) => {
+    const finish = () => {
+      window.removeEventListener("azzle-poster-ready", finish);
+      clearTimeout(timer);
+      resolve();
+    };
+    window.addEventListener("azzle-poster-ready", finish);
+    const timer = setTimeout(finish, timeoutMs);
+  });
+}
+
 async function loadJson(url) {
   const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to load ${url}`);
@@ -303,9 +340,21 @@ export async function bootNano() {
     els.status.dataset.kind = kind;
   }
 
+  function paintAccount() {
+    if (els.account) els.account.textContent = account ? shortAddr(account) : "Not connected";
+    if (els.connect) {
+      els.connect.hidden = Boolean(account);
+      els.connect.textContent = "Connect wallet";
+    }
+  }
+
   async function ensureWallet() {
-    provider = getInjectedProvider();
-    if (!provider) throw new Error("No injected wallet found. Install MetaMask or another EIP-1193 wallet.");
+    await waitForSiteWallet();
+    provider = await getSiteProvider();
+    if (!provider) {
+      if (requestSiteLogin()) throw new Error("Sign in with the AZZLE wallet.");
+      throw new Error("Sign in with the AZZLE wallet.");
+    }
     const chainId = await provider.request({ method: "eth_chainId" });
     if (chainId !== "0x2105") {
       try {
@@ -329,16 +378,21 @@ export async function bootNano() {
         });
       }
     }
-    const accounts = await provider.request({ method: "eth_requestAccounts" });
+    const siteAddress = siteWalletAddress();
+    const accounts = siteAddress
+      ? [siteAddress]
+      : await provider.request({ method: "eth_requestAccounts" });
     account = accounts?.[0] || null;
-    if (!account) throw new Error("Wallet returned no account.");
+    if (!account) {
+      if (requestSiteLogin()) throw new Error("Sign in with the AZZLE wallet.");
+      throw new Error("Wallet returned no account.");
+    }
     walletClient = createWalletClient({
       account,
       chain: base,
       transport: custom(provider),
     });
-    if (els.account) els.account.textContent = shortAddr(account);
-    if (els.connect) els.connect.textContent = "Connected";
+    paintAccount();
     return account;
   }
 
@@ -1324,13 +1378,34 @@ export async function bootNano() {
     await paint();
   }
 
+  async function adoptSiteWallet() {
+    const address = siteWalletAddress();
+    if (!address) {
+      account = null;
+      walletClient = null;
+      provider = null;
+      paintAccount();
+      return;
+    }
+    try {
+      await ensureWallet();
+    } catch {
+      paintAccount();
+    }
+  }
+
   els.connect?.addEventListener("click", async () => {
     try {
+      if (!siteWalletAddress()) {
+        if (requestSiteLogin()) {
+          setStatus("Sign in with the AZZLE wallet.", "info");
+          return;
+        }
+      }
       await ensureWallet();
       setStatus("Connected on Base.", "ok");
       if (page === "wallet") await paintWallet();
       if (page === "task") {
-        /* reconnect may change role buttons */
         const refresh = document.querySelector("[data-nano-refresh]");
         refresh?.click();
       }
@@ -1339,25 +1414,18 @@ export async function bootNano() {
     }
   });
 
-  // Restore soft connection if already authorized
-  try {
-    provider = getInjectedProvider();
-    if (provider) {
-      const accounts = await provider.request({ method: "eth_accounts" });
-      if (accounts?.[0]) {
-        account = accounts[0];
-        walletClient = createWalletClient({
-          account,
-          chain: base,
-          transport: custom(provider),
-        });
-        if (els.account) els.account.textContent = shortAddr(account);
-        if (els.connect) els.connect.textContent = "Connected";
-      }
-    }
-  } catch {
-    /* ignore */
-  }
+  window.addEventListener("azzle-wallet-change", () => {
+    adoptSiteWallet().then(() => {
+      if (page === "wallet") paintWallet().catch(() => {});
+    });
+  });
+  window.addEventListener("azzle-poster-ready", () => {
+    adoptSiteWallet().catch(() => {});
+  });
+
+  await waitForSiteWallet();
+  await adoptSiteWallet();
+  paintAccount();
 
   if (page === "hub") await initHub();
   if (page === "wallet") {

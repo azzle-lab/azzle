@@ -153,6 +153,8 @@ function PosterBridge({ signerId, usdcAddress }) {
       walletClientType: authenticated ? wallet?.walletClientType ?? null : null,
       walletDelegated: authenticated ? isWalletDelegated(wallet, user) : false,
     };
+    window.azzleGetEthereumProvider =
+      authenticated && wallet ? () => wallet.getEthereumProvider() : null;
     window.dispatchEvent(new Event("azzle-poster-ready"));
   }, [ready, authenticated, wallet, user, signAuthorization]);
 
