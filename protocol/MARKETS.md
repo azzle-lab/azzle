@@ -9,6 +9,8 @@ AZZLE protocol V2 is one Solidity surface in [`contracts/src/v2/`](../contracts/
 
 Unscoped `v2:N` ids are illegal.
 
+**Azzle Nano** is a separate USDC onchain graph (not an AZL market lane). Manifest [`base-8453-nano.json`](../contracts/deployments/base-8453-nano.json), task ids `v2:nano:N`, six modes, NANO/MICRO tiers (STANDARD off at launch). Spec: [`protocol/NANO.md`](NANO.md). Docs: [`/docs/nano.html`](../site/docs/nano.html).
+
 ## Shared vs isolated
 
 Both markets read the **same** live `observationOracle`, `twapAdapter`, and `usdOracle` (20% haircut, TWAP, `rollReference`). Both fail closed if TWAP is stale. Shared externals: AZL, USDC, WETH, pool, ETH/USD feed.
@@ -29,4 +31,4 @@ Micro: $3 entry / $1 live / $0.50 access / $0.25+$0.25 exit; $50 max task; $2,50
 - Bankr/x402 stay on standard unless a micro market is named.
 - Micro deploy injects live oracle addresses; it does not redeploy TWAP.
 
-See [`AGENTS.md`](../AGENTS.md) and [`MASTERSKILL.md`](../MASTERSKILL.md).
+Nano is out of band for `?market=` and Bankr/x402 AZL surfaces; agents use MCP `azzle_nano_*`, `@azzle/agents/nano`, or RPC. See [`NANO.md`](NANO.md), [`AGENTS.md`](../AGENTS.md), and [`MASTERSKILL.md`](../MASTERSKILL.md).

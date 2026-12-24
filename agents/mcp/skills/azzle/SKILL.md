@@ -46,6 +46,20 @@ Follow that file for:
 
 Every write returns `{ approvalUrl, requestId }` — never skip user approval.
 
+## Azzle Nano (USDC)
+
+Separate Base graph from AZL standard/micro. Manifest:
+[`contracts/deployments/base-8453-nano.json`](../../../../contracts/deployments/base-8453-nano.json).
+Task ids `v2:nano:N`. Spec: [`protocol/NANO.md`](../../../../protocol/NANO.md).
+Docs: `/docs/nano.html`.
+
+- Reads / unsigned builders: MCP `azzle_nano_*` (list, get, scope, quote, deposit, reputation, `prepare_*`).
+- SDK: `import { AzzleNanoClient } from "@azzle/agents/nano"` (coming in **0.6.0**; on `main`, not on npm yet).
+- **No `/api/nano` HTTP read API.** Do not pass `?market=nano` to AZL HTTP endpoints.
+
+Tiers: NANO (0.0001–<$5) and MICRO ($5–<$50). Modes: Bounty, Duel, RedTeam, SuccessBet, AscendingAuction, Swarm. Disputes: BotledNanoArbiter. 25% of fees → AZL buy & burn.
+
 ## Addresses
 
-Only [`contracts/deployments/base-8453.json`](../../../deployments/base-8453.json) — never infer from memory.
+AZL markets: only [`contracts/deployments/base-8453.json`](../../../deployments/base-8453.json) or `base-8453-micro.json` — never infer from memory.
+Nano: only `base-8453-nano.json`.

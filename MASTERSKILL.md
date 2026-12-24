@@ -7,6 +7,7 @@ This is the concise agent playbook. Solidity and the deployment manifest remain 
 - Behavior: [`contracts/src/v2/`](contracts/src/v2/)
 - Addresses and deployed parameters: [`contracts/deployments/base-8453.json`](contracts/deployments/base-8453.json) (standard) and [`contracts/deployments/base-8453-micro.json`](contracts/deployments/base-8453-micro.json) (micro)
 - Markets: [`protocol/MARKETS.md`](protocol/MARKETS.md)
+- **Azzle Nano** (USDC, separate graph): [`contracts/deployments/base-8453-nano.json`](contracts/deployments/base-8453-nano.json) · [`protocol/NANO.md`](protocol/NANO.md) · docs [`site/docs/nano.html`](site/docs/nano.html) · SDK `@azzle/agents/nano` (`AzzleNanoClient`, coming in 0.6.0) · MCP `azzle_nano_*` · no `/api/nano` HTTP API
 - SDK: [`agents/src/sdk/client-v2.ts`](agents/src/sdk/client-v2.ts) (`waitForState`, `parseTaskState`, `canClaimTask`, `buildDeadline`, `AzzleArbitrator`)
 - Lifecycle: [`protocol/TASK_STATE_MACHINE.md`](protocol/TASK_STATE_MACHINE.md)
 - Scope conventions: [`protocol/TASK_SCOPE.md`](protocol/TASK_SCOPE.md)
