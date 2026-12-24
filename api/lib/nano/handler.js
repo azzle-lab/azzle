@@ -1,9 +1,10 @@
 /**
  * Hosted MCP Nano helpers (viem). Reads + unsigned tx builders. No private keys.
+ *
+ * Manifest/ABI JSON must be static imports (same as the rest of api/). Runtime fs
+ * reads of those paths are not reliably packed into the Vercel function bundle and
+ * previously crashed /api/mcp with FUNCTION_INVOCATION_FAILED on every request.
  */
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   createPublicClient,
   encodeFunctionData,
@@ -17,10 +18,8 @@ import {
   parseAbiParameters,
 } from "viem";
 import { base } from "viem/chains";
-
-const HERE = dirname(fileURLToPath(import.meta.url));
-const manifest = JSON.parse(readFileSync(join(HERE, "../contracts-nano.json"), "utf8"));
-const abis = JSON.parse(readFileSync(join(HERE, "abis.json"), "utf8"));
+import manifest from "../contracts-nano.json" with { type: "json" };
+import abis from "./abis.json" with { type: "json" };
 
 const STATE_NAMES = [
   "NONE",

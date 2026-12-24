@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
+import { dirname, join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
+import vercelMcpHandler from "./mcp.js";
 import { handleMcpHttp } from "./lib/mcp-http.js";
 
 const MCP_HEADERS = {
@@ -8,9 +12,11 @@ const MCP_HEADERS = {
   accept: "application/json, text/event-stream",
 };
 
-async function withMcpServer(run) {
+const API_DIR = dirname(fileURLToPath(import.meta.url));
+
+async function withMcpServer(run, handler = handleMcpHttp) {
   const server = createServer((req, res) => {
-    void handleMcpHttp(req, res);
+    void handler(req, res);
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address();
@@ -33,6 +39,43 @@ async function rpc(url, body) {
   assert.equal(json.jsonrpc, "2.0");
   return json;
 }
+
+test("nano MCP assets use JSON imports so Vercel NFT packs them", () => {
+  const source = readFileSync(join(API_DIR, "lib/nano/handler.js"), "utf8");
+  assert.match(source, /from ["']\.\.\/contracts-nano\.json["'] with \{ type: ["']json["'] \}/);
+  assert.match(source, /from ["']\.\/abis\.json["'] with \{ type: ["']json["'] \}/);
+  assert.doesNotMatch(source, /from ["']node:fs["']/);
+});
+
+test("Vercel api/mcp.js entrypoint initializes and lists tools", async () => {
+  // Import path matches the deployed function (api/mcp.js default export).
+  await withMcpServer(async (url) => {
+    const initialized = await rpc(url, {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "initialize",
+      params: {
+        protocolVersion: "2024-11-05",
+        capabilities: {},
+        clientInfo: { name: "azzle-vercel-smoke", version: "0.0.0" },
+      },
+    });
+    assert.equal(initialized.result.serverInfo.name, "azzle");
+
+    const listed = await rpc(url, {
+      jsonrpc: "2.0",
+      id: 2,
+      method: "tools/list",
+      params: {},
+    });
+    const names = listed.result.tools.map((tool) => tool.name);
+    assert.equal(names.length, 15);
+    assert.equal(names.filter((name) => name.startsWith("azzle_nano_")).length, 11);
+    assert.ok(names.includes("azzle_list_open_tasks"));
+    assert.ok(names.includes("azzle_nano_list_open_tasks"));
+    assert.ok(names.includes("azzle_nano_prepare_deposit"));
+  }, vercelMcpHandler);
+});
 
 test("hosted POST /mcp initializes and lists the read-only catalog", async () => {
   await withMcpServer(async (url) => {
