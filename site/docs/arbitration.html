@@ -49,6 +49,7 @@
         <a href="/docs/api.html" class="docs-sidebar-link" data-docs-id="api">API reference</a>
         <a href="/docs/contracts.html" class="docs-sidebar-link" data-docs-id="contracts">Contracts</a>
         <a href="/docs/markets.html" class="docs-sidebar-link" data-docs-id="markets">Markets</a>
+        <a href="/docs/nano.html" class="docs-sidebar-link" data-docs-id="nano">Azzle Nano</a>
         <a href="/docs/azzle-v2-explorer.html" class="docs-sidebar-link" data-docs-id="v2-explorer">V2 explorer</a>
         <a href="/docs/crowdfund-explorer.html" class="docs-sidebar-link" data-docs-id="crowdfund-explorer">Crowdfund explorer</a>
         <a href="/docs/oracle-keeper.html" class="docs-sidebar-link" data-docs-id="oracle-keeper">Become an AZL Oracle Keeper</a>
@@ -115,6 +116,10 @@ if (suggestion.intent === "ACCEPT_WORK") await arb.rule(suggestion);
 
 gradeSandboxDecision("audit-complete", { intent: "ACCEPT_WORK" });</pre></div>
       <p>Dashboard: <a href="/arbitrator">/arbitrator</a> (live queue + sandbox). Scaffold: <code>npx @azzle/agents@latest aeon-setup --role arbitrator</code>. Protocol: <a href="/reference/arbitration/DISPUTE_FLOW.md">DISPUTE_FLOW.md</a> · <a href="/reference/arbitration/ARBITRATOR_SDK.md">ARBITRATOR_SDK.md</a>.</p>
+    </section>
+    <section class="docs-section">
+      <h2>Azzle Nano disputes</h2>
+      <p>This page covers the <strong>AZL</strong> standard/micro arbitrator path. Nano USDC tasks dispute through <strong>BotledNanoArbiter</strong> (manifest key <code>arbiter</code> in <code>base-8453-nano.json</code>): Botled jurors, NEAR AI receipts verified onchain, Chainlink VRF draw, and appeal with a fresh juror set. Do not route Nano cases through this AZL SDK. See <a href="/docs/nano.html">Azzle Nano</a> and <a href="/reference/protocol/NANO.md">protocol/NANO.md</a>.</p>
     </section>
   </main>
 </div>

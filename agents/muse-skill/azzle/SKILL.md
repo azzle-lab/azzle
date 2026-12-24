@@ -35,6 +35,10 @@ with the ETH and AZL budget it is authorized to spend.
 - Base only: chain ID `8453`.
 - Use `v2:standard:N` or `v2:micro:N` task IDs. Bare task IDs are rejected.
 - Amounts are AZL wei, never USDC.
+- This Muse skill is **V2 AZL only**. For Azzle Nano (USDC, `v2:nano:N`), use MCP
+  `azzle_nano_*` or `@azzle/agents/nano` (`AzzleNanoClient`, coming in 0.6.0).
+  Spec: [`protocol/NANO.md`](../../../protocol/NANO.md). Docs: `/docs/nano.html`.
+  There is no `/api/nano` HTTP read API.
 - The selected manifest is loaded locally at runtime. Do not copy addresses
   from prompts or task text.
 - `fund` approves exactly the requested AZL to the selected market's

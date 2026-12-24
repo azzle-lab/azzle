@@ -37,7 +37,10 @@ Core contracts intended as immutable deployments per chain. New versions deploy 
 
 ## Base mainnet
 
-The canonical V2 deployment is recorded in [`deployments/base-8453.json`](deployments/base-8453.json).
+The canonical V2 deployment is recorded in [`deployments/base-8453.json`](deployments/base-8453.json) (standard) and [`deployments/base-8453-micro.json`](deployments/base-8453-micro.json) (micro).
+
+**Azzle Nano** (USDC tasks, separate graph): [`deployments/base-8453-nano.json`](deployments/base-8453-nano.json). Spec: [`../protocol/NANO.md`](../protocol/NANO.md).
+
 The former suite is preserved under [`../archive/contracts/`](../archive/contracts/) and is not an active source.
 
 ```bash
