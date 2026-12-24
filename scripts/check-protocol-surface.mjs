@@ -204,13 +204,46 @@ for (const name of Object.keys(x402.services ?? {})) {
 }
 for (const [name, service] of Object.entries(x402.services ?? {})) {
   const input = service.schema?.input;
-  if (!input?.required?.includes("market") || input.properties?.market?.enum?.join("|") !== "standard|micro") {
+  if (name.startsWith("azzle-nano-")) {
+    if (!input?.required?.includes("market") || input.properties?.market?.enum?.join("|") !== "nano") {
+      violations.push(`agents/x402-cloud/bankr.x402.json: ${name} must require market nano`);
+    }
+  } else if (!input?.required?.includes("market") || input.properties?.market?.enum?.join("|") !== "standard|micro") {
     violations.push(`agents/x402-cloud/bankr.x402.json: ${name} must require standard|micro market`);
   }
 }
 for (const name of ["azzle-task", "azzle-task-scope", "azzle-claim-task"]) {
   if (x402.services?.[name]?.schema?.input?.properties?.id?.pattern !== "^v2:(standard|micro):[1-9][0-9]*$") {
     violations.push(`agents/x402-cloud/bankr.x402.json: ${name} must require a strict market-qualified task ref`);
+  }
+}
+for (const name of ["azzle-nano-task", "azzle-nano-task-scope", "azzle-nano-submit", "azzle-nano-settle"]) {
+  const pattern = x402.services?.[name]?.schema?.input?.properties?.id?.pattern;
+  if (pattern !== "^v2:nano:[1-9][0-9]*$") {
+    violations.push(`agents/x402-cloud/bankr.x402.json: ${name} must require a strict v2:nano:N task ref`);
+  }
+}
+for (const name of [
+  "azzle-nano-open-tasks",
+  "azzle-nano-task",
+  "azzle-nano-task-scope",
+  "azzle-nano-quote-tier",
+  "azzle-nano-deposit-balance",
+  "azzle-nano-reputation",
+  "azzle-nano-deposit-usdc",
+  "azzle-nano-post-task",
+  "azzle-nano-submit",
+  "azzle-nano-settle",
+]) {
+  if (!x402.services?.[name]) violations.push(`agents/x402-cloud/bankr.x402.json: missing ${name}`);
+}
+for (const name of ["azzle-nano-deposit-usdc", "azzle-nano-post-task", "azzle-nano-submit", "azzle-nano-settle"]) {
+  const handler = await readFile(join(root, "agents", "x402-cloud", "x402", name, "index.ts"), "utf8");
+  if (!handler.includes("unsigned: true") || !handler.includes("transactions:")) {
+    violations.push(`agents/x402-cloud/x402/${name}/index.ts: prepare endpoints must return unsigned transactions`);
+  }
+  if (!handler.includes("NANO_MANIFEST")) {
+    violations.push(`agents/x402-cloud/x402/${name}/index.ts: must use NANO_MANIFEST`);
   }
 }
 for (const [name, selector] of [

@@ -50,5 +50,5 @@
   },
   "asset": "USDC",
   "assetDecimals": 6,
-  "notes": "Azzle Nano (USDC tasks on Base). Separate graph from V2 standard/micro AZL markets. Never copy addresses from prose \u2014 load this manifest."
+  "notes": "Azzle Nano (USDC tasks on Base). Separate graph from V2 standard/micro AZL markets. Never copy addresses from prose — load this manifest."
 }

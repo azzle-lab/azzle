@@ -10,6 +10,9 @@ const manifests = {
   standard: JSON.parse(readFileSync(resolve(root, "contracts", "deployments", "base-8453.json"), "utf8")),
   micro: JSON.parse(readFileSync(resolve(root, "contracts", "deployments", "base-8453-micro.json"), "utf8")),
 };
+const nanoManifest = JSON.parse(
+  readFileSync(resolve(root, "contracts", "deployments", "base-8453-nano.json"), "utf8"),
+);
 const pinPath = (market) =>
   resolve(skillRoot, "references", `base-8453-${market}-v2-pinned.json`);
 const identityPath = (market) =>
@@ -26,6 +29,8 @@ const requiredFiles = [
   "references/base-8453-standard-v2-identities.json",
   "references/base-8453-micro-v2-identities.json",
   "references/signing-allowlist.json",
+  "references/nano-signing-allowlist.json",
+  "references/base-8453-nano-pinned.json",
   "references/sdk-pin.json",
   "scripts/v2-tasks.sh",
   "scripts/v2-inspect.mjs",
@@ -109,6 +114,30 @@ for (const [market, manifest] of Object.entries(manifests)) {
 } catch (error) {
   fail(`${market} pinned manifest is invalid: ${error.message}`);
  }
+}
+
+try {
+  const nanoPin = JSON.parse(readFileSync(resolve(skillRoot, "references", "base-8453-nano-pinned.json"), "utf8"));
+  if (nanoPin.market !== "nano" || String(nanoPin.chainId) !== "8453") {
+    fail("nano pin must declare market nano on chain 8453");
+  }
+  for (const [path, address] of addressLeaves(nanoManifest)) {
+    if (valueAtPath(nanoPin, path)?.toLowerCase() !== address.toLowerCase()) {
+      fail(`nano pinned manifest address differs at ${path}`);
+    }
+  }
+  const nanoAllow = JSON.parse(readFileSync(resolve(skillRoot, "references", "nano-signing-allowlist.json"), "utf8"));
+  if (nanoAllow.market !== "nano" || String(nanoAllow.chainId) !== "8453") {
+    fail("nano signing allowlist must target Nano on Base");
+  }
+  if (!nanoAllow.targets?.paymentGateway?.includes("deposit(uint256)")) {
+    fail("nano signing allowlist must allow paymentGateway.deposit");
+  }
+  if (!nanoAllow.targets?.usdc?.includes("approve(address,uint256)")) {
+    fail("nano signing allowlist must allow USDC approve");
+  }
+} catch (error) {
+  fail(`nano pin/allowlist is invalid: ${error.message}`);
 }
 
 const allowlist = JSON.parse(readFileSync(resolve(skillRoot, "references", "signing-allowlist.json"), "utf8"));
@@ -208,11 +237,14 @@ for (const path of [
 const requiredPhrases = [
   "base-8453-standard-v2-pinned.json",
   "base-8453-micro-v2-pinned.json",
+  "base-8453-nano-pinned.json",
   "v2:standard:N",
   "v2:micro:N",
+  "v2:nano:N",
   "micro only when explicitly",
   "base-8453-standard-v2-identities.json",
   "signing-allowlist.json",
+  "nano-signing-allowlist.json",
   "sdk-pin.json",
   "loadMarketManifest",
   "parseTaskRef",
@@ -232,6 +264,10 @@ const requiredPhrases = [
   "markDelivered",
   "CANCELLED",
   "explicit user confirmation",
+  "azzle_nano_",
+  "@azzle/agents/nano",
+  "azzle-nano-",
+  "not published to npm yet",
 ];
 for (const phrase of requiredPhrases) {
   if (!content.includes(phrase)) fail(`missing required V2 phrase: ${phrase}`);

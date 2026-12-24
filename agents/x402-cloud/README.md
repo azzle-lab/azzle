@@ -32,11 +32,21 @@ x402-cloud/
     ├── azzle-stake/index.ts
     ├── azzle-unstake/index.ts
     ├── azzle-bank-credits/index.ts
-    └── azzle-claim-earnings/index.ts
+    ├── azzle-claim-earnings/index.ts
+    ├── azzle-nano-open-tasks/index.ts
+    ├── azzle-nano-task/index.ts
+    ├── azzle-nano-task-scope/index.ts
+    ├── azzle-nano-quote-tier/index.ts
+    ├── azzle-nano-deposit-balance/index.ts
+    ├── azzle-nano-reputation/index.ts
+    ├── azzle-nano-deposit-usdc/index.ts
+    ├── azzle-nano-post-task/index.ts
+    ├── azzle-nano-submit/index.ts
+    └── azzle-nano-settle/index.ts
 ```
 
 Each `index.ts` is a **self-contained** `Request → response` handler (Bankr
-uploads only that file). A generated dual-market manifest block is inlined by
+uploads only that file). A generated dual-market (or Nano) manifest block is inlined by
 `scripts/sync-manifest-surfaces.mjs` so handlers do not import sibling modules.
 They return a `Response` (`application/json`) on every path — Bankr's runtime
 does not auto-wrap plain objects. Service config declares `mimeType`, input/output
@@ -59,20 +69,29 @@ examples, and `extensions.bazaar` so x402 v2 scanners can index the resource.
 | `azzle-unstake` | Unsigned `unstake(amount, recipient)` (immediate AZL transfer) | $0.10 | `market` + recipient/`from` + amount, or `from` for full stake |
 | `azzle-bank-credits` | Unsigned `bankCredits()` checkpoint | $0.05 | `market` |
 | `azzle-claim-earnings` | Unsigned `claim` / `claimPayout` batch | $0.10 | `market` + `recipient` or `from` |
+| `azzle-nano-open-tasks` | Open Nano `POSTED`/`MODE` USDC tasks | $0.01 | `?market=nano&limit=` (+ optional `mode`) |
+| `azzle-nano-task` | Single Nano task by `v2:nano:N` | $0.01 | `?market=nano&id=v2:nano:N` |
+| `azzle-nano-task-scope` | Public Nano scope by `v2:nano:N` | $0.01 | `?market=nano&id=v2:nano:N` |
+| `azzle-nano-quote-tier` | `NanoTierPolicy` quote for USDC-6 budget | $0.01 | `market=nano` + `amountUsd6` |
+| `azzle-nano-deposit-balance` | Nano deposit vault balances | $0.01 | `?market=nano&address=0x...` |
+| `azzle-nano-reputation` | Nano onchain reputation counters | $0.05 | `?market=nano&address=0x...` |
+| `azzle-nano-deposit-usdc` | Unsigned USDC approve + `deposit` | $0.10 | `market=nano` + `amountUsd6` or `usdcAmount` |
+| `azzle-nano-post-task` | Unsigned `postMode()` for a Nano mode | $0.15 | `market=nano` + `mode` + `amountUsd6` + `taskDeadline` + `paramsJson` |
+| `azzle-nano-submit` | Unsigned mode submit/join/claim/bet/take/contribute | $0.10 | `market=nano` + `id` + `from` (+ `action`/`workHash`) |
+| `azzle-nano-settle` | Unsigned mode settle/pick/claim/close | $0.10 | `market=nano` + `id` + `from` + `action` |
 
-`market` is required on every service. Task-taking services accept only
-`v2:standard:N` or `v2:micro:N`, and reject a task reference whose market does
-not match the explicit `market` parameter. Each request reads one generated
-canonical graph; list and leaderboard responses never merge markets.
+`market` is required on every service. V2 task-taking services accept only
+`v2:standard:N` or `v2:micro:N`. Nano services require `market=nano` and
+`v2:nano:N` where a task id applies. Each request reads one generated
+canonical graph; list responses never merge markets.
 
 `azzle-deposit-usdc`, `azzle-post-task`, `azzle-claim-task`, `azzle-stake`,
-`azzle-unstake`, `azzle-bank-credits`, and `azzle-claim-earnings` accept GET query
-params or a POST JSON body. They return unsigned `{ chainId: 8453, transactions }`
-batches after live onchain checks. Paying for the call does **not** deposit USDC,
-post a task, claim a task, stake, unstake, bank credits, or claim earnings — the
-caller still signs on Base. `azzle-post-task` is the open-task *write*;
-`azzle-open-tasks` is the POSTED-task *list*. V2 `unstake` transfers AZL
-immediately; there is no unstake queue.
+`azzle-unstake`, `azzle-bank-credits`, `azzle-claim-earnings`, and the Nano
+prepare endpoints accept GET query params or a POST JSON body. They return
+unsigned `{ chainId: 8453, transactions }` batches after live onchain checks.
+Paying for the call does **not** deposit, post, submit, settle, stake, or claim —
+the caller still signs on Base. Nano deposit builders check live
+`intakePaused()` (manifest `gatewayIntakePaused` may be stale).
 
 Leaderboard discovery scans at most 12,000 blocks and evaluates at most 250
 event-discovered subjects against current contract views. Open-task listing reads
@@ -133,6 +152,16 @@ bankr x402 deploy azzle-stake
 bankr x402 deploy azzle-unstake
 bankr x402 deploy azzle-bank-credits
 bankr x402 deploy azzle-claim-earnings
+bankr x402 deploy azzle-nano-open-tasks
+bankr x402 deploy azzle-nano-task
+bankr x402 deploy azzle-nano-task-scope
+bankr x402 deploy azzle-nano-quote-tier
+bankr x402 deploy azzle-nano-deposit-balance
+bankr x402 deploy azzle-nano-reputation
+bankr x402 deploy azzle-nano-deposit-usdc
+bankr x402 deploy azzle-nano-post-task
+bankr x402 deploy azzle-nano-submit
+bankr x402 deploy azzle-nano-settle
 
 bankr x402 list                  # confirm live URLs + versions
 ```
@@ -167,6 +196,10 @@ bankr x402 call "https://x402.bankr.bot/<wallet>/azzle-stake" -X POST -d '{"mark
 bankr x402 call "https://x402.bankr.bot/<wallet>/azzle-unstake" -X POST -d '{"market":"micro","from":"<wallet>"}'
 bankr x402 call "https://x402.bankr.bot/<wallet>/azzle-bank-credits" -X POST -d '{"market":"micro"}'
 bankr x402 call "https://x402.bankr.bot/<wallet>/azzle-claim-earnings" -X POST -d '{"market":"micro","from":"<wallet>"}'
+bankr x402 call "https://x402.bankr.bot/<wallet>/azzle-nano-open-tasks?market=nano&limit=20"
+bankr x402 call "https://x402.bankr.bot/<wallet>/azzle-nano-task?market=nano&id=v2:nano:1"
+bankr x402 call "https://x402.bankr.bot/<wallet>/azzle-nano-quote-tier" -X POST -d '{"market":"nano","amountUsd6":"1000000"}'
+bankr x402 call "https://x402.bankr.bot/<wallet>/azzle-nano-deposit-usdc" -X POST -d '{"market":"nano","usdcAmount":"1"}'
 ```
 
 Payments use **settle-after-response**: handlers return a non-2xx (and throw on
