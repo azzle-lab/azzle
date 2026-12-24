@@ -173,6 +173,77 @@ test("real handler rejects a missing market (no network needed)", async () => {
   assert.equal(res.status, 400);
 });
 
+test("nano catalog services are priced and discovered", () => {
+  const nano = [
+    "azzle-nano-open-tasks",
+    "azzle-nano-task",
+    "azzle-nano-task-scope",
+    "azzle-nano-quote-tier",
+    "azzle-nano-deposit-balance",
+    "azzle-nano-reputation",
+    "azzle-nano-deposit-usdc",
+    "azzle-nano-post-task",
+    "azzle-nano-submit",
+    "azzle-nano-settle",
+  ];
+  for (const name of nano) {
+    assert.ok(services[name], name);
+    assert.equal(services[name].mimeType, "application/json");
+    assert.ok(services[name].extensions?.bazaar?.info?.input);
+    const price = Number(services[name].price);
+    assert.ok(price >= 0.01 && price <= 0.15, name);
+  }
+  assert.equal(services["azzle-nano-open-tasks"].price, "0.01");
+  assert.equal(services["azzle-nano-post-task"].price, "0.15");
+  assert.equal(services["azzle-nano-deposit-usdc"].price, "0.10");
+  const routes = buildRoutes({ payTo: host.wallet });
+  assert.ok(routes["GET /x402/azzle-nano-open-tasks"]);
+  assert.ok(routes["POST /x402/azzle-nano-post-task"]);
+});
+
+test("nano handlers reject non-nano market and invalid task ids (no network needed)", async () => {
+  const { x402Handlers } = await import("../lib/x402-handlers/registry.mjs");
+  const open = (await x402Handlers["azzle-nano-open-tasks"]()).default;
+  const badMarket = await open(new Request("https://www.azzle.org/x402/azzle-nano-open-tasks?market=micro"));
+  assert.equal(badMarket.status, 400);
+  const body = await badMarket.json();
+  assert.equal(body.error, "invalid_market");
+
+  const task = (await x402Handlers["azzle-nano-task"]()).default;
+  const badId = await task(new Request("https://www.azzle.org/x402/azzle-nano-task?market=nano&id=v2:micro:1"));
+  assert.equal(badId.status, 400);
+  assert.equal((await badId.json()).error, "invalid_task_id");
+
+  const deposit = (await x402Handlers["azzle-nano-deposit-usdc"]()).default;
+  const missing = await deposit(new Request("https://www.azzle.org/x402/azzle-nano-deposit-usdc", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ market: "nano" }),
+  }));
+  assert.equal(missing.status, 400);
+  assert.equal((await missing.json()).error, "missing_amount");
+
+  const post = (await x402Handlers["azzle-nano-post-task"]()).default;
+  const missingMode = await post(new Request("https://www.azzle.org/x402/azzle-nano-post-task", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ market: "nano", amountUsd6: "1000000", taskDeadline: 1893456000 }),
+  }));
+  assert.equal(missingMode.status, 400);
+});
+
+test("nano unpaid 402 includes bazaar for open-tasks", async () => {
+  await withServer({}, async ({ base, calls }) => {
+    const res = await fetch(`${base}/x402/azzle-nano-open-tasks?market=nano&limit=5`);
+    assert.equal(res.status, 402);
+    const required = decode(res.headers.get("payment-required"));
+    assert.ok(required.resource.url.endsWith("/x402/azzle-nano-open-tasks"));
+    assert.equal(required.accepts[0].amount, "10000");
+    assert.equal(required.extensions.bazaar.info.input.queryParams.market, "nano");
+    assert.deepEqual(calls, []);
+  });
+});
+
 test("402 resource carries AZZLE service metadata (name, PNG logo, tags) for Agentic Market", async () => {
   const routes = buildRoutes({ payTo: host.wallet });
   for (const route of Object.values(routes)) {

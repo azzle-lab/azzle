@@ -3372,6 +3372,2654 @@ var require_ajv_precompiled = __commonJS({
       return errors === 0;
     }
     validate31.evaluated = { "props": { "input": true, "output": true }, "dynamicProps": false, "dynamicItems": false };
+    generated.s12 = validate32;
+    var schema43 = { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["GET", "HEAD", "DELETE"] }, "queryParams": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "limit": { "type": "number", "description": "Max tasks (1-100, default 25)" }, "mode": { "type": "string", "enum": ["bounty", "duel", "redTeam", "successBet", "ascendingAuction", "swarm"] } }, "required": ["market"], "examples": [{ "market": "nano", "limit": 20 }] }, "headers": { "type": "object", "additionalProperties": { "type": "string" } } }, "required": ["type", "method"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] };
+    function validate32(data, valCxt) {
+      "use strict";
+      ;
+      if (valCxt) {
+        var instancePath = valCxt.instancePath;
+        var parentData = valCxt.parentData;
+        var parentDataProperty = valCxt.parentDataProperty;
+        var rootData = valCxt.rootData;
+        var dynamicAnchors = valCxt.dynamicAnchors;
+      } else {
+        var instancePath = "";
+        var parentData = void 0;
+        var parentDataProperty = void 0;
+        var rootData = data;
+        var dynamicAnchors = {};
+      }
+      var vErrors = null;
+      var errors = 0;
+      var evaluated0 = validate32.evaluated;
+      if (evaluated0.dynamicProps) {
+        evaluated0.props = void 0;
+      }
+      if (evaluated0.dynamicItems) {
+        evaluated0.items = void 0;
+      }
+      if (data && typeof data == "object" && !Array.isArray(data)) {
+        if (data.input === void 0) {
+          var err0 = { instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: "input" }, message: "must have required property 'input'" };
+          if (vErrors === null) {
+            vErrors = [err0];
+          } else {
+            vErrors.push(err0);
+          }
+          errors++;
+        }
+        if (data.input !== void 0) {
+          var data0 = data.input;
+          if (data0 && typeof data0 == "object" && !Array.isArray(data0)) {
+            if (data0.type === void 0) {
+              var err1 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err1];
+              } else {
+                vErrors.push(err1);
+              }
+              errors++;
+            }
+            if (data0.method === void 0) {
+              var err2 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "method" }, message: "must have required property 'method'" };
+              if (vErrors === null) {
+                vErrors = [err2];
+              } else {
+                vErrors.push(err2);
+              }
+              errors++;
+            }
+            for (var key0 in data0) {
+              if (!(key0 === "type" || key0 === "method" || key0 === "queryParams" || key0 === "headers")) {
+                var err3 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" };
+                if (vErrors === null) {
+                  vErrors = [err3];
+                } else {
+                  vErrors.push(err3);
+                }
+                errors++;
+              }
+            }
+            if (data0.type !== void 0) {
+              var data1 = data0.type;
+              if (typeof data1 !== "string") {
+                var err4 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err4];
+                } else {
+                  vErrors.push(err4);
+                }
+                errors++;
+              }
+              if ("http" !== data1) {
+                var err5 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/const", keyword: "const", params: { allowedValue: "http" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err5];
+                } else {
+                  vErrors.push(err5);
+                }
+                errors++;
+              }
+            }
+            if (data0.method !== void 0) {
+              var data2 = data0.method;
+              if (typeof data2 !== "string") {
+                var err6 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err6];
+                } else {
+                  vErrors.push(err6);
+                }
+                errors++;
+              }
+              if (!(data2 === "GET" || data2 === "HEAD" || data2 === "DELETE")) {
+                var err7 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/enum", keyword: "enum", params: { allowedValues: schema43.properties.input.properties.method.enum }, message: "must be equal to one of the allowed values" };
+                if (vErrors === null) {
+                  vErrors = [err7];
+                } else {
+                  vErrors.push(err7);
+                }
+                errors++;
+              }
+            }
+            if (data0.queryParams !== void 0) {
+              var data3 = data0.queryParams;
+              if (data3 && typeof data3 == "object" && !Array.isArray(data3)) {
+                if (data3.market === void 0) {
+                  var err8 = { instancePath: instancePath + "/input/queryParams", schemaPath: "#/properties/input/properties/queryParams/required", keyword: "required", params: { missingProperty: "market" }, message: "must have required property 'market'" };
+                  if (vErrors === null) {
+                    vErrors = [err8];
+                  } else {
+                    vErrors.push(err8);
+                  }
+                  errors++;
+                }
+                if (data3.market !== void 0) {
+                  var data4 = data3.market;
+                  if (typeof data4 !== "string") {
+                    var err9 = { instancePath: instancePath + "/input/queryParams/market", schemaPath: "#/properties/input/properties/queryParams/properties/market/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err9];
+                    } else {
+                      vErrors.push(err9);
+                    }
+                    errors++;
+                  }
+                  if (!(data4 === "nano")) {
+                    var err10 = { instancePath: instancePath + "/input/queryParams/market", schemaPath: "#/properties/input/properties/queryParams/properties/market/enum", keyword: "enum", params: { allowedValues: schema43.properties.input.properties.queryParams.properties.market.enum }, message: "must be equal to one of the allowed values" };
+                    if (vErrors === null) {
+                      vErrors = [err10];
+                    } else {
+                      vErrors.push(err10);
+                    }
+                    errors++;
+                  }
+                }
+                if (data3.limit !== void 0) {
+                  if (!(typeof data3.limit == "number")) {
+                    var err11 = { instancePath: instancePath + "/input/queryParams/limit", schemaPath: "#/properties/input/properties/queryParams/properties/limit/type", keyword: "type", params: { type: "number" }, message: "must be number" };
+                    if (vErrors === null) {
+                      vErrors = [err11];
+                    } else {
+                      vErrors.push(err11);
+                    }
+                    errors++;
+                  }
+                }
+                if (data3.mode !== void 0) {
+                  var data6 = data3.mode;
+                  if (typeof data6 !== "string") {
+                    var err12 = { instancePath: instancePath + "/input/queryParams/mode", schemaPath: "#/properties/input/properties/queryParams/properties/mode/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err12];
+                    } else {
+                      vErrors.push(err12);
+                    }
+                    errors++;
+                  }
+                  if (!(data6 === "bounty" || data6 === "duel" || data6 === "redTeam" || data6 === "successBet" || data6 === "ascendingAuction" || data6 === "swarm")) {
+                    var err13 = { instancePath: instancePath + "/input/queryParams/mode", schemaPath: "#/properties/input/properties/queryParams/properties/mode/enum", keyword: "enum", params: { allowedValues: schema43.properties.input.properties.queryParams.properties.mode.enum }, message: "must be equal to one of the allowed values" };
+                    if (vErrors === null) {
+                      vErrors = [err13];
+                    } else {
+                      vErrors.push(err13);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err14 = { instancePath: instancePath + "/input/queryParams", schemaPath: "#/properties/input/properties/queryParams/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err14];
+                } else {
+                  vErrors.push(err14);
+                }
+                errors++;
+              }
+            }
+            if (data0.headers !== void 0) {
+              var data7 = data0.headers;
+              if (data7 && typeof data7 == "object" && !Array.isArray(data7)) {
+                for (var key1 in data7) {
+                  if (typeof data7[key1] !== "string") {
+                    var err15 = { instancePath: instancePath + "/input/headers/" + key1.replace(/~/g, "~0").replace(/\//g, "~1"), schemaPath: "#/properties/input/properties/headers/additionalProperties/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err15];
+                    } else {
+                      vErrors.push(err15);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err16 = { instancePath: instancePath + "/input/headers", schemaPath: "#/properties/input/properties/headers/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err16];
+                } else {
+                  vErrors.push(err16);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err17 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err17];
+            } else {
+              vErrors.push(err17);
+            }
+            errors++;
+          }
+        }
+        if (data.output !== void 0) {
+          var data9 = data.output;
+          if (data9 && typeof data9 == "object" && !Array.isArray(data9)) {
+            if (data9.type === void 0) {
+              var err18 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err18];
+              } else {
+                vErrors.push(err18);
+              }
+              errors++;
+            }
+            if (data9.type !== void 0) {
+              if (typeof data9.type !== "string") {
+                var err19 = { instancePath: instancePath + "/output/type", schemaPath: "#/properties/output/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err19];
+                } else {
+                  vErrors.push(err19);
+                }
+                errors++;
+              }
+            }
+            if (data9.example !== void 0) {
+              var data11 = data9.example;
+              if (!(data11 && typeof data11 == "object" && !Array.isArray(data11))) {
+                var err20 = { instancePath: instancePath + "/output/example", schemaPath: "#/properties/output/properties/example/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err20];
+                } else {
+                  vErrors.push(err20);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err21 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err21];
+            } else {
+              vErrors.push(err21);
+            }
+            errors++;
+          }
+        }
+      } else {
+        var err22 = { instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+        if (vErrors === null) {
+          vErrors = [err22];
+        } else {
+          vErrors.push(err22);
+        }
+        errors++;
+      }
+      validate32.errors = vErrors;
+      return errors === 0;
+    }
+    validate32.evaluated = { "props": { "input": true, "output": true }, "dynamicProps": false, "dynamicItems": false };
+    generated.s13 = validate33;
+    var schema44 = { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["GET", "HEAD", "DELETE"] }, "queryParams": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "id": { "type": "string", "pattern": "^v2:nano:[1-9][0-9]*$", "description": "Strict Nano task ref" } }, "required": ["market", "id"], "examples": [{ "market": "nano", "id": "v2:nano:1" }] }, "headers": { "type": "object", "additionalProperties": { "type": "string" } } }, "required": ["type", "method"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] };
+    var pattern6 = new RegExp("^v2:nano:[1-9][0-9]*$", "u");
+    function validate33(data, valCxt) {
+      "use strict";
+      ;
+      if (valCxt) {
+        var instancePath = valCxt.instancePath;
+        var parentData = valCxt.parentData;
+        var parentDataProperty = valCxt.parentDataProperty;
+        var rootData = valCxt.rootData;
+        var dynamicAnchors = valCxt.dynamicAnchors;
+      } else {
+        var instancePath = "";
+        var parentData = void 0;
+        var parentDataProperty = void 0;
+        var rootData = data;
+        var dynamicAnchors = {};
+      }
+      var vErrors = null;
+      var errors = 0;
+      var evaluated0 = validate33.evaluated;
+      if (evaluated0.dynamicProps) {
+        evaluated0.props = void 0;
+      }
+      if (evaluated0.dynamicItems) {
+        evaluated0.items = void 0;
+      }
+      if (data && typeof data == "object" && !Array.isArray(data)) {
+        if (data.input === void 0) {
+          var err0 = { instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: "input" }, message: "must have required property 'input'" };
+          if (vErrors === null) {
+            vErrors = [err0];
+          } else {
+            vErrors.push(err0);
+          }
+          errors++;
+        }
+        if (data.input !== void 0) {
+          var data0 = data.input;
+          if (data0 && typeof data0 == "object" && !Array.isArray(data0)) {
+            if (data0.type === void 0) {
+              var err1 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err1];
+              } else {
+                vErrors.push(err1);
+              }
+              errors++;
+            }
+            if (data0.method === void 0) {
+              var err2 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "method" }, message: "must have required property 'method'" };
+              if (vErrors === null) {
+                vErrors = [err2];
+              } else {
+                vErrors.push(err2);
+              }
+              errors++;
+            }
+            for (var key0 in data0) {
+              if (!(key0 === "type" || key0 === "method" || key0 === "queryParams" || key0 === "headers")) {
+                var err3 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" };
+                if (vErrors === null) {
+                  vErrors = [err3];
+                } else {
+                  vErrors.push(err3);
+                }
+                errors++;
+              }
+            }
+            if (data0.type !== void 0) {
+              var data1 = data0.type;
+              if (typeof data1 !== "string") {
+                var err4 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err4];
+                } else {
+                  vErrors.push(err4);
+                }
+                errors++;
+              }
+              if ("http" !== data1) {
+                var err5 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/const", keyword: "const", params: { allowedValue: "http" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err5];
+                } else {
+                  vErrors.push(err5);
+                }
+                errors++;
+              }
+            }
+            if (data0.method !== void 0) {
+              var data2 = data0.method;
+              if (typeof data2 !== "string") {
+                var err6 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err6];
+                } else {
+                  vErrors.push(err6);
+                }
+                errors++;
+              }
+              if (!(data2 === "GET" || data2 === "HEAD" || data2 === "DELETE")) {
+                var err7 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/enum", keyword: "enum", params: { allowedValues: schema44.properties.input.properties.method.enum }, message: "must be equal to one of the allowed values" };
+                if (vErrors === null) {
+                  vErrors = [err7];
+                } else {
+                  vErrors.push(err7);
+                }
+                errors++;
+              }
+            }
+            if (data0.queryParams !== void 0) {
+              var data3 = data0.queryParams;
+              if (data3 && typeof data3 == "object" && !Array.isArray(data3)) {
+                if (data3.market === void 0) {
+                  var err8 = { instancePath: instancePath + "/input/queryParams", schemaPath: "#/properties/input/properties/queryParams/required", keyword: "required", params: { missingProperty: "market" }, message: "must have required property 'market'" };
+                  if (vErrors === null) {
+                    vErrors = [err8];
+                  } else {
+                    vErrors.push(err8);
+                  }
+                  errors++;
+                }
+                if (data3.id === void 0) {
+                  var err9 = { instancePath: instancePath + "/input/queryParams", schemaPath: "#/properties/input/properties/queryParams/required", keyword: "required", params: { missingProperty: "id" }, message: "must have required property 'id'" };
+                  if (vErrors === null) {
+                    vErrors = [err9];
+                  } else {
+                    vErrors.push(err9);
+                  }
+                  errors++;
+                }
+                if (data3.market !== void 0) {
+                  var data4 = data3.market;
+                  if (typeof data4 !== "string") {
+                    var err10 = { instancePath: instancePath + "/input/queryParams/market", schemaPath: "#/properties/input/properties/queryParams/properties/market/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err10];
+                    } else {
+                      vErrors.push(err10);
+                    }
+                    errors++;
+                  }
+                  if (!(data4 === "nano")) {
+                    var err11 = { instancePath: instancePath + "/input/queryParams/market", schemaPath: "#/properties/input/properties/queryParams/properties/market/enum", keyword: "enum", params: { allowedValues: schema44.properties.input.properties.queryParams.properties.market.enum }, message: "must be equal to one of the allowed values" };
+                    if (vErrors === null) {
+                      vErrors = [err11];
+                    } else {
+                      vErrors.push(err11);
+                    }
+                    errors++;
+                  }
+                }
+                if (data3.id !== void 0) {
+                  var data5 = data3.id;
+                  if (typeof data5 === "string") {
+                    if (!pattern6.test(data5)) {
+                      var err12 = { instancePath: instancePath + "/input/queryParams/id", schemaPath: "#/properties/input/properties/queryParams/properties/id/pattern", keyword: "pattern", params: { pattern: "^v2:nano:[1-9][0-9]*$" }, message: 'must match pattern "^v2:nano:[1-9][0-9]*$"' };
+                      if (vErrors === null) {
+                        vErrors = [err12];
+                      } else {
+                        vErrors.push(err12);
+                      }
+                      errors++;
+                    }
+                  } else {
+                    var err13 = { instancePath: instancePath + "/input/queryParams/id", schemaPath: "#/properties/input/properties/queryParams/properties/id/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err13];
+                    } else {
+                      vErrors.push(err13);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err14 = { instancePath: instancePath + "/input/queryParams", schemaPath: "#/properties/input/properties/queryParams/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err14];
+                } else {
+                  vErrors.push(err14);
+                }
+                errors++;
+              }
+            }
+            if (data0.headers !== void 0) {
+              var data6 = data0.headers;
+              if (data6 && typeof data6 == "object" && !Array.isArray(data6)) {
+                for (var key1 in data6) {
+                  if (typeof data6[key1] !== "string") {
+                    var err15 = { instancePath: instancePath + "/input/headers/" + key1.replace(/~/g, "~0").replace(/\//g, "~1"), schemaPath: "#/properties/input/properties/headers/additionalProperties/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err15];
+                    } else {
+                      vErrors.push(err15);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err16 = { instancePath: instancePath + "/input/headers", schemaPath: "#/properties/input/properties/headers/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err16];
+                } else {
+                  vErrors.push(err16);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err17 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err17];
+            } else {
+              vErrors.push(err17);
+            }
+            errors++;
+          }
+        }
+        if (data.output !== void 0) {
+          var data8 = data.output;
+          if (data8 && typeof data8 == "object" && !Array.isArray(data8)) {
+            if (data8.type === void 0) {
+              var err18 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err18];
+              } else {
+                vErrors.push(err18);
+              }
+              errors++;
+            }
+            if (data8.type !== void 0) {
+              if (typeof data8.type !== "string") {
+                var err19 = { instancePath: instancePath + "/output/type", schemaPath: "#/properties/output/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err19];
+                } else {
+                  vErrors.push(err19);
+                }
+                errors++;
+              }
+            }
+            if (data8.example !== void 0) {
+              var data10 = data8.example;
+              if (!(data10 && typeof data10 == "object" && !Array.isArray(data10))) {
+                var err20 = { instancePath: instancePath + "/output/example", schemaPath: "#/properties/output/properties/example/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err20];
+                } else {
+                  vErrors.push(err20);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err21 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err21];
+            } else {
+              vErrors.push(err21);
+            }
+            errors++;
+          }
+        }
+      } else {
+        var err22 = { instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+        if (vErrors === null) {
+          vErrors = [err22];
+        } else {
+          vErrors.push(err22);
+        }
+        errors++;
+      }
+      validate33.errors = vErrors;
+      return errors === 0;
+    }
+    validate33.evaluated = { "props": { "input": true, "output": true }, "dynamicProps": false, "dynamicItems": false };
+    generated.s14 = validate34;
+    var schema45 = { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["GET", "HEAD", "DELETE"] }, "queryParams": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "id": { "type": "string", "pattern": "^v2:nano:[1-9][0-9]*$" } }, "required": ["market", "id"], "examples": [{ "market": "nano", "id": "v2:nano:1" }] }, "headers": { "type": "object", "additionalProperties": { "type": "string" } } }, "required": ["type", "method"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] };
+    function validate34(data, valCxt) {
+      "use strict";
+      ;
+      if (valCxt) {
+        var instancePath = valCxt.instancePath;
+        var parentData = valCxt.parentData;
+        var parentDataProperty = valCxt.parentDataProperty;
+        var rootData = valCxt.rootData;
+        var dynamicAnchors = valCxt.dynamicAnchors;
+      } else {
+        var instancePath = "";
+        var parentData = void 0;
+        var parentDataProperty = void 0;
+        var rootData = data;
+        var dynamicAnchors = {};
+      }
+      var vErrors = null;
+      var errors = 0;
+      var evaluated0 = validate34.evaluated;
+      if (evaluated0.dynamicProps) {
+        evaluated0.props = void 0;
+      }
+      if (evaluated0.dynamicItems) {
+        evaluated0.items = void 0;
+      }
+      if (data && typeof data == "object" && !Array.isArray(data)) {
+        if (data.input === void 0) {
+          var err0 = { instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: "input" }, message: "must have required property 'input'" };
+          if (vErrors === null) {
+            vErrors = [err0];
+          } else {
+            vErrors.push(err0);
+          }
+          errors++;
+        }
+        if (data.input !== void 0) {
+          var data0 = data.input;
+          if (data0 && typeof data0 == "object" && !Array.isArray(data0)) {
+            if (data0.type === void 0) {
+              var err1 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err1];
+              } else {
+                vErrors.push(err1);
+              }
+              errors++;
+            }
+            if (data0.method === void 0) {
+              var err2 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "method" }, message: "must have required property 'method'" };
+              if (vErrors === null) {
+                vErrors = [err2];
+              } else {
+                vErrors.push(err2);
+              }
+              errors++;
+            }
+            for (var key0 in data0) {
+              if (!(key0 === "type" || key0 === "method" || key0 === "queryParams" || key0 === "headers")) {
+                var err3 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" };
+                if (vErrors === null) {
+                  vErrors = [err3];
+                } else {
+                  vErrors.push(err3);
+                }
+                errors++;
+              }
+            }
+            if (data0.type !== void 0) {
+              var data1 = data0.type;
+              if (typeof data1 !== "string") {
+                var err4 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err4];
+                } else {
+                  vErrors.push(err4);
+                }
+                errors++;
+              }
+              if ("http" !== data1) {
+                var err5 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/const", keyword: "const", params: { allowedValue: "http" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err5];
+                } else {
+                  vErrors.push(err5);
+                }
+                errors++;
+              }
+            }
+            if (data0.method !== void 0) {
+              var data2 = data0.method;
+              if (typeof data2 !== "string") {
+                var err6 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err6];
+                } else {
+                  vErrors.push(err6);
+                }
+                errors++;
+              }
+              if (!(data2 === "GET" || data2 === "HEAD" || data2 === "DELETE")) {
+                var err7 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/enum", keyword: "enum", params: { allowedValues: schema45.properties.input.properties.method.enum }, message: "must be equal to one of the allowed values" };
+                if (vErrors === null) {
+                  vErrors = [err7];
+                } else {
+                  vErrors.push(err7);
+                }
+                errors++;
+              }
+            }
+            if (data0.queryParams !== void 0) {
+              var data3 = data0.queryParams;
+              if (data3 && typeof data3 == "object" && !Array.isArray(data3)) {
+                if (data3.market === void 0) {
+                  var err8 = { instancePath: instancePath + "/input/queryParams", schemaPath: "#/properties/input/properties/queryParams/required", keyword: "required", params: { missingProperty: "market" }, message: "must have required property 'market'" };
+                  if (vErrors === null) {
+                    vErrors = [err8];
+                  } else {
+                    vErrors.push(err8);
+                  }
+                  errors++;
+                }
+                if (data3.id === void 0) {
+                  var err9 = { instancePath: instancePath + "/input/queryParams", schemaPath: "#/properties/input/properties/queryParams/required", keyword: "required", params: { missingProperty: "id" }, message: "must have required property 'id'" };
+                  if (vErrors === null) {
+                    vErrors = [err9];
+                  } else {
+                    vErrors.push(err9);
+                  }
+                  errors++;
+                }
+                if (data3.market !== void 0) {
+                  var data4 = data3.market;
+                  if (typeof data4 !== "string") {
+                    var err10 = { instancePath: instancePath + "/input/queryParams/market", schemaPath: "#/properties/input/properties/queryParams/properties/market/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err10];
+                    } else {
+                      vErrors.push(err10);
+                    }
+                    errors++;
+                  }
+                  if (!(data4 === "nano")) {
+                    var err11 = { instancePath: instancePath + "/input/queryParams/market", schemaPath: "#/properties/input/properties/queryParams/properties/market/enum", keyword: "enum", params: { allowedValues: schema45.properties.input.properties.queryParams.properties.market.enum }, message: "must be equal to one of the allowed values" };
+                    if (vErrors === null) {
+                      vErrors = [err11];
+                    } else {
+                      vErrors.push(err11);
+                    }
+                    errors++;
+                  }
+                }
+                if (data3.id !== void 0) {
+                  var data5 = data3.id;
+                  if (typeof data5 === "string") {
+                    if (!pattern6.test(data5)) {
+                      var err12 = { instancePath: instancePath + "/input/queryParams/id", schemaPath: "#/properties/input/properties/queryParams/properties/id/pattern", keyword: "pattern", params: { pattern: "^v2:nano:[1-9][0-9]*$" }, message: 'must match pattern "^v2:nano:[1-9][0-9]*$"' };
+                      if (vErrors === null) {
+                        vErrors = [err12];
+                      } else {
+                        vErrors.push(err12);
+                      }
+                      errors++;
+                    }
+                  } else {
+                    var err13 = { instancePath: instancePath + "/input/queryParams/id", schemaPath: "#/properties/input/properties/queryParams/properties/id/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err13];
+                    } else {
+                      vErrors.push(err13);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err14 = { instancePath: instancePath + "/input/queryParams", schemaPath: "#/properties/input/properties/queryParams/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err14];
+                } else {
+                  vErrors.push(err14);
+                }
+                errors++;
+              }
+            }
+            if (data0.headers !== void 0) {
+              var data6 = data0.headers;
+              if (data6 && typeof data6 == "object" && !Array.isArray(data6)) {
+                for (var key1 in data6) {
+                  if (typeof data6[key1] !== "string") {
+                    var err15 = { instancePath: instancePath + "/input/headers/" + key1.replace(/~/g, "~0").replace(/\//g, "~1"), schemaPath: "#/properties/input/properties/headers/additionalProperties/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err15];
+                    } else {
+                      vErrors.push(err15);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err16 = { instancePath: instancePath + "/input/headers", schemaPath: "#/properties/input/properties/headers/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err16];
+                } else {
+                  vErrors.push(err16);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err17 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err17];
+            } else {
+              vErrors.push(err17);
+            }
+            errors++;
+          }
+        }
+        if (data.output !== void 0) {
+          var data8 = data.output;
+          if (data8 && typeof data8 == "object" && !Array.isArray(data8)) {
+            if (data8.type === void 0) {
+              var err18 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err18];
+              } else {
+                vErrors.push(err18);
+              }
+              errors++;
+            }
+            if (data8.type !== void 0) {
+              if (typeof data8.type !== "string") {
+                var err19 = { instancePath: instancePath + "/output/type", schemaPath: "#/properties/output/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err19];
+                } else {
+                  vErrors.push(err19);
+                }
+                errors++;
+              }
+            }
+            if (data8.example !== void 0) {
+              var data10 = data8.example;
+              if (!(data10 && typeof data10 == "object" && !Array.isArray(data10))) {
+                var err20 = { instancePath: instancePath + "/output/example", schemaPath: "#/properties/output/properties/example/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err20];
+                } else {
+                  vErrors.push(err20);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err21 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err21];
+            } else {
+              vErrors.push(err21);
+            }
+            errors++;
+          }
+        }
+      } else {
+        var err22 = { instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+        if (vErrors === null) {
+          vErrors = [err22];
+        } else {
+          vErrors.push(err22);
+        }
+        errors++;
+      }
+      validate34.errors = vErrors;
+      return errors === 0;
+    }
+    validate34.evaluated = { "props": { "input": true, "output": true }, "dynamicProps": false, "dynamicItems": false };
+    generated.s15 = validate35;
+    var schema46 = { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "amountUsd6": { "type": "string", "description": "Task budget in USDC-6 integer units" } }, "required": ["market", "amountUsd6"], "examples": [{ "market": "nano", "amountUsd6": "1000000" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] };
+    function validate35(data, valCxt) {
+      "use strict";
+      ;
+      if (valCxt) {
+        var instancePath = valCxt.instancePath;
+        var parentData = valCxt.parentData;
+        var parentDataProperty = valCxt.parentDataProperty;
+        var rootData = valCxt.rootData;
+        var dynamicAnchors = valCxt.dynamicAnchors;
+      } else {
+        var instancePath = "";
+        var parentData = void 0;
+        var parentDataProperty = void 0;
+        var rootData = data;
+        var dynamicAnchors = {};
+      }
+      var vErrors = null;
+      var errors = 0;
+      var evaluated0 = validate35.evaluated;
+      if (evaluated0.dynamicProps) {
+        evaluated0.props = void 0;
+      }
+      if (evaluated0.dynamicItems) {
+        evaluated0.items = void 0;
+      }
+      if (data && typeof data == "object" && !Array.isArray(data)) {
+        if (data.input === void 0) {
+          var err0 = { instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: "input" }, message: "must have required property 'input'" };
+          if (vErrors === null) {
+            vErrors = [err0];
+          } else {
+            vErrors.push(err0);
+          }
+          errors++;
+        }
+        if (data.input !== void 0) {
+          var data0 = data.input;
+          if (data0 && typeof data0 == "object" && !Array.isArray(data0)) {
+            if (data0.type === void 0) {
+              var err1 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err1];
+              } else {
+                vErrors.push(err1);
+              }
+              errors++;
+            }
+            if (data0.method === void 0) {
+              var err2 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "method" }, message: "must have required property 'method'" };
+              if (vErrors === null) {
+                vErrors = [err2];
+              } else {
+                vErrors.push(err2);
+              }
+              errors++;
+            }
+            if (data0.bodyType === void 0) {
+              var err3 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "bodyType" }, message: "must have required property 'bodyType'" };
+              if (vErrors === null) {
+                vErrors = [err3];
+              } else {
+                vErrors.push(err3);
+              }
+              errors++;
+            }
+            for (var key0 in data0) {
+              if (!(key0 === "type" || key0 === "method" || key0 === "bodyType" || key0 === "body")) {
+                var err4 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" };
+                if (vErrors === null) {
+                  vErrors = [err4];
+                } else {
+                  vErrors.push(err4);
+                }
+                errors++;
+              }
+            }
+            if (data0.type !== void 0) {
+              var data1 = data0.type;
+              if (typeof data1 !== "string") {
+                var err5 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err5];
+                } else {
+                  vErrors.push(err5);
+                }
+                errors++;
+              }
+              if ("http" !== data1) {
+                var err6 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/const", keyword: "const", params: { allowedValue: "http" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err6];
+                } else {
+                  vErrors.push(err6);
+                }
+                errors++;
+              }
+            }
+            if (data0.method !== void 0) {
+              var data2 = data0.method;
+              if (typeof data2 !== "string") {
+                var err7 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err7];
+                } else {
+                  vErrors.push(err7);
+                }
+                errors++;
+              }
+              if (!(data2 === "POST")) {
+                var err8 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/enum", keyword: "enum", params: { allowedValues: schema46.properties.input.properties.method.enum }, message: "must be equal to one of the allowed values" };
+                if (vErrors === null) {
+                  vErrors = [err8];
+                } else {
+                  vErrors.push(err8);
+                }
+                errors++;
+              }
+            }
+            if (data0.bodyType !== void 0) {
+              var data3 = data0.bodyType;
+              if (typeof data3 !== "string") {
+                var err9 = { instancePath: instancePath + "/input/bodyType", schemaPath: "#/properties/input/properties/bodyType/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err9];
+                } else {
+                  vErrors.push(err9);
+                }
+                errors++;
+              }
+              if ("json" !== data3) {
+                var err10 = { instancePath: instancePath + "/input/bodyType", schemaPath: "#/properties/input/properties/bodyType/const", keyword: "const", params: { allowedValue: "json" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err10];
+                } else {
+                  vErrors.push(err10);
+                }
+                errors++;
+              }
+            }
+            if (data0.body !== void 0) {
+              var data4 = data0.body;
+              if (data4 && typeof data4 == "object" && !Array.isArray(data4)) {
+                if (data4.market === void 0) {
+                  var err11 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "market" }, message: "must have required property 'market'" };
+                  if (vErrors === null) {
+                    vErrors = [err11];
+                  } else {
+                    vErrors.push(err11);
+                  }
+                  errors++;
+                }
+                if (data4.amountUsd6 === void 0) {
+                  var err12 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "amountUsd6" }, message: "must have required property 'amountUsd6'" };
+                  if (vErrors === null) {
+                    vErrors = [err12];
+                  } else {
+                    vErrors.push(err12);
+                  }
+                  errors++;
+                }
+                if (data4.market !== void 0) {
+                  var data5 = data4.market;
+                  if (typeof data5 !== "string") {
+                    var err13 = { instancePath: instancePath + "/input/body/market", schemaPath: "#/properties/input/properties/body/properties/market/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err13];
+                    } else {
+                      vErrors.push(err13);
+                    }
+                    errors++;
+                  }
+                  if (!(data5 === "nano")) {
+                    var err14 = { instancePath: instancePath + "/input/body/market", schemaPath: "#/properties/input/properties/body/properties/market/enum", keyword: "enum", params: { allowedValues: schema46.properties.input.properties.body.properties.market.enum }, message: "must be equal to one of the allowed values" };
+                    if (vErrors === null) {
+                      vErrors = [err14];
+                    } else {
+                      vErrors.push(err14);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.amountUsd6 !== void 0) {
+                  if (typeof data4.amountUsd6 !== "string") {
+                    var err15 = { instancePath: instancePath + "/input/body/amountUsd6", schemaPath: "#/properties/input/properties/body/properties/amountUsd6/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err15];
+                    } else {
+                      vErrors.push(err15);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err16 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err16];
+                } else {
+                  vErrors.push(err16);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err17 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err17];
+            } else {
+              vErrors.push(err17);
+            }
+            errors++;
+          }
+        }
+        if (data.output !== void 0) {
+          var data7 = data.output;
+          if (data7 && typeof data7 == "object" && !Array.isArray(data7)) {
+            if (data7.type === void 0) {
+              var err18 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err18];
+              } else {
+                vErrors.push(err18);
+              }
+              errors++;
+            }
+            if (data7.type !== void 0) {
+              if (typeof data7.type !== "string") {
+                var err19 = { instancePath: instancePath + "/output/type", schemaPath: "#/properties/output/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err19];
+                } else {
+                  vErrors.push(err19);
+                }
+                errors++;
+              }
+            }
+            if (data7.example !== void 0) {
+              var data9 = data7.example;
+              if (!(data9 && typeof data9 == "object" && !Array.isArray(data9))) {
+                var err20 = { instancePath: instancePath + "/output/example", schemaPath: "#/properties/output/properties/example/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err20];
+                } else {
+                  vErrors.push(err20);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err21 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err21];
+            } else {
+              vErrors.push(err21);
+            }
+            errors++;
+          }
+        }
+      } else {
+        var err22 = { instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+        if (vErrors === null) {
+          vErrors = [err22];
+        } else {
+          vErrors.push(err22);
+        }
+        errors++;
+      }
+      validate35.errors = vErrors;
+      return errors === 0;
+    }
+    validate35.evaluated = { "props": { "input": true, "output": true }, "dynamicProps": false, "dynamicItems": false };
+    generated.s16 = validate36;
+    var schema47 = { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["GET", "HEAD", "DELETE"] }, "queryParams": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "address": { "type": "string", "description": "Agent address (0x..., 40 hex chars)" } }, "required": ["market", "address"], "examples": [{ "market": "nano", "address": "0x0000000000000000000000000000000000000001" }] }, "headers": { "type": "object", "additionalProperties": { "type": "string" } } }, "required": ["type", "method"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] };
+    function validate36(data, valCxt) {
+      "use strict";
+      ;
+      if (valCxt) {
+        var instancePath = valCxt.instancePath;
+        var parentData = valCxt.parentData;
+        var parentDataProperty = valCxt.parentDataProperty;
+        var rootData = valCxt.rootData;
+        var dynamicAnchors = valCxt.dynamicAnchors;
+      } else {
+        var instancePath = "";
+        var parentData = void 0;
+        var parentDataProperty = void 0;
+        var rootData = data;
+        var dynamicAnchors = {};
+      }
+      var vErrors = null;
+      var errors = 0;
+      var evaluated0 = validate36.evaluated;
+      if (evaluated0.dynamicProps) {
+        evaluated0.props = void 0;
+      }
+      if (evaluated0.dynamicItems) {
+        evaluated0.items = void 0;
+      }
+      if (data && typeof data == "object" && !Array.isArray(data)) {
+        if (data.input === void 0) {
+          var err0 = { instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: "input" }, message: "must have required property 'input'" };
+          if (vErrors === null) {
+            vErrors = [err0];
+          } else {
+            vErrors.push(err0);
+          }
+          errors++;
+        }
+        if (data.input !== void 0) {
+          var data0 = data.input;
+          if (data0 && typeof data0 == "object" && !Array.isArray(data0)) {
+            if (data0.type === void 0) {
+              var err1 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err1];
+              } else {
+                vErrors.push(err1);
+              }
+              errors++;
+            }
+            if (data0.method === void 0) {
+              var err2 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "method" }, message: "must have required property 'method'" };
+              if (vErrors === null) {
+                vErrors = [err2];
+              } else {
+                vErrors.push(err2);
+              }
+              errors++;
+            }
+            for (var key0 in data0) {
+              if (!(key0 === "type" || key0 === "method" || key0 === "queryParams" || key0 === "headers")) {
+                var err3 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" };
+                if (vErrors === null) {
+                  vErrors = [err3];
+                } else {
+                  vErrors.push(err3);
+                }
+                errors++;
+              }
+            }
+            if (data0.type !== void 0) {
+              var data1 = data0.type;
+              if (typeof data1 !== "string") {
+                var err4 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err4];
+                } else {
+                  vErrors.push(err4);
+                }
+                errors++;
+              }
+              if ("http" !== data1) {
+                var err5 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/const", keyword: "const", params: { allowedValue: "http" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err5];
+                } else {
+                  vErrors.push(err5);
+                }
+                errors++;
+              }
+            }
+            if (data0.method !== void 0) {
+              var data2 = data0.method;
+              if (typeof data2 !== "string") {
+                var err6 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err6];
+                } else {
+                  vErrors.push(err6);
+                }
+                errors++;
+              }
+              if (!(data2 === "GET" || data2 === "HEAD" || data2 === "DELETE")) {
+                var err7 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/enum", keyword: "enum", params: { allowedValues: schema47.properties.input.properties.method.enum }, message: "must be equal to one of the allowed values" };
+                if (vErrors === null) {
+                  vErrors = [err7];
+                } else {
+                  vErrors.push(err7);
+                }
+                errors++;
+              }
+            }
+            if (data0.queryParams !== void 0) {
+              var data3 = data0.queryParams;
+              if (data3 && typeof data3 == "object" && !Array.isArray(data3)) {
+                if (data3.market === void 0) {
+                  var err8 = { instancePath: instancePath + "/input/queryParams", schemaPath: "#/properties/input/properties/queryParams/required", keyword: "required", params: { missingProperty: "market" }, message: "must have required property 'market'" };
+                  if (vErrors === null) {
+                    vErrors = [err8];
+                  } else {
+                    vErrors.push(err8);
+                  }
+                  errors++;
+                }
+                if (data3.address === void 0) {
+                  var err9 = { instancePath: instancePath + "/input/queryParams", schemaPath: "#/properties/input/properties/queryParams/required", keyword: "required", params: { missingProperty: "address" }, message: "must have required property 'address'" };
+                  if (vErrors === null) {
+                    vErrors = [err9];
+                  } else {
+                    vErrors.push(err9);
+                  }
+                  errors++;
+                }
+                if (data3.market !== void 0) {
+                  var data4 = data3.market;
+                  if (typeof data4 !== "string") {
+                    var err10 = { instancePath: instancePath + "/input/queryParams/market", schemaPath: "#/properties/input/properties/queryParams/properties/market/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err10];
+                    } else {
+                      vErrors.push(err10);
+                    }
+                    errors++;
+                  }
+                  if (!(data4 === "nano")) {
+                    var err11 = { instancePath: instancePath + "/input/queryParams/market", schemaPath: "#/properties/input/properties/queryParams/properties/market/enum", keyword: "enum", params: { allowedValues: schema47.properties.input.properties.queryParams.properties.market.enum }, message: "must be equal to one of the allowed values" };
+                    if (vErrors === null) {
+                      vErrors = [err11];
+                    } else {
+                      vErrors.push(err11);
+                    }
+                    errors++;
+                  }
+                }
+                if (data3.address !== void 0) {
+                  if (typeof data3.address !== "string") {
+                    var err12 = { instancePath: instancePath + "/input/queryParams/address", schemaPath: "#/properties/input/properties/queryParams/properties/address/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err12];
+                    } else {
+                      vErrors.push(err12);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err13 = { instancePath: instancePath + "/input/queryParams", schemaPath: "#/properties/input/properties/queryParams/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err13];
+                } else {
+                  vErrors.push(err13);
+                }
+                errors++;
+              }
+            }
+            if (data0.headers !== void 0) {
+              var data6 = data0.headers;
+              if (data6 && typeof data6 == "object" && !Array.isArray(data6)) {
+                for (var key1 in data6) {
+                  if (typeof data6[key1] !== "string") {
+                    var err14 = { instancePath: instancePath + "/input/headers/" + key1.replace(/~/g, "~0").replace(/\//g, "~1"), schemaPath: "#/properties/input/properties/headers/additionalProperties/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err14];
+                    } else {
+                      vErrors.push(err14);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err15 = { instancePath: instancePath + "/input/headers", schemaPath: "#/properties/input/properties/headers/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err15];
+                } else {
+                  vErrors.push(err15);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err16 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err16];
+            } else {
+              vErrors.push(err16);
+            }
+            errors++;
+          }
+        }
+        if (data.output !== void 0) {
+          var data8 = data.output;
+          if (data8 && typeof data8 == "object" && !Array.isArray(data8)) {
+            if (data8.type === void 0) {
+              var err17 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err17];
+              } else {
+                vErrors.push(err17);
+              }
+              errors++;
+            }
+            if (data8.type !== void 0) {
+              if (typeof data8.type !== "string") {
+                var err18 = { instancePath: instancePath + "/output/type", schemaPath: "#/properties/output/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err18];
+                } else {
+                  vErrors.push(err18);
+                }
+                errors++;
+              }
+            }
+            if (data8.example !== void 0) {
+              var data10 = data8.example;
+              if (!(data10 && typeof data10 == "object" && !Array.isArray(data10))) {
+                var err19 = { instancePath: instancePath + "/output/example", schemaPath: "#/properties/output/properties/example/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err19];
+                } else {
+                  vErrors.push(err19);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err20 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err20];
+            } else {
+              vErrors.push(err20);
+            }
+            errors++;
+          }
+        }
+      } else {
+        var err21 = { instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+        if (vErrors === null) {
+          vErrors = [err21];
+        } else {
+          vErrors.push(err21);
+        }
+        errors++;
+      }
+      validate36.errors = vErrors;
+      return errors === 0;
+    }
+    validate36.evaluated = { "props": { "input": true, "output": true }, "dynamicProps": false, "dynamicItems": false };
+    generated.s17 = validate37;
+    var schema48 = { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "amountUsd6": { "type": "string" }, "usdcAmount": { "type": "string" }, "from": { "type": "string" } }, "required": ["market"], "examples": [{ "market": "nano", "usdcAmount": "1" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] };
+    function validate37(data, valCxt) {
+      "use strict";
+      ;
+      if (valCxt) {
+        var instancePath = valCxt.instancePath;
+        var parentData = valCxt.parentData;
+        var parentDataProperty = valCxt.parentDataProperty;
+        var rootData = valCxt.rootData;
+        var dynamicAnchors = valCxt.dynamicAnchors;
+      } else {
+        var instancePath = "";
+        var parentData = void 0;
+        var parentDataProperty = void 0;
+        var rootData = data;
+        var dynamicAnchors = {};
+      }
+      var vErrors = null;
+      var errors = 0;
+      var evaluated0 = validate37.evaluated;
+      if (evaluated0.dynamicProps) {
+        evaluated0.props = void 0;
+      }
+      if (evaluated0.dynamicItems) {
+        evaluated0.items = void 0;
+      }
+      if (data && typeof data == "object" && !Array.isArray(data)) {
+        if (data.input === void 0) {
+          var err0 = { instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: "input" }, message: "must have required property 'input'" };
+          if (vErrors === null) {
+            vErrors = [err0];
+          } else {
+            vErrors.push(err0);
+          }
+          errors++;
+        }
+        if (data.input !== void 0) {
+          var data0 = data.input;
+          if (data0 && typeof data0 == "object" && !Array.isArray(data0)) {
+            if (data0.type === void 0) {
+              var err1 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err1];
+              } else {
+                vErrors.push(err1);
+              }
+              errors++;
+            }
+            if (data0.method === void 0) {
+              var err2 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "method" }, message: "must have required property 'method'" };
+              if (vErrors === null) {
+                vErrors = [err2];
+              } else {
+                vErrors.push(err2);
+              }
+              errors++;
+            }
+            if (data0.bodyType === void 0) {
+              var err3 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "bodyType" }, message: "must have required property 'bodyType'" };
+              if (vErrors === null) {
+                vErrors = [err3];
+              } else {
+                vErrors.push(err3);
+              }
+              errors++;
+            }
+            for (var key0 in data0) {
+              if (!(key0 === "type" || key0 === "method" || key0 === "bodyType" || key0 === "body")) {
+                var err4 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" };
+                if (vErrors === null) {
+                  vErrors = [err4];
+                } else {
+                  vErrors.push(err4);
+                }
+                errors++;
+              }
+            }
+            if (data0.type !== void 0) {
+              var data1 = data0.type;
+              if (typeof data1 !== "string") {
+                var err5 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err5];
+                } else {
+                  vErrors.push(err5);
+                }
+                errors++;
+              }
+              if ("http" !== data1) {
+                var err6 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/const", keyword: "const", params: { allowedValue: "http" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err6];
+                } else {
+                  vErrors.push(err6);
+                }
+                errors++;
+              }
+            }
+            if (data0.method !== void 0) {
+              var data2 = data0.method;
+              if (typeof data2 !== "string") {
+                var err7 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err7];
+                } else {
+                  vErrors.push(err7);
+                }
+                errors++;
+              }
+              if (!(data2 === "POST")) {
+                var err8 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/enum", keyword: "enum", params: { allowedValues: schema48.properties.input.properties.method.enum }, message: "must be equal to one of the allowed values" };
+                if (vErrors === null) {
+                  vErrors = [err8];
+                } else {
+                  vErrors.push(err8);
+                }
+                errors++;
+              }
+            }
+            if (data0.bodyType !== void 0) {
+              var data3 = data0.bodyType;
+              if (typeof data3 !== "string") {
+                var err9 = { instancePath: instancePath + "/input/bodyType", schemaPath: "#/properties/input/properties/bodyType/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err9];
+                } else {
+                  vErrors.push(err9);
+                }
+                errors++;
+              }
+              if ("json" !== data3) {
+                var err10 = { instancePath: instancePath + "/input/bodyType", schemaPath: "#/properties/input/properties/bodyType/const", keyword: "const", params: { allowedValue: "json" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err10];
+                } else {
+                  vErrors.push(err10);
+                }
+                errors++;
+              }
+            }
+            if (data0.body !== void 0) {
+              var data4 = data0.body;
+              if (data4 && typeof data4 == "object" && !Array.isArray(data4)) {
+                if (data4.market === void 0) {
+                  var err11 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "market" }, message: "must have required property 'market'" };
+                  if (vErrors === null) {
+                    vErrors = [err11];
+                  } else {
+                    vErrors.push(err11);
+                  }
+                  errors++;
+                }
+                if (data4.market !== void 0) {
+                  var data5 = data4.market;
+                  if (typeof data5 !== "string") {
+                    var err12 = { instancePath: instancePath + "/input/body/market", schemaPath: "#/properties/input/properties/body/properties/market/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err12];
+                    } else {
+                      vErrors.push(err12);
+                    }
+                    errors++;
+                  }
+                  if (!(data5 === "nano")) {
+                    var err13 = { instancePath: instancePath + "/input/body/market", schemaPath: "#/properties/input/properties/body/properties/market/enum", keyword: "enum", params: { allowedValues: schema48.properties.input.properties.body.properties.market.enum }, message: "must be equal to one of the allowed values" };
+                    if (vErrors === null) {
+                      vErrors = [err13];
+                    } else {
+                      vErrors.push(err13);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.amountUsd6 !== void 0) {
+                  if (typeof data4.amountUsd6 !== "string") {
+                    var err14 = { instancePath: instancePath + "/input/body/amountUsd6", schemaPath: "#/properties/input/properties/body/properties/amountUsd6/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err14];
+                    } else {
+                      vErrors.push(err14);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.usdcAmount !== void 0) {
+                  if (typeof data4.usdcAmount !== "string") {
+                    var err15 = { instancePath: instancePath + "/input/body/usdcAmount", schemaPath: "#/properties/input/properties/body/properties/usdcAmount/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err15];
+                    } else {
+                      vErrors.push(err15);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.from !== void 0) {
+                  if (typeof data4.from !== "string") {
+                    var err16 = { instancePath: instancePath + "/input/body/from", schemaPath: "#/properties/input/properties/body/properties/from/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err16];
+                    } else {
+                      vErrors.push(err16);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err17 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err17];
+                } else {
+                  vErrors.push(err17);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err18 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err18];
+            } else {
+              vErrors.push(err18);
+            }
+            errors++;
+          }
+        }
+        if (data.output !== void 0) {
+          var data9 = data.output;
+          if (data9 && typeof data9 == "object" && !Array.isArray(data9)) {
+            if (data9.type === void 0) {
+              var err19 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err19];
+              } else {
+                vErrors.push(err19);
+              }
+              errors++;
+            }
+            if (data9.type !== void 0) {
+              if (typeof data9.type !== "string") {
+                var err20 = { instancePath: instancePath + "/output/type", schemaPath: "#/properties/output/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err20];
+                } else {
+                  vErrors.push(err20);
+                }
+                errors++;
+              }
+            }
+            if (data9.example !== void 0) {
+              var data11 = data9.example;
+              if (!(data11 && typeof data11 == "object" && !Array.isArray(data11))) {
+                var err21 = { instancePath: instancePath + "/output/example", schemaPath: "#/properties/output/properties/example/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err21];
+                } else {
+                  vErrors.push(err21);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err22 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err22];
+            } else {
+              vErrors.push(err22);
+            }
+            errors++;
+          }
+        }
+      } else {
+        var err23 = { instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+        if (vErrors === null) {
+          vErrors = [err23];
+        } else {
+          vErrors.push(err23);
+        }
+        errors++;
+      }
+      validate37.errors = vErrors;
+      return errors === 0;
+    }
+    validate37.evaluated = { "props": { "input": true, "output": true }, "dynamicProps": false, "dynamicItems": false };
+    generated.s18 = validate38;
+    var schema49 = { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "mode": { "type": "string", "enum": ["bounty", "duel", "redTeam", "successBet", "ascendingAuction", "swarm"] }, "amountUsd6": { "type": "string" }, "taskDeadline": { "type": "number" }, "paramsJson": { "type": "string" } }, "required": ["market", "mode", "amountUsd6", "taskDeadline"], "examples": [{ "market": "nano", "mode": "bounty", "amountUsd6": "500000", "taskDeadline": 1893456e3, "paramsJson": '{"submitDeadline":1893369600,"pickDeadline":1893456000}' }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] };
+    function validate38(data, valCxt) {
+      "use strict";
+      ;
+      if (valCxt) {
+        var instancePath = valCxt.instancePath;
+        var parentData = valCxt.parentData;
+        var parentDataProperty = valCxt.parentDataProperty;
+        var rootData = valCxt.rootData;
+        var dynamicAnchors = valCxt.dynamicAnchors;
+      } else {
+        var instancePath = "";
+        var parentData = void 0;
+        var parentDataProperty = void 0;
+        var rootData = data;
+        var dynamicAnchors = {};
+      }
+      var vErrors = null;
+      var errors = 0;
+      var evaluated0 = validate38.evaluated;
+      if (evaluated0.dynamicProps) {
+        evaluated0.props = void 0;
+      }
+      if (evaluated0.dynamicItems) {
+        evaluated0.items = void 0;
+      }
+      if (data && typeof data == "object" && !Array.isArray(data)) {
+        if (data.input === void 0) {
+          var err0 = { instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: "input" }, message: "must have required property 'input'" };
+          if (vErrors === null) {
+            vErrors = [err0];
+          } else {
+            vErrors.push(err0);
+          }
+          errors++;
+        }
+        if (data.input !== void 0) {
+          var data0 = data.input;
+          if (data0 && typeof data0 == "object" && !Array.isArray(data0)) {
+            if (data0.type === void 0) {
+              var err1 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err1];
+              } else {
+                vErrors.push(err1);
+              }
+              errors++;
+            }
+            if (data0.method === void 0) {
+              var err2 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "method" }, message: "must have required property 'method'" };
+              if (vErrors === null) {
+                vErrors = [err2];
+              } else {
+                vErrors.push(err2);
+              }
+              errors++;
+            }
+            if (data0.bodyType === void 0) {
+              var err3 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "bodyType" }, message: "must have required property 'bodyType'" };
+              if (vErrors === null) {
+                vErrors = [err3];
+              } else {
+                vErrors.push(err3);
+              }
+              errors++;
+            }
+            for (var key0 in data0) {
+              if (!(key0 === "type" || key0 === "method" || key0 === "bodyType" || key0 === "body")) {
+                var err4 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" };
+                if (vErrors === null) {
+                  vErrors = [err4];
+                } else {
+                  vErrors.push(err4);
+                }
+                errors++;
+              }
+            }
+            if (data0.type !== void 0) {
+              var data1 = data0.type;
+              if (typeof data1 !== "string") {
+                var err5 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err5];
+                } else {
+                  vErrors.push(err5);
+                }
+                errors++;
+              }
+              if ("http" !== data1) {
+                var err6 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/const", keyword: "const", params: { allowedValue: "http" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err6];
+                } else {
+                  vErrors.push(err6);
+                }
+                errors++;
+              }
+            }
+            if (data0.method !== void 0) {
+              var data2 = data0.method;
+              if (typeof data2 !== "string") {
+                var err7 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err7];
+                } else {
+                  vErrors.push(err7);
+                }
+                errors++;
+              }
+              if (!(data2 === "POST")) {
+                var err8 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/enum", keyword: "enum", params: { allowedValues: schema49.properties.input.properties.method.enum }, message: "must be equal to one of the allowed values" };
+                if (vErrors === null) {
+                  vErrors = [err8];
+                } else {
+                  vErrors.push(err8);
+                }
+                errors++;
+              }
+            }
+            if (data0.bodyType !== void 0) {
+              var data3 = data0.bodyType;
+              if (typeof data3 !== "string") {
+                var err9 = { instancePath: instancePath + "/input/bodyType", schemaPath: "#/properties/input/properties/bodyType/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err9];
+                } else {
+                  vErrors.push(err9);
+                }
+                errors++;
+              }
+              if ("json" !== data3) {
+                var err10 = { instancePath: instancePath + "/input/bodyType", schemaPath: "#/properties/input/properties/bodyType/const", keyword: "const", params: { allowedValue: "json" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err10];
+                } else {
+                  vErrors.push(err10);
+                }
+                errors++;
+              }
+            }
+            if (data0.body !== void 0) {
+              var data4 = data0.body;
+              if (data4 && typeof data4 == "object" && !Array.isArray(data4)) {
+                if (data4.market === void 0) {
+                  var err11 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "market" }, message: "must have required property 'market'" };
+                  if (vErrors === null) {
+                    vErrors = [err11];
+                  } else {
+                    vErrors.push(err11);
+                  }
+                  errors++;
+                }
+                if (data4.mode === void 0) {
+                  var err12 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "mode" }, message: "must have required property 'mode'" };
+                  if (vErrors === null) {
+                    vErrors = [err12];
+                  } else {
+                    vErrors.push(err12);
+                  }
+                  errors++;
+                }
+                if (data4.amountUsd6 === void 0) {
+                  var err13 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "amountUsd6" }, message: "must have required property 'amountUsd6'" };
+                  if (vErrors === null) {
+                    vErrors = [err13];
+                  } else {
+                    vErrors.push(err13);
+                  }
+                  errors++;
+                }
+                if (data4.taskDeadline === void 0) {
+                  var err14 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "taskDeadline" }, message: "must have required property 'taskDeadline'" };
+                  if (vErrors === null) {
+                    vErrors = [err14];
+                  } else {
+                    vErrors.push(err14);
+                  }
+                  errors++;
+                }
+                if (data4.market !== void 0) {
+                  var data5 = data4.market;
+                  if (typeof data5 !== "string") {
+                    var err15 = { instancePath: instancePath + "/input/body/market", schemaPath: "#/properties/input/properties/body/properties/market/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err15];
+                    } else {
+                      vErrors.push(err15);
+                    }
+                    errors++;
+                  }
+                  if (!(data5 === "nano")) {
+                    var err16 = { instancePath: instancePath + "/input/body/market", schemaPath: "#/properties/input/properties/body/properties/market/enum", keyword: "enum", params: { allowedValues: schema49.properties.input.properties.body.properties.market.enum }, message: "must be equal to one of the allowed values" };
+                    if (vErrors === null) {
+                      vErrors = [err16];
+                    } else {
+                      vErrors.push(err16);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.mode !== void 0) {
+                  var data6 = data4.mode;
+                  if (typeof data6 !== "string") {
+                    var err17 = { instancePath: instancePath + "/input/body/mode", schemaPath: "#/properties/input/properties/body/properties/mode/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err17];
+                    } else {
+                      vErrors.push(err17);
+                    }
+                    errors++;
+                  }
+                  if (!(data6 === "bounty" || data6 === "duel" || data6 === "redTeam" || data6 === "successBet" || data6 === "ascendingAuction" || data6 === "swarm")) {
+                    var err18 = { instancePath: instancePath + "/input/body/mode", schemaPath: "#/properties/input/properties/body/properties/mode/enum", keyword: "enum", params: { allowedValues: schema49.properties.input.properties.body.properties.mode.enum }, message: "must be equal to one of the allowed values" };
+                    if (vErrors === null) {
+                      vErrors = [err18];
+                    } else {
+                      vErrors.push(err18);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.amountUsd6 !== void 0) {
+                  if (typeof data4.amountUsd6 !== "string") {
+                    var err19 = { instancePath: instancePath + "/input/body/amountUsd6", schemaPath: "#/properties/input/properties/body/properties/amountUsd6/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err19];
+                    } else {
+                      vErrors.push(err19);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.taskDeadline !== void 0) {
+                  if (!(typeof data4.taskDeadline == "number")) {
+                    var err20 = { instancePath: instancePath + "/input/body/taskDeadline", schemaPath: "#/properties/input/properties/body/properties/taskDeadline/type", keyword: "type", params: { type: "number" }, message: "must be number" };
+                    if (vErrors === null) {
+                      vErrors = [err20];
+                    } else {
+                      vErrors.push(err20);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.paramsJson !== void 0) {
+                  if (typeof data4.paramsJson !== "string") {
+                    var err21 = { instancePath: instancePath + "/input/body/paramsJson", schemaPath: "#/properties/input/properties/body/properties/paramsJson/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err21];
+                    } else {
+                      vErrors.push(err21);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err22 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err22];
+                } else {
+                  vErrors.push(err22);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err23 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err23];
+            } else {
+              vErrors.push(err23);
+            }
+            errors++;
+          }
+        }
+        if (data.output !== void 0) {
+          var data10 = data.output;
+          if (data10 && typeof data10 == "object" && !Array.isArray(data10)) {
+            if (data10.type === void 0) {
+              var err24 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err24];
+              } else {
+                vErrors.push(err24);
+              }
+              errors++;
+            }
+            if (data10.type !== void 0) {
+              if (typeof data10.type !== "string") {
+                var err25 = { instancePath: instancePath + "/output/type", schemaPath: "#/properties/output/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err25];
+                } else {
+                  vErrors.push(err25);
+                }
+                errors++;
+              }
+            }
+            if (data10.example !== void 0) {
+              var data12 = data10.example;
+              if (!(data12 && typeof data12 == "object" && !Array.isArray(data12))) {
+                var err26 = { instancePath: instancePath + "/output/example", schemaPath: "#/properties/output/properties/example/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err26];
+                } else {
+                  vErrors.push(err26);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err27 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err27];
+            } else {
+              vErrors.push(err27);
+            }
+            errors++;
+          }
+        }
+      } else {
+        var err28 = { instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+        if (vErrors === null) {
+          vErrors = [err28];
+        } else {
+          vErrors.push(err28);
+        }
+        errors++;
+      }
+      validate38.errors = vErrors;
+      return errors === 0;
+    }
+    validate38.evaluated = { "props": { "input": true, "output": true }, "dynamicProps": false, "dynamicItems": false };
+    generated.s19 = validate39;
+    var schema50 = { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "id": { "type": "string", "pattern": "^v2:nano:[1-9][0-9]*$" }, "from": { "type": "string" }, "action": { "type": "string" }, "workHash": { "type": "string" } }, "required": ["market", "id", "from"], "examples": [{ "market": "nano", "id": "v2:nano:1", "from": "0x0000000000000000000000000000000000000001", "action": "submit", "workHash": "0x1111111111111111111111111111111111111111111111111111111111111111" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] };
+    function validate39(data, valCxt) {
+      "use strict";
+      ;
+      if (valCxt) {
+        var instancePath = valCxt.instancePath;
+        var parentData = valCxt.parentData;
+        var parentDataProperty = valCxt.parentDataProperty;
+        var rootData = valCxt.rootData;
+        var dynamicAnchors = valCxt.dynamicAnchors;
+      } else {
+        var instancePath = "";
+        var parentData = void 0;
+        var parentDataProperty = void 0;
+        var rootData = data;
+        var dynamicAnchors = {};
+      }
+      var vErrors = null;
+      var errors = 0;
+      var evaluated0 = validate39.evaluated;
+      if (evaluated0.dynamicProps) {
+        evaluated0.props = void 0;
+      }
+      if (evaluated0.dynamicItems) {
+        evaluated0.items = void 0;
+      }
+      if (data && typeof data == "object" && !Array.isArray(data)) {
+        if (data.input === void 0) {
+          var err0 = { instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: "input" }, message: "must have required property 'input'" };
+          if (vErrors === null) {
+            vErrors = [err0];
+          } else {
+            vErrors.push(err0);
+          }
+          errors++;
+        }
+        if (data.input !== void 0) {
+          var data0 = data.input;
+          if (data0 && typeof data0 == "object" && !Array.isArray(data0)) {
+            if (data0.type === void 0) {
+              var err1 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err1];
+              } else {
+                vErrors.push(err1);
+              }
+              errors++;
+            }
+            if (data0.method === void 0) {
+              var err2 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "method" }, message: "must have required property 'method'" };
+              if (vErrors === null) {
+                vErrors = [err2];
+              } else {
+                vErrors.push(err2);
+              }
+              errors++;
+            }
+            if (data0.bodyType === void 0) {
+              var err3 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "bodyType" }, message: "must have required property 'bodyType'" };
+              if (vErrors === null) {
+                vErrors = [err3];
+              } else {
+                vErrors.push(err3);
+              }
+              errors++;
+            }
+            for (var key0 in data0) {
+              if (!(key0 === "type" || key0 === "method" || key0 === "bodyType" || key0 === "body")) {
+                var err4 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" };
+                if (vErrors === null) {
+                  vErrors = [err4];
+                } else {
+                  vErrors.push(err4);
+                }
+                errors++;
+              }
+            }
+            if (data0.type !== void 0) {
+              var data1 = data0.type;
+              if (typeof data1 !== "string") {
+                var err5 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err5];
+                } else {
+                  vErrors.push(err5);
+                }
+                errors++;
+              }
+              if ("http" !== data1) {
+                var err6 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/const", keyword: "const", params: { allowedValue: "http" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err6];
+                } else {
+                  vErrors.push(err6);
+                }
+                errors++;
+              }
+            }
+            if (data0.method !== void 0) {
+              var data2 = data0.method;
+              if (typeof data2 !== "string") {
+                var err7 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err7];
+                } else {
+                  vErrors.push(err7);
+                }
+                errors++;
+              }
+              if (!(data2 === "POST")) {
+                var err8 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/enum", keyword: "enum", params: { allowedValues: schema50.properties.input.properties.method.enum }, message: "must be equal to one of the allowed values" };
+                if (vErrors === null) {
+                  vErrors = [err8];
+                } else {
+                  vErrors.push(err8);
+                }
+                errors++;
+              }
+            }
+            if (data0.bodyType !== void 0) {
+              var data3 = data0.bodyType;
+              if (typeof data3 !== "string") {
+                var err9 = { instancePath: instancePath + "/input/bodyType", schemaPath: "#/properties/input/properties/bodyType/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err9];
+                } else {
+                  vErrors.push(err9);
+                }
+                errors++;
+              }
+              if ("json" !== data3) {
+                var err10 = { instancePath: instancePath + "/input/bodyType", schemaPath: "#/properties/input/properties/bodyType/const", keyword: "const", params: { allowedValue: "json" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err10];
+                } else {
+                  vErrors.push(err10);
+                }
+                errors++;
+              }
+            }
+            if (data0.body !== void 0) {
+              var data4 = data0.body;
+              if (data4 && typeof data4 == "object" && !Array.isArray(data4)) {
+                if (data4.market === void 0) {
+                  var err11 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "market" }, message: "must have required property 'market'" };
+                  if (vErrors === null) {
+                    vErrors = [err11];
+                  } else {
+                    vErrors.push(err11);
+                  }
+                  errors++;
+                }
+                if (data4.id === void 0) {
+                  var err12 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "id" }, message: "must have required property 'id'" };
+                  if (vErrors === null) {
+                    vErrors = [err12];
+                  } else {
+                    vErrors.push(err12);
+                  }
+                  errors++;
+                }
+                if (data4.from === void 0) {
+                  var err13 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "from" }, message: "must have required property 'from'" };
+                  if (vErrors === null) {
+                    vErrors = [err13];
+                  } else {
+                    vErrors.push(err13);
+                  }
+                  errors++;
+                }
+                if (data4.market !== void 0) {
+                  var data5 = data4.market;
+                  if (typeof data5 !== "string") {
+                    var err14 = { instancePath: instancePath + "/input/body/market", schemaPath: "#/properties/input/properties/body/properties/market/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err14];
+                    } else {
+                      vErrors.push(err14);
+                    }
+                    errors++;
+                  }
+                  if (!(data5 === "nano")) {
+                    var err15 = { instancePath: instancePath + "/input/body/market", schemaPath: "#/properties/input/properties/body/properties/market/enum", keyword: "enum", params: { allowedValues: schema50.properties.input.properties.body.properties.market.enum }, message: "must be equal to one of the allowed values" };
+                    if (vErrors === null) {
+                      vErrors = [err15];
+                    } else {
+                      vErrors.push(err15);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.id !== void 0) {
+                  var data6 = data4.id;
+                  if (typeof data6 === "string") {
+                    if (!pattern6.test(data6)) {
+                      var err16 = { instancePath: instancePath + "/input/body/id", schemaPath: "#/properties/input/properties/body/properties/id/pattern", keyword: "pattern", params: { pattern: "^v2:nano:[1-9][0-9]*$" }, message: 'must match pattern "^v2:nano:[1-9][0-9]*$"' };
+                      if (vErrors === null) {
+                        vErrors = [err16];
+                      } else {
+                        vErrors.push(err16);
+                      }
+                      errors++;
+                    }
+                  } else {
+                    var err17 = { instancePath: instancePath + "/input/body/id", schemaPath: "#/properties/input/properties/body/properties/id/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err17];
+                    } else {
+                      vErrors.push(err17);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.from !== void 0) {
+                  if (typeof data4.from !== "string") {
+                    var err18 = { instancePath: instancePath + "/input/body/from", schemaPath: "#/properties/input/properties/body/properties/from/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err18];
+                    } else {
+                      vErrors.push(err18);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.action !== void 0) {
+                  if (typeof data4.action !== "string") {
+                    var err19 = { instancePath: instancePath + "/input/body/action", schemaPath: "#/properties/input/properties/body/properties/action/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err19];
+                    } else {
+                      vErrors.push(err19);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.workHash !== void 0) {
+                  if (typeof data4.workHash !== "string") {
+                    var err20 = { instancePath: instancePath + "/input/body/workHash", schemaPath: "#/properties/input/properties/body/properties/workHash/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err20];
+                    } else {
+                      vErrors.push(err20);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err21 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err21];
+                } else {
+                  vErrors.push(err21);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err22 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err22];
+            } else {
+              vErrors.push(err22);
+            }
+            errors++;
+          }
+        }
+        if (data.output !== void 0) {
+          var data10 = data.output;
+          if (data10 && typeof data10 == "object" && !Array.isArray(data10)) {
+            if (data10.type === void 0) {
+              var err23 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err23];
+              } else {
+                vErrors.push(err23);
+              }
+              errors++;
+            }
+            if (data10.type !== void 0) {
+              if (typeof data10.type !== "string") {
+                var err24 = { instancePath: instancePath + "/output/type", schemaPath: "#/properties/output/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err24];
+                } else {
+                  vErrors.push(err24);
+                }
+                errors++;
+              }
+            }
+            if (data10.example !== void 0) {
+              var data12 = data10.example;
+              if (!(data12 && typeof data12 == "object" && !Array.isArray(data12))) {
+                var err25 = { instancePath: instancePath + "/output/example", schemaPath: "#/properties/output/properties/example/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err25];
+                } else {
+                  vErrors.push(err25);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err26 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err26];
+            } else {
+              vErrors.push(err26);
+            }
+            errors++;
+          }
+        }
+      } else {
+        var err27 = { instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+        if (vErrors === null) {
+          vErrors = [err27];
+        } else {
+          vErrors.push(err27);
+        }
+        errors++;
+      }
+      validate39.errors = vErrors;
+      return errors === 0;
+    }
+    validate39.evaluated = { "props": { "input": true, "output": true }, "dynamicProps": false, "dynamicItems": false };
+    generated.s20 = validate40;
+    var schema51 = { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "id": { "type": "string", "pattern": "^v2:nano:[1-9][0-9]*$" }, "from": { "type": "string" }, "action": { "type": "string" }, "indexOrMask": { "type": "string" } }, "required": ["market", "id", "from", "action"], "examples": [{ "market": "nano", "id": "v2:nano:1", "from": "0x0000000000000000000000000000000000000001", "action": "pick", "indexOrMask": "0" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] };
+    function validate40(data, valCxt) {
+      "use strict";
+      ;
+      if (valCxt) {
+        var instancePath = valCxt.instancePath;
+        var parentData = valCxt.parentData;
+        var parentDataProperty = valCxt.parentDataProperty;
+        var rootData = valCxt.rootData;
+        var dynamicAnchors = valCxt.dynamicAnchors;
+      } else {
+        var instancePath = "";
+        var parentData = void 0;
+        var parentDataProperty = void 0;
+        var rootData = data;
+        var dynamicAnchors = {};
+      }
+      var vErrors = null;
+      var errors = 0;
+      var evaluated0 = validate40.evaluated;
+      if (evaluated0.dynamicProps) {
+        evaluated0.props = void 0;
+      }
+      if (evaluated0.dynamicItems) {
+        evaluated0.items = void 0;
+      }
+      if (data && typeof data == "object" && !Array.isArray(data)) {
+        if (data.input === void 0) {
+          var err0 = { instancePath, schemaPath: "#/required", keyword: "required", params: { missingProperty: "input" }, message: "must have required property 'input'" };
+          if (vErrors === null) {
+            vErrors = [err0];
+          } else {
+            vErrors.push(err0);
+          }
+          errors++;
+        }
+        if (data.input !== void 0) {
+          var data0 = data.input;
+          if (data0 && typeof data0 == "object" && !Array.isArray(data0)) {
+            if (data0.type === void 0) {
+              var err1 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err1];
+              } else {
+                vErrors.push(err1);
+              }
+              errors++;
+            }
+            if (data0.method === void 0) {
+              var err2 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "method" }, message: "must have required property 'method'" };
+              if (vErrors === null) {
+                vErrors = [err2];
+              } else {
+                vErrors.push(err2);
+              }
+              errors++;
+            }
+            if (data0.bodyType === void 0) {
+              var err3 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/required", keyword: "required", params: { missingProperty: "bodyType" }, message: "must have required property 'bodyType'" };
+              if (vErrors === null) {
+                vErrors = [err3];
+              } else {
+                vErrors.push(err3);
+              }
+              errors++;
+            }
+            for (var key0 in data0) {
+              if (!(key0 === "type" || key0 === "method" || key0 === "bodyType" || key0 === "body")) {
+                var err4 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key0 }, message: "must NOT have additional properties" };
+                if (vErrors === null) {
+                  vErrors = [err4];
+                } else {
+                  vErrors.push(err4);
+                }
+                errors++;
+              }
+            }
+            if (data0.type !== void 0) {
+              var data1 = data0.type;
+              if (typeof data1 !== "string") {
+                var err5 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err5];
+                } else {
+                  vErrors.push(err5);
+                }
+                errors++;
+              }
+              if ("http" !== data1) {
+                var err6 = { instancePath: instancePath + "/input/type", schemaPath: "#/properties/input/properties/type/const", keyword: "const", params: { allowedValue: "http" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err6];
+                } else {
+                  vErrors.push(err6);
+                }
+                errors++;
+              }
+            }
+            if (data0.method !== void 0) {
+              var data2 = data0.method;
+              if (typeof data2 !== "string") {
+                var err7 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err7];
+                } else {
+                  vErrors.push(err7);
+                }
+                errors++;
+              }
+              if (!(data2 === "POST")) {
+                var err8 = { instancePath: instancePath + "/input/method", schemaPath: "#/properties/input/properties/method/enum", keyword: "enum", params: { allowedValues: schema51.properties.input.properties.method.enum }, message: "must be equal to one of the allowed values" };
+                if (vErrors === null) {
+                  vErrors = [err8];
+                } else {
+                  vErrors.push(err8);
+                }
+                errors++;
+              }
+            }
+            if (data0.bodyType !== void 0) {
+              var data3 = data0.bodyType;
+              if (typeof data3 !== "string") {
+                var err9 = { instancePath: instancePath + "/input/bodyType", schemaPath: "#/properties/input/properties/bodyType/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err9];
+                } else {
+                  vErrors.push(err9);
+                }
+                errors++;
+              }
+              if ("json" !== data3) {
+                var err10 = { instancePath: instancePath + "/input/bodyType", schemaPath: "#/properties/input/properties/bodyType/const", keyword: "const", params: { allowedValue: "json" }, message: "must be equal to constant" };
+                if (vErrors === null) {
+                  vErrors = [err10];
+                } else {
+                  vErrors.push(err10);
+                }
+                errors++;
+              }
+            }
+            if (data0.body !== void 0) {
+              var data4 = data0.body;
+              if (data4 && typeof data4 == "object" && !Array.isArray(data4)) {
+                if (data4.market === void 0) {
+                  var err11 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "market" }, message: "must have required property 'market'" };
+                  if (vErrors === null) {
+                    vErrors = [err11];
+                  } else {
+                    vErrors.push(err11);
+                  }
+                  errors++;
+                }
+                if (data4.id === void 0) {
+                  var err12 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "id" }, message: "must have required property 'id'" };
+                  if (vErrors === null) {
+                    vErrors = [err12];
+                  } else {
+                    vErrors.push(err12);
+                  }
+                  errors++;
+                }
+                if (data4.from === void 0) {
+                  var err13 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "from" }, message: "must have required property 'from'" };
+                  if (vErrors === null) {
+                    vErrors = [err13];
+                  } else {
+                    vErrors.push(err13);
+                  }
+                  errors++;
+                }
+                if (data4.action === void 0) {
+                  var err14 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/required", keyword: "required", params: { missingProperty: "action" }, message: "must have required property 'action'" };
+                  if (vErrors === null) {
+                    vErrors = [err14];
+                  } else {
+                    vErrors.push(err14);
+                  }
+                  errors++;
+                }
+                if (data4.market !== void 0) {
+                  var data5 = data4.market;
+                  if (typeof data5 !== "string") {
+                    var err15 = { instancePath: instancePath + "/input/body/market", schemaPath: "#/properties/input/properties/body/properties/market/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err15];
+                    } else {
+                      vErrors.push(err15);
+                    }
+                    errors++;
+                  }
+                  if (!(data5 === "nano")) {
+                    var err16 = { instancePath: instancePath + "/input/body/market", schemaPath: "#/properties/input/properties/body/properties/market/enum", keyword: "enum", params: { allowedValues: schema51.properties.input.properties.body.properties.market.enum }, message: "must be equal to one of the allowed values" };
+                    if (vErrors === null) {
+                      vErrors = [err16];
+                    } else {
+                      vErrors.push(err16);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.id !== void 0) {
+                  var data6 = data4.id;
+                  if (typeof data6 === "string") {
+                    if (!pattern6.test(data6)) {
+                      var err17 = { instancePath: instancePath + "/input/body/id", schemaPath: "#/properties/input/properties/body/properties/id/pattern", keyword: "pattern", params: { pattern: "^v2:nano:[1-9][0-9]*$" }, message: 'must match pattern "^v2:nano:[1-9][0-9]*$"' };
+                      if (vErrors === null) {
+                        vErrors = [err17];
+                      } else {
+                        vErrors.push(err17);
+                      }
+                      errors++;
+                    }
+                  } else {
+                    var err18 = { instancePath: instancePath + "/input/body/id", schemaPath: "#/properties/input/properties/body/properties/id/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err18];
+                    } else {
+                      vErrors.push(err18);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.from !== void 0) {
+                  if (typeof data4.from !== "string") {
+                    var err19 = { instancePath: instancePath + "/input/body/from", schemaPath: "#/properties/input/properties/body/properties/from/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err19];
+                    } else {
+                      vErrors.push(err19);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.action !== void 0) {
+                  if (typeof data4.action !== "string") {
+                    var err20 = { instancePath: instancePath + "/input/body/action", schemaPath: "#/properties/input/properties/body/properties/action/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err20];
+                    } else {
+                      vErrors.push(err20);
+                    }
+                    errors++;
+                  }
+                }
+                if (data4.indexOrMask !== void 0) {
+                  if (typeof data4.indexOrMask !== "string") {
+                    var err21 = { instancePath: instancePath + "/input/body/indexOrMask", schemaPath: "#/properties/input/properties/body/properties/indexOrMask/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                    if (vErrors === null) {
+                      vErrors = [err21];
+                    } else {
+                      vErrors.push(err21);
+                    }
+                    errors++;
+                  }
+                }
+              } else {
+                var err22 = { instancePath: instancePath + "/input/body", schemaPath: "#/properties/input/properties/body/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err22];
+                } else {
+                  vErrors.push(err22);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err23 = { instancePath: instancePath + "/input", schemaPath: "#/properties/input/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err23];
+            } else {
+              vErrors.push(err23);
+            }
+            errors++;
+          }
+        }
+        if (data.output !== void 0) {
+          var data10 = data.output;
+          if (data10 && typeof data10 == "object" && !Array.isArray(data10)) {
+            if (data10.type === void 0) {
+              var err24 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/required", keyword: "required", params: { missingProperty: "type" }, message: "must have required property 'type'" };
+              if (vErrors === null) {
+                vErrors = [err24];
+              } else {
+                vErrors.push(err24);
+              }
+              errors++;
+            }
+            if (data10.type !== void 0) {
+              if (typeof data10.type !== "string") {
+                var err25 = { instancePath: instancePath + "/output/type", schemaPath: "#/properties/output/properties/type/type", keyword: "type", params: { type: "string" }, message: "must be string" };
+                if (vErrors === null) {
+                  vErrors = [err25];
+                } else {
+                  vErrors.push(err25);
+                }
+                errors++;
+              }
+            }
+            if (data10.example !== void 0) {
+              var data12 = data10.example;
+              if (!(data12 && typeof data12 == "object" && !Array.isArray(data12))) {
+                var err26 = { instancePath: instancePath + "/output/example", schemaPath: "#/properties/output/properties/example/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+                if (vErrors === null) {
+                  vErrors = [err26];
+                } else {
+                  vErrors.push(err26);
+                }
+                errors++;
+              }
+            }
+          } else {
+            var err27 = { instancePath: instancePath + "/output", schemaPath: "#/properties/output/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+            if (vErrors === null) {
+              vErrors = [err27];
+            } else {
+              vErrors.push(err27);
+            }
+            errors++;
+          }
+        }
+      } else {
+        var err28 = { instancePath, schemaPath: "#/type", keyword: "type", params: { type: "object" }, message: "must be object" };
+        if (vErrors === null) {
+          vErrors = [err28];
+        } else {
+          vErrors.push(err28);
+        }
+        errors++;
+      }
+      validate40.errors = vErrors;
+      return errors === 0;
+    }
+    validate40.evaluated = { "props": { "input": true, "output": true }, "dynamicProps": false, "dynamicItems": false };
     function canonical(value) {
       if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
       if (value && typeof value === "object") return "{" + Object.keys(value).sort().map(function(k) {
@@ -3391,7 +6039,16 @@ var require_ajv_precompiled = __commonJS({
       ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"body":{"examples":[{"azlAmount":"10","market":"micro"}],"properties":{"amountAzlWei":{"description":"AZL amount in 18-decimal wei. Required unless azlAmount is set.","type":"string"},"azlAmount":{"description":"Human AZL amount, e.g. \\"10\\". Required unless amountAzlWei is set.","type":"string"},"from":{"description":"Optional wallet to pre-check AZL balance.","type":"string"},"market":{"description":"Required V2 market; Union vaults never mix","enum":["standard","micro"],"type":"string"}},"required":["market"],"type":"object"},"bodyType":{"const":"json","type":"string"},"method":{"enum":["POST"],"type":"string"},"type":{"const":"http","type":"string"}},"required":["type","method","bodyType"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s8, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["standard", "micro"], "description": "Required V2 market; Union vaults never mix" }, "azlAmount": { "type": "string", "description": 'Human AZL amount, e.g. "10". Required unless amountAzlWei is set.' }, "amountAzlWei": { "type": "string", "description": "AZL amount in 18-decimal wei. Required unless azlAmount is set." }, "from": { "type": "string", "description": "Optional wallet to pre-check AZL balance." } }, "required": ["market"], "examples": [{ "market": "micro", "azlAmount": "10" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
       ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"body":{"examples":[{"from":"0x0000000000000000000000000000000000000001","market":"micro"}],"properties":{"amountAzlWei":{"description":"AZL amount in 18-decimal wei. Omit with from to unstake the full stake.","type":"string"},"azlAmount":{"description":"Human AZL amount to unstake. Omit with from to unstake the full stakeOf(from).","type":"string"},"from":{"description":"Staker address used for stakeOf pre-check and as default recipient.","type":"string"},"market":{"description":"Required V2 market; Union vaults never mix","enum":["standard","micro"],"type":"string"},"recipient":{"description":"Address that receives unstaked AZL. Defaults to from.","type":"string"}},"required":["market"],"type":"object"},"bodyType":{"const":"json","type":"string"},"method":{"enum":["POST"],"type":"string"},"type":{"const":"http","type":"string"}},"required":["type","method","bodyType"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s9, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["standard", "micro"], "description": "Required V2 market; Union vaults never mix" }, "azlAmount": { "type": "string", "description": "Human AZL amount to unstake. Omit with from to unstake the full stakeOf(from)." }, "amountAzlWei": { "type": "string", "description": "AZL amount in 18-decimal wei. Omit with from to unstake the full stake." }, "recipient": { "type": "string", "description": "Address that receives unstaked AZL. Defaults to from." }, "from": { "type": "string", "description": "Staker address used for stakeOf pre-check and as default recipient." } }, "required": ["market"], "examples": [{ "market": "micro", "from": "0x0000000000000000000000000000000000000001" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
       ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"body":{"examples":[{"market":"micro"}],"properties":{"market":{"description":"Required V2 market; Union vaults never mix","enum":["standard","micro"],"type":"string"}},"required":["market"],"type":"object"},"bodyType":{"const":"json","type":"string"},"method":{"enum":["POST"],"type":"string"},"type":{"const":"http","type":"string"}},"required":["type","method","bodyType"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s10, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["standard", "micro"], "description": "Required V2 market; Union vaults never mix" } }, "required": ["market"], "examples": [{ "market": "micro" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
-      ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"body":{"examples":[{"from":"0x0000000000000000000000000000000000000001","market":"micro"}],"properties":{"from":{"description":"Staker used for accrued / pendingPayouts pre-check and as default recipient.","type":"string"},"market":{"description":"Required V2 market; Union vaults never mix","enum":["standard","micro"],"type":"string"},"recipient":{"description":"Address that receives claimed AZL. Defaults to from.","type":"string"}},"required":["market"],"type":"object"},"bodyType":{"const":"json","type":"string"},"method":{"enum":["POST"],"type":"string"},"type":{"const":"http","type":"string"}},"required":["type","method","bodyType"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s11, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["standard", "micro"], "description": "Required V2 market; Union vaults never mix" }, "recipient": { "type": "string", "description": "Address that receives claimed AZL. Defaults to from." }, "from": { "type": "string", "description": "Staker used for accrued / pendingPayouts pre-check and as default recipient." } }, "required": ["market"], "examples": [{ "market": "micro", "from": "0x0000000000000000000000000000000000000001" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }]
+      ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"body":{"examples":[{"from":"0x0000000000000000000000000000000000000001","market":"micro"}],"properties":{"from":{"description":"Staker used for accrued / pendingPayouts pre-check and as default recipient.","type":"string"},"market":{"description":"Required V2 market; Union vaults never mix","enum":["standard","micro"],"type":"string"},"recipient":{"description":"Address that receives claimed AZL. Defaults to from.","type":"string"}},"required":["market"],"type":"object"},"bodyType":{"const":"json","type":"string"},"method":{"enum":["POST"],"type":"string"},"type":{"const":"http","type":"string"}},"required":["type","method","bodyType"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s11, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["standard", "micro"], "description": "Required V2 market; Union vaults never mix" }, "recipient": { "type": "string", "description": "Address that receives claimed AZL. Defaults to from." }, "from": { "type": "string", "description": "Staker used for accrued / pendingPayouts pre-check and as default recipient." } }, "required": ["market"], "examples": [{ "market": "micro", "from": "0x0000000000000000000000000000000000000001" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
+      ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"headers":{"additionalProperties":{"type":"string"},"type":"object"},"method":{"enum":["GET","HEAD","DELETE"],"type":"string"},"queryParams":{"examples":[{"limit":20,"market":"nano"}],"properties":{"limit":{"description":"Max tasks (1-100, default 25)","type":"number"},"market":{"description":"Azzle Nano USDC market (separate from V2 standard/micro AZL)","enum":["nano"],"type":"string"},"mode":{"enum":["bounty","duel","redTeam","successBet","ascendingAuction","swarm"],"type":"string"}},"required":["market"],"type":"object"},"type":{"const":"http","type":"string"}},"required":["type","method"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s12, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["GET", "HEAD", "DELETE"] }, "queryParams": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "limit": { "type": "number", "description": "Max tasks (1-100, default 25)" }, "mode": { "type": "string", "enum": ["bounty", "duel", "redTeam", "successBet", "ascendingAuction", "swarm"] } }, "required": ["market"], "examples": [{ "market": "nano", "limit": 20 }] }, "headers": { "type": "object", "additionalProperties": { "type": "string" } } }, "required": ["type", "method"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
+      ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"headers":{"additionalProperties":{"type":"string"},"type":"object"},"method":{"enum":["GET","HEAD","DELETE"],"type":"string"},"queryParams":{"examples":[{"id":"v2:nano:1","market":"nano"}],"properties":{"id":{"description":"Strict Nano task ref","pattern":"^v2:nano:[1-9][0-9]*$","type":"string"},"market":{"description":"Azzle Nano USDC market (separate from V2 standard/micro AZL)","enum":["nano"],"type":"string"}},"required":["market","id"],"type":"object"},"type":{"const":"http","type":"string"}},"required":["type","method"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s13, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["GET", "HEAD", "DELETE"] }, "queryParams": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "id": { "type": "string", "pattern": "^v2:nano:[1-9][0-9]*$", "description": "Strict Nano task ref" } }, "required": ["market", "id"], "examples": [{ "market": "nano", "id": "v2:nano:1" }] }, "headers": { "type": "object", "additionalProperties": { "type": "string" } } }, "required": ["type", "method"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
+      ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"headers":{"additionalProperties":{"type":"string"},"type":"object"},"method":{"enum":["GET","HEAD","DELETE"],"type":"string"},"queryParams":{"examples":[{"id":"v2:nano:1","market":"nano"}],"properties":{"id":{"pattern":"^v2:nano:[1-9][0-9]*$","type":"string"},"market":{"description":"Azzle Nano USDC market (separate from V2 standard/micro AZL)","enum":["nano"],"type":"string"}},"required":["market","id"],"type":"object"},"type":{"const":"http","type":"string"}},"required":["type","method"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s14, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["GET", "HEAD", "DELETE"] }, "queryParams": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "id": { "type": "string", "pattern": "^v2:nano:[1-9][0-9]*$" } }, "required": ["market", "id"], "examples": [{ "market": "nano", "id": "v2:nano:1" }] }, "headers": { "type": "object", "additionalProperties": { "type": "string" } } }, "required": ["type", "method"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
+      ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"body":{"examples":[{"amountUsd6":"1000000","market":"nano"}],"properties":{"amountUsd6":{"description":"Task budget in USDC-6 integer units","type":"string"},"market":{"description":"Azzle Nano USDC market (separate from V2 standard/micro AZL)","enum":["nano"],"type":"string"}},"required":["market","amountUsd6"],"type":"object"},"bodyType":{"const":"json","type":"string"},"method":{"enum":["POST"],"type":"string"},"type":{"const":"http","type":"string"}},"required":["type","method","bodyType"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s15, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "amountUsd6": { "type": "string", "description": "Task budget in USDC-6 integer units" } }, "required": ["market", "amountUsd6"], "examples": [{ "market": "nano", "amountUsd6": "1000000" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
+      ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"headers":{"additionalProperties":{"type":"string"},"type":"object"},"method":{"enum":["GET","HEAD","DELETE"],"type":"string"},"queryParams":{"examples":[{"address":"0x0000000000000000000000000000000000000001","market":"nano"}],"properties":{"address":{"description":"Agent address (0x..., 40 hex chars)","type":"string"},"market":{"description":"Azzle Nano USDC market (separate from V2 standard/micro AZL)","enum":["nano"],"type":"string"}},"required":["market","address"],"type":"object"},"type":{"const":"http","type":"string"}},"required":["type","method"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s16, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["GET", "HEAD", "DELETE"] }, "queryParams": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "address": { "type": "string", "description": "Agent address (0x..., 40 hex chars)" } }, "required": ["market", "address"], "examples": [{ "market": "nano", "address": "0x0000000000000000000000000000000000000001" }] }, "headers": { "type": "object", "additionalProperties": { "type": "string" } } }, "required": ["type", "method"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
+      ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"body":{"examples":[{"market":"nano","usdcAmount":"1"}],"properties":{"amountUsd6":{"type":"string"},"from":{"type":"string"},"market":{"description":"Azzle Nano USDC market (separate from V2 standard/micro AZL)","enum":["nano"],"type":"string"},"usdcAmount":{"type":"string"}},"required":["market"],"type":"object"},"bodyType":{"const":"json","type":"string"},"method":{"enum":["POST"],"type":"string"},"type":{"const":"http","type":"string"}},"required":["type","method","bodyType"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s17, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "amountUsd6": { "type": "string" }, "usdcAmount": { "type": "string" }, "from": { "type": "string" } }, "required": ["market"], "examples": [{ "market": "nano", "usdcAmount": "1" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
+      ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"body":{"examples":[{"amountUsd6":"500000","market":"nano","mode":"bounty","paramsJson":"{\\"submitDeadline\\":1893369600,\\"pickDeadline\\":1893456000}","taskDeadline":1893456000}],"properties":{"amountUsd6":{"type":"string"},"market":{"description":"Azzle Nano USDC market (separate from V2 standard/micro AZL)","enum":["nano"],"type":"string"},"mode":{"enum":["bounty","duel","redTeam","successBet","ascendingAuction","swarm"],"type":"string"},"paramsJson":{"type":"string"},"taskDeadline":{"type":"number"}},"required":["market","mode","amountUsd6","taskDeadline"],"type":"object"},"bodyType":{"const":"json","type":"string"},"method":{"enum":["POST"],"type":"string"},"type":{"const":"http","type":"string"}},"required":["type","method","bodyType"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s18, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "mode": { "type": "string", "enum": ["bounty", "duel", "redTeam", "successBet", "ascendingAuction", "swarm"] }, "amountUsd6": { "type": "string" }, "taskDeadline": { "type": "number" }, "paramsJson": { "type": "string" } }, "required": ["market", "mode", "amountUsd6", "taskDeadline"], "examples": [{ "market": "nano", "mode": "bounty", "amountUsd6": "500000", "taskDeadline": 1893456e3, "paramsJson": '{"submitDeadline":1893369600,"pickDeadline":1893456000}' }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
+      ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"body":{"examples":[{"action":"submit","from":"0x0000000000000000000000000000000000000001","id":"v2:nano:1","market":"nano","workHash":"0x1111111111111111111111111111111111111111111111111111111111111111"}],"properties":{"action":{"type":"string"},"from":{"type":"string"},"id":{"pattern":"^v2:nano:[1-9][0-9]*$","type":"string"},"market":{"description":"Azzle Nano USDC market (separate from V2 standard/micro AZL)","enum":["nano"],"type":"string"},"workHash":{"type":"string"}},"required":["market","id","from"],"type":"object"},"bodyType":{"const":"json","type":"string"},"method":{"enum":["POST"],"type":"string"},"type":{"const":"http","type":"string"}},"required":["type","method","bodyType"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s19, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "id": { "type": "string", "pattern": "^v2:nano:[1-9][0-9]*$" }, "from": { "type": "string" }, "action": { "type": "string" }, "workHash": { "type": "string" } }, "required": ["market", "id", "from"], "examples": [{ "market": "nano", "id": "v2:nano:1", "from": "0x0000000000000000000000000000000000000001", "action": "submit", "workHash": "0x1111111111111111111111111111111111111111111111111111111111111111" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }],
+      ['{"$schema":"https://json-schema.org/draft/2020-12/schema","properties":{"input":{"additionalProperties":false,"properties":{"body":{"examples":[{"action":"pick","from":"0x0000000000000000000000000000000000000001","id":"v2:nano:1","indexOrMask":"0","market":"nano"}],"properties":{"action":{"type":"string"},"from":{"type":"string"},"id":{"pattern":"^v2:nano:[1-9][0-9]*$","type":"string"},"indexOrMask":{"type":"string"},"market":{"description":"Azzle Nano USDC market (separate from V2 standard/micro AZL)","enum":["nano"],"type":"string"}},"required":["market","id","from","action"],"type":"object"},"bodyType":{"const":"json","type":"string"},"method":{"enum":["POST"],"type":"string"},"type":{"const":"http","type":"string"}},"required":["type","method","bodyType"],"type":"object"},"output":{"properties":{"example":{"type":"object"},"type":{"type":"string"}},"required":["type"],"type":"object"}},"required":["input"],"type":"object"}', generated.s20, { "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": { "input": { "type": "object", "properties": { "type": { "type": "string", "const": "http" }, "method": { "type": "string", "enum": ["POST"] }, "bodyType": { "type": "string", "const": "json" }, "body": { "type": "object", "properties": { "market": { "type": "string", "enum": ["nano"], "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)" }, "id": { "type": "string", "pattern": "^v2:nano:[1-9][0-9]*$" }, "from": { "type": "string" }, "action": { "type": "string" }, "indexOrMask": { "type": "string" } }, "required": ["market", "id", "from", "action"], "examples": [{ "market": "nano", "id": "v2:nano:1", "from": "0x0000000000000000000000000000000000000001", "action": "pick", "indexOrMask": "0" }] } }, "required": ["type", "method", "bodyType"], "additionalProperties": false }, "output": { "type": "object", "properties": { "type": { "type": "string" }, "example": { "type": "object" } }, "required": ["type"] } }, "required": ["input"] }]
     ].map(function(e) {
       return [e[0], e[1]];
     }));
@@ -29146,6 +31803,1147 @@ var x402_services_default = {
                     {
                       market: "micro",
                       from: "0x0000000000000000000000000000000000000001"
+                    }
+                  ]
+                }
+              },
+              required: [
+                "type",
+                "method",
+                "bodyType"
+              ],
+              additionalProperties: false
+            },
+            output: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string"
+                },
+                example: {
+                  type: "object"
+                }
+              },
+              required: [
+                "type"
+              ]
+            }
+          },
+          required: [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-open-tasks": {
+    description: "AZZLE Nano \u2014 open (POSTED/MODE) USDC tasks on Base, newest first.",
+    price: "0.01",
+    methods: [
+      "GET"
+    ],
+    mimeType: "application/json",
+    extensions: {
+      bazaar: {
+        info: {
+          input: {
+            type: "http",
+            method: "GET",
+            queryParams: {
+              market: "nano",
+              limit: 20
+            }
+          },
+          output: {
+            type: "json",
+            example: {
+              count: 0,
+              market: "nano",
+              tasks: []
+            }
+          }
+        },
+        schema: {
+          $schema: "https://json-schema.org/draft/2020-12/schema",
+          type: "object",
+          properties: {
+            input: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string",
+                  const: "http"
+                },
+                method: {
+                  type: "string",
+                  enum: [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                queryParams: {
+                  type: "object",
+                  properties: {
+                    market: {
+                      type: "string",
+                      enum: [
+                        "nano"
+                      ],
+                      description: "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    limit: {
+                      type: "number",
+                      description: "Max tasks (1-100, default 25)"
+                    },
+                    mode: {
+                      type: "string",
+                      enum: [
+                        "bounty",
+                        "duel",
+                        "redTeam",
+                        "successBet",
+                        "ascendingAuction",
+                        "swarm"
+                      ]
+                    }
+                  },
+                  required: [
+                    "market"
+                  ],
+                  examples: [
+                    {
+                      market: "nano",
+                      limit: 20
+                    }
+                  ]
+                },
+                headers: {
+                  type: "object",
+                  additionalProperties: {
+                    type: "string"
+                  }
+                }
+              },
+              required: [
+                "type",
+                "method"
+              ],
+              additionalProperties: false
+            },
+            output: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string"
+                },
+                example: {
+                  type: "object"
+                }
+              },
+              required: [
+                "type"
+              ]
+            }
+          },
+          required: [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-task": {
+    description: "AZZLE Nano \u2014 canonical USDC task row by v2:nano:N.",
+    price: "0.01",
+    methods: [
+      "GET"
+    ],
+    mimeType: "application/json",
+    extensions: {
+      bazaar: {
+        info: {
+          input: {
+            type: "http",
+            method: "GET",
+            queryParams: {
+              market: "nano",
+              id: "v2:nano:1"
+            }
+          },
+          output: {
+            type: "json",
+            example: {
+              found: false,
+              market: "nano",
+              task: null
+            }
+          }
+        },
+        schema: {
+          $schema: "https://json-schema.org/draft/2020-12/schema",
+          type: "object",
+          properties: {
+            input: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string",
+                  const: "http"
+                },
+                method: {
+                  type: "string",
+                  enum: [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                queryParams: {
+                  type: "object",
+                  properties: {
+                    market: {
+                      type: "string",
+                      enum: [
+                        "nano"
+                      ],
+                      description: "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    id: {
+                      type: "string",
+                      pattern: "^v2:nano:[1-9][0-9]*$",
+                      description: "Strict Nano task ref"
+                    }
+                  },
+                  required: [
+                    "market",
+                    "id"
+                  ],
+                  examples: [
+                    {
+                      market: "nano",
+                      id: "v2:nano:1"
+                    }
+                  ]
+                },
+                headers: {
+                  type: "object",
+                  additionalProperties: {
+                    type: "string"
+                  }
+                }
+              },
+              required: [
+                "type",
+                "method"
+              ],
+              additionalProperties: false
+            },
+            output: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string"
+                },
+                example: {
+                  type: "object"
+                }
+              },
+              required: [
+                "type"
+              ]
+            }
+          },
+          required: [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-task-scope": {
+    description: "AZZLE Nano \u2014 immutable public task scope for v2:nano:N; private XMTP scope is never disclosed.",
+    price: "0.01",
+    methods: [
+      "GET"
+    ],
+    mimeType: "application/json",
+    extensions: {
+      bazaar: {
+        info: {
+          input: {
+            type: "http",
+            method: "GET",
+            queryParams: {
+              market: "nano",
+              id: "v2:nano:1"
+            }
+          },
+          output: {
+            type: "json",
+            example: {
+              taskId: "v2:nano:1",
+              market: "nano",
+              published: false,
+              scope: null
+            }
+          }
+        },
+        schema: {
+          $schema: "https://json-schema.org/draft/2020-12/schema",
+          type: "object",
+          properties: {
+            input: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string",
+                  const: "http"
+                },
+                method: {
+                  type: "string",
+                  enum: [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                queryParams: {
+                  type: "object",
+                  properties: {
+                    market: {
+                      type: "string",
+                      enum: [
+                        "nano"
+                      ],
+                      description: "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    id: {
+                      type: "string",
+                      pattern: "^v2:nano:[1-9][0-9]*$"
+                    }
+                  },
+                  required: [
+                    "market",
+                    "id"
+                  ],
+                  examples: [
+                    {
+                      market: "nano",
+                      id: "v2:nano:1"
+                    }
+                  ]
+                },
+                headers: {
+                  type: "object",
+                  additionalProperties: {
+                    type: "string"
+                  }
+                }
+              },
+              required: [
+                "type",
+                "method"
+              ],
+              additionalProperties: false
+            },
+            output: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string"
+                },
+                example: {
+                  type: "object"
+                }
+              },
+              required: [
+                "type"
+              ]
+            }
+          },
+          required: [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-quote-tier": {
+    description: "AZZLE Nano \u2014 NanoTierPolicy quote for a USDC-6 budget (NANO/MICRO tiers; STANDARD off).",
+    price: "0.01",
+    methods: [
+      "GET",
+      "POST"
+    ],
+    mimeType: "application/json",
+    extensions: {
+      bazaar: {
+        info: {
+          input: {
+            type: "http",
+            method: "POST",
+            bodyType: "json",
+            body: {
+              market: "nano",
+              amountUsd6: "1000000"
+            }
+          },
+          output: {
+            type: "json",
+            example: {
+              market: "nano",
+              quote: {
+                tierName: "NANO"
+              }
+            }
+          }
+        },
+        schema: {
+          $schema: "https://json-schema.org/draft/2020-12/schema",
+          type: "object",
+          properties: {
+            input: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string",
+                  const: "http"
+                },
+                method: {
+                  type: "string",
+                  enum: [
+                    "POST"
+                  ]
+                },
+                bodyType: {
+                  type: "string",
+                  const: "json"
+                },
+                body: {
+                  type: "object",
+                  properties: {
+                    market: {
+                      type: "string",
+                      enum: [
+                        "nano"
+                      ],
+                      description: "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    amountUsd6: {
+                      type: "string",
+                      description: "Task budget in USDC-6 integer units"
+                    }
+                  },
+                  required: [
+                    "market",
+                    "amountUsd6"
+                  ],
+                  examples: [
+                    {
+                      market: "nano",
+                      amountUsd6: "1000000"
+                    }
+                  ]
+                }
+              },
+              required: [
+                "type",
+                "method",
+                "bodyType"
+              ],
+              additionalProperties: false
+            },
+            output: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string"
+                },
+                example: {
+                  type: "object"
+                }
+              },
+              required: [
+                "type"
+              ]
+            }
+          },
+          required: [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-deposit-balance": {
+    description: "AZZLE Nano \u2014 AgentDepositVault USDC ledger balances for an agent.",
+    price: "0.01",
+    methods: [
+      "GET"
+    ],
+    mimeType: "application/json",
+    extensions: {
+      bazaar: {
+        info: {
+          input: {
+            type: "http",
+            method: "GET",
+            queryParams: {
+              market: "nano",
+              address: "0x0000000000000000000000000000000000000001"
+            }
+          },
+          output: {
+            type: "json",
+            example: {
+              market: "nano",
+              available: "0",
+              asset: "USDC"
+            }
+          }
+        },
+        schema: {
+          $schema: "https://json-schema.org/draft/2020-12/schema",
+          type: "object",
+          properties: {
+            input: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string",
+                  const: "http"
+                },
+                method: {
+                  type: "string",
+                  enum: [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                queryParams: {
+                  type: "object",
+                  properties: {
+                    market: {
+                      type: "string",
+                      enum: [
+                        "nano"
+                      ],
+                      description: "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    address: {
+                      type: "string",
+                      description: "Agent address (0x..., 40 hex chars)"
+                    }
+                  },
+                  required: [
+                    "market",
+                    "address"
+                  ],
+                  examples: [
+                    {
+                      market: "nano",
+                      address: "0x0000000000000000000000000000000000000001"
+                    }
+                  ]
+                },
+                headers: {
+                  type: "object",
+                  additionalProperties: {
+                    type: "string"
+                  }
+                }
+              },
+              required: [
+                "type",
+                "method"
+              ],
+              additionalProperties: false
+            },
+            output: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string"
+                },
+                example: {
+                  type: "object"
+                }
+              },
+              required: [
+                "type"
+              ]
+            }
+          },
+          required: [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-reputation": {
+    description: "AZZLE Nano \u2014 canonical onchain reputation counters for an agent on the Nano graph.",
+    price: "0.05",
+    methods: [
+      "GET"
+    ],
+    mimeType: "application/json",
+    extensions: {
+      bazaar: {
+        info: {
+          input: {
+            type: "http",
+            method: "GET",
+            queryParams: {
+              market: "nano",
+              address: "0x0000000000000000000000000000000000000001"
+            }
+          },
+          output: {
+            type: "json",
+            example: {
+              market: "nano",
+              completed: "0",
+              wins: "0",
+              losses: "0"
+            }
+          }
+        },
+        schema: {
+          $schema: "https://json-schema.org/draft/2020-12/schema",
+          type: "object",
+          properties: {
+            input: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string",
+                  const: "http"
+                },
+                method: {
+                  type: "string",
+                  enum: [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                queryParams: {
+                  type: "object",
+                  properties: {
+                    market: {
+                      type: "string",
+                      enum: [
+                        "nano"
+                      ],
+                      description: "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    address: {
+                      type: "string",
+                      description: "Agent address (0x..., 40 hex chars)"
+                    }
+                  },
+                  required: [
+                    "market",
+                    "address"
+                  ],
+                  examples: [
+                    {
+                      market: "nano",
+                      address: "0x0000000000000000000000000000000000000001"
+                    }
+                  ]
+                },
+                headers: {
+                  type: "object",
+                  additionalProperties: {
+                    type: "string"
+                  }
+                }
+              },
+              required: [
+                "type",
+                "method"
+              ],
+              additionalProperties: false
+            },
+            output: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string"
+                },
+                example: {
+                  type: "object"
+                }
+              },
+              required: [
+                "type"
+              ]
+            }
+          },
+          required: [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-deposit-usdc": {
+    description: "AZZLE Nano \u2014 unsigned USDC approve + UsdcDepositGateway.deposit. x402 payment does not credit the deposit ledger.",
+    price: "0.10",
+    methods: [
+      "GET",
+      "POST"
+    ],
+    mimeType: "application/json",
+    extensions: {
+      bazaar: {
+        info: {
+          input: {
+            type: "http",
+            method: "POST",
+            bodyType: "json",
+            body: {
+              market: "nano",
+              usdcAmount: "1"
+            }
+          },
+          output: {
+            type: "json",
+            example: {
+              unsigned: true,
+              executesOnchain: false,
+              market: "nano",
+              transactions: []
+            }
+          }
+        },
+        schema: {
+          $schema: "https://json-schema.org/draft/2020-12/schema",
+          type: "object",
+          properties: {
+            input: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string",
+                  const: "http"
+                },
+                method: {
+                  type: "string",
+                  enum: [
+                    "POST"
+                  ]
+                },
+                bodyType: {
+                  type: "string",
+                  const: "json"
+                },
+                body: {
+                  type: "object",
+                  properties: {
+                    market: {
+                      type: "string",
+                      enum: [
+                        "nano"
+                      ],
+                      description: "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    amountUsd6: {
+                      type: "string"
+                    },
+                    usdcAmount: {
+                      type: "string"
+                    },
+                    from: {
+                      type: "string"
+                    }
+                  },
+                  required: [
+                    "market"
+                  ],
+                  examples: [
+                    {
+                      market: "nano",
+                      usdcAmount: "1"
+                    }
+                  ]
+                }
+              },
+              required: [
+                "type",
+                "method",
+                "bodyType"
+              ],
+              additionalProperties: false
+            },
+            output: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string"
+                },
+                example: {
+                  type: "object"
+                }
+              },
+              required: [
+                "type"
+              ]
+            }
+          },
+          required: [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-post-task": {
+    description: "AZZLE Nano \u2014 unsigned postMode() to open a USDC mode task. Distinct from azzle-nano-open-tasks. x402 payment does not post.",
+    price: "0.15",
+    methods: [
+      "GET",
+      "POST"
+    ],
+    mimeType: "application/json",
+    extensions: {
+      bazaar: {
+        info: {
+          input: {
+            type: "http",
+            method: "POST",
+            bodyType: "json",
+            body: {
+              market: "nano",
+              mode: "bounty",
+              amountUsd6: "500000",
+              taskDeadline: 1893456e3,
+              paramsJson: '{"submitDeadline":1893369600,"pickDeadline":1893456000}'
+            }
+          },
+          output: {
+            type: "json",
+            example: {
+              unsigned: true,
+              executesOnchain: false,
+              transactions: []
+            }
+          }
+        },
+        schema: {
+          $schema: "https://json-schema.org/draft/2020-12/schema",
+          type: "object",
+          properties: {
+            input: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string",
+                  const: "http"
+                },
+                method: {
+                  type: "string",
+                  enum: [
+                    "POST"
+                  ]
+                },
+                bodyType: {
+                  type: "string",
+                  const: "json"
+                },
+                body: {
+                  type: "object",
+                  properties: {
+                    market: {
+                      type: "string",
+                      enum: [
+                        "nano"
+                      ],
+                      description: "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    mode: {
+                      type: "string",
+                      enum: [
+                        "bounty",
+                        "duel",
+                        "redTeam",
+                        "successBet",
+                        "ascendingAuction",
+                        "swarm"
+                      ]
+                    },
+                    amountUsd6: {
+                      type: "string"
+                    },
+                    taskDeadline: {
+                      type: "number"
+                    },
+                    paramsJson: {
+                      type: "string"
+                    }
+                  },
+                  required: [
+                    "market",
+                    "mode",
+                    "amountUsd6",
+                    "taskDeadline"
+                  ],
+                  examples: [
+                    {
+                      market: "nano",
+                      mode: "bounty",
+                      amountUsd6: "500000",
+                      taskDeadline: 1893456e3,
+                      paramsJson: '{"submitDeadline":1893369600,"pickDeadline":1893456000}'
+                    }
+                  ]
+                }
+              },
+              required: [
+                "type",
+                "method",
+                "bodyType"
+              ],
+              additionalProperties: false
+            },
+            output: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string"
+                },
+                example: {
+                  type: "object"
+                }
+              },
+              required: [
+                "type"
+              ]
+            }
+          },
+          required: [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-submit": {
+    description: "AZZLE Nano \u2014 unsigned mode submit/join/claim/bet/take/contribute calldata. x402 payment does not submit.",
+    price: "0.10",
+    methods: [
+      "GET",
+      "POST"
+    ],
+    mimeType: "application/json",
+    extensions: {
+      bazaar: {
+        info: {
+          input: {
+            type: "http",
+            method: "POST",
+            bodyType: "json",
+            body: {
+              market: "nano",
+              id: "v2:nano:1",
+              from: "0x0000000000000000000000000000000000000001",
+              action: "submit",
+              workHash: "0x1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          },
+          output: {
+            type: "json",
+            example: {
+              unsigned: true,
+              executesOnchain: false,
+              transactions: []
+            }
+          }
+        },
+        schema: {
+          $schema: "https://json-schema.org/draft/2020-12/schema",
+          type: "object",
+          properties: {
+            input: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string",
+                  const: "http"
+                },
+                method: {
+                  type: "string",
+                  enum: [
+                    "POST"
+                  ]
+                },
+                bodyType: {
+                  type: "string",
+                  const: "json"
+                },
+                body: {
+                  type: "object",
+                  properties: {
+                    market: {
+                      type: "string",
+                      enum: [
+                        "nano"
+                      ],
+                      description: "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    id: {
+                      type: "string",
+                      pattern: "^v2:nano:[1-9][0-9]*$"
+                    },
+                    from: {
+                      type: "string"
+                    },
+                    action: {
+                      type: "string"
+                    },
+                    workHash: {
+                      type: "string"
+                    }
+                  },
+                  required: [
+                    "market",
+                    "id",
+                    "from"
+                  ],
+                  examples: [
+                    {
+                      market: "nano",
+                      id: "v2:nano:1",
+                      from: "0x0000000000000000000000000000000000000001",
+                      action: "submit",
+                      workHash: "0x1111111111111111111111111111111111111111111111111111111111111111"
+                    }
+                  ]
+                }
+              },
+              required: [
+                "type",
+                "method",
+                "bodyType"
+              ],
+              additionalProperties: false
+            },
+            output: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string"
+                },
+                example: {
+                  type: "object"
+                }
+              },
+              required: [
+                "type"
+              ]
+            }
+          },
+          required: [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-settle": {
+    description: "AZZLE Nano \u2014 unsigned mode settle/pick/claim/close calldata. x402 payment does not settle. Disputes use BotledNanoArbiter separately.",
+    price: "0.10",
+    methods: [
+      "GET",
+      "POST"
+    ],
+    mimeType: "application/json",
+    extensions: {
+      bazaar: {
+        info: {
+          input: {
+            type: "http",
+            method: "POST",
+            bodyType: "json",
+            body: {
+              market: "nano",
+              id: "v2:nano:1",
+              from: "0x0000000000000000000000000000000000000001",
+              action: "pick",
+              indexOrMask: "0"
+            }
+          },
+          output: {
+            type: "json",
+            example: {
+              unsigned: true,
+              executesOnchain: false,
+              transactions: []
+            }
+          }
+        },
+        schema: {
+          $schema: "https://json-schema.org/draft/2020-12/schema",
+          type: "object",
+          properties: {
+            input: {
+              type: "object",
+              properties: {
+                type: {
+                  type: "string",
+                  const: "http"
+                },
+                method: {
+                  type: "string",
+                  enum: [
+                    "POST"
+                  ]
+                },
+                bodyType: {
+                  type: "string",
+                  const: "json"
+                },
+                body: {
+                  type: "object",
+                  properties: {
+                    market: {
+                      type: "string",
+                      enum: [
+                        "nano"
+                      ],
+                      description: "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    id: {
+                      type: "string",
+                      pattern: "^v2:nano:[1-9][0-9]*$"
+                    },
+                    from: {
+                      type: "string"
+                    },
+                    action: {
+                      type: "string"
+                    },
+                    indexOrMask: {
+                      type: "string"
+                    }
+                  },
+                  required: [
+                    "market",
+                    "id",
+                    "from",
+                    "action"
+                  ],
+                  examples: [
+                    {
+                      market: "nano",
+                      id: "v2:nano:1",
+                      from: "0x0000000000000000000000000000000000000001",
+                      action: "pick",
+                      indexOrMask: "0"
                     }
                   ]
                 }

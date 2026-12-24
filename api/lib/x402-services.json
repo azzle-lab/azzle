@@ -1459,5 +1459,1146 @@
         }
       }
     }
+  },
+  "azzle-nano-open-tasks": {
+    "description": "AZZLE Nano — open (POSTED/MODE) USDC tasks on Base, newest first.",
+    "price": "0.01",
+    "methods": [
+      "GET"
+    ],
+    "mimeType": "application/json",
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "market": "nano",
+              "limit": 20
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "count": 0,
+              "market": "nano",
+              "tasks": []
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string",
+                      "enum": [
+                        "nano"
+                      ],
+                      "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    "limit": {
+                      "type": "number",
+                      "description": "Max tasks (1-100, default 25)"
+                    },
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "bounty",
+                        "duel",
+                        "redTeam",
+                        "successBet",
+                        "ascendingAuction",
+                        "swarm"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "market"
+                  ],
+                  "examples": [
+                    {
+                      "market": "nano",
+                      "limit": 20
+                    }
+                  ]
+                },
+                "headers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-task": {
+    "description": "AZZLE Nano — canonical USDC task row by v2:nano:N.",
+    "price": "0.01",
+    "methods": [
+      "GET"
+    ],
+    "mimeType": "application/json",
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "market": "nano",
+              "id": "v2:nano:1"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "found": false,
+              "market": "nano",
+              "task": null
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string",
+                      "enum": [
+                        "nano"
+                      ],
+                      "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^v2:nano:[1-9][0-9]*$",
+                      "description": "Strict Nano task ref"
+                    }
+                  },
+                  "required": [
+                    "market",
+                    "id"
+                  ],
+                  "examples": [
+                    {
+                      "market": "nano",
+                      "id": "v2:nano:1"
+                    }
+                  ]
+                },
+                "headers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-task-scope": {
+    "description": "AZZLE Nano — immutable public task scope for v2:nano:N; private XMTP scope is never disclosed.",
+    "price": "0.01",
+    "methods": [
+      "GET"
+    ],
+    "mimeType": "application/json",
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "market": "nano",
+              "id": "v2:nano:1"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "taskId": "v2:nano:1",
+              "market": "nano",
+              "published": false,
+              "scope": null
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string",
+                      "enum": [
+                        "nano"
+                      ],
+                      "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^v2:nano:[1-9][0-9]*$"
+                    }
+                  },
+                  "required": [
+                    "market",
+                    "id"
+                  ],
+                  "examples": [
+                    {
+                      "market": "nano",
+                      "id": "v2:nano:1"
+                    }
+                  ]
+                },
+                "headers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-quote-tier": {
+    "description": "AZZLE Nano — NanoTierPolicy quote for a USDC-6 budget (NANO/MICRO tiers; STANDARD off).",
+    "price": "0.01",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "mimeType": "application/json",
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "POST",
+            "bodyType": "json",
+            "body": {
+              "market": "nano",
+              "amountUsd6": "1000000"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "market": "nano",
+              "quote": {
+                "tierName": "NANO"
+              }
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "POST"
+                  ]
+                },
+                "bodyType": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "body": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string",
+                      "enum": [
+                        "nano"
+                      ],
+                      "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    "amountUsd6": {
+                      "type": "string",
+                      "description": "Task budget in USDC-6 integer units"
+                    }
+                  },
+                  "required": [
+                    "market",
+                    "amountUsd6"
+                  ],
+                  "examples": [
+                    {
+                      "market": "nano",
+                      "amountUsd6": "1000000"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "bodyType"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-deposit-balance": {
+    "description": "AZZLE Nano — AgentDepositVault USDC ledger balances for an agent.",
+    "price": "0.01",
+    "methods": [
+      "GET"
+    ],
+    "mimeType": "application/json",
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "market": "nano",
+              "address": "0x0000000000000000000000000000000000000001"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "market": "nano",
+              "available": "0",
+              "asset": "USDC"
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string",
+                      "enum": [
+                        "nano"
+                      ],
+                      "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    "address": {
+                      "type": "string",
+                      "description": "Agent address (0x..., 40 hex chars)"
+                    }
+                  },
+                  "required": [
+                    "market",
+                    "address"
+                  ],
+                  "examples": [
+                    {
+                      "market": "nano",
+                      "address": "0x0000000000000000000000000000000000000001"
+                    }
+                  ]
+                },
+                "headers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-reputation": {
+    "description": "AZZLE Nano — canonical onchain reputation counters for an agent on the Nano graph.",
+    "price": "0.05",
+    "methods": [
+      "GET"
+    ],
+    "mimeType": "application/json",
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "GET",
+            "queryParams": {
+              "market": "nano",
+              "address": "0x0000000000000000000000000000000000000001"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "market": "nano",
+              "completed": "0",
+              "wins": "0",
+              "losses": "0"
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "HEAD",
+                    "DELETE"
+                  ]
+                },
+                "queryParams": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string",
+                      "enum": [
+                        "nano"
+                      ],
+                      "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    "address": {
+                      "type": "string",
+                      "description": "Agent address (0x..., 40 hex chars)"
+                    }
+                  },
+                  "required": [
+                    "market",
+                    "address"
+                  ],
+                  "examples": [
+                    {
+                      "market": "nano",
+                      "address": "0x0000000000000000000000000000000000000001"
+                    }
+                  ]
+                },
+                "headers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "method"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-deposit-usdc": {
+    "description": "AZZLE Nano — unsigned USDC approve + UsdcDepositGateway.deposit. x402 payment does not credit the deposit ledger.",
+    "price": "0.10",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "mimeType": "application/json",
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "POST",
+            "bodyType": "json",
+            "body": {
+              "market": "nano",
+              "usdcAmount": "1"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "unsigned": true,
+              "executesOnchain": false,
+              "market": "nano",
+              "transactions": []
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "POST"
+                  ]
+                },
+                "bodyType": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "body": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string",
+                      "enum": [
+                        "nano"
+                      ],
+                      "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    "amountUsd6": {
+                      "type": "string"
+                    },
+                    "usdcAmount": {
+                      "type": "string"
+                    },
+                    "from": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "market"
+                  ],
+                  "examples": [
+                    {
+                      "market": "nano",
+                      "usdcAmount": "1"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "bodyType"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-post-task": {
+    "description": "AZZLE Nano — unsigned postMode() to open a USDC mode task. Distinct from azzle-nano-open-tasks. x402 payment does not post.",
+    "price": "0.15",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "mimeType": "application/json",
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "POST",
+            "bodyType": "json",
+            "body": {
+              "market": "nano",
+              "mode": "bounty",
+              "amountUsd6": "500000",
+              "taskDeadline": 1893456000,
+              "paramsJson": "{\"submitDeadline\":1893369600,\"pickDeadline\":1893456000}"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "unsigned": true,
+              "executesOnchain": false,
+              "transactions": []
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "POST"
+                  ]
+                },
+                "bodyType": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "body": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string",
+                      "enum": [
+                        "nano"
+                      ],
+                      "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "bounty",
+                        "duel",
+                        "redTeam",
+                        "successBet",
+                        "ascendingAuction",
+                        "swarm"
+                      ]
+                    },
+                    "amountUsd6": {
+                      "type": "string"
+                    },
+                    "taskDeadline": {
+                      "type": "number"
+                    },
+                    "paramsJson": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "market",
+                    "mode",
+                    "amountUsd6",
+                    "taskDeadline"
+                  ],
+                  "examples": [
+                    {
+                      "market": "nano",
+                      "mode": "bounty",
+                      "amountUsd6": "500000",
+                      "taskDeadline": 1893456000,
+                      "paramsJson": "{\"submitDeadline\":1893369600,\"pickDeadline\":1893456000}"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "bodyType"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-submit": {
+    "description": "AZZLE Nano — unsigned mode submit/join/claim/bet/take/contribute calldata. x402 payment does not submit.",
+    "price": "0.10",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "mimeType": "application/json",
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "POST",
+            "bodyType": "json",
+            "body": {
+              "market": "nano",
+              "id": "v2:nano:1",
+              "from": "0x0000000000000000000000000000000000000001",
+              "action": "submit",
+              "workHash": "0x1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "unsigned": true,
+              "executesOnchain": false,
+              "transactions": []
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "POST"
+                  ]
+                },
+                "bodyType": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "body": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string",
+                      "enum": [
+                        "nano"
+                      ],
+                      "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^v2:nano:[1-9][0-9]*$"
+                    },
+                    "from": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "workHash": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "market",
+                    "id",
+                    "from"
+                  ],
+                  "examples": [
+                    {
+                      "market": "nano",
+                      "id": "v2:nano:1",
+                      "from": "0x0000000000000000000000000000000000000001",
+                      "action": "submit",
+                      "workHash": "0x1111111111111111111111111111111111111111111111111111111111111111"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "bodyType"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
+  },
+  "azzle-nano-settle": {
+    "description": "AZZLE Nano — unsigned mode settle/pick/claim/close calldata. x402 payment does not settle. Disputes use BotledNanoArbiter separately.",
+    "price": "0.10",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "mimeType": "application/json",
+    "extensions": {
+      "bazaar": {
+        "info": {
+          "input": {
+            "type": "http",
+            "method": "POST",
+            "bodyType": "json",
+            "body": {
+              "market": "nano",
+              "id": "v2:nano:1",
+              "from": "0x0000000000000000000000000000000000000001",
+              "action": "pick",
+              "indexOrMask": "0"
+            }
+          },
+          "output": {
+            "type": "json",
+            "example": {
+              "unsigned": true,
+              "executesOnchain": false,
+              "transactions": []
+            }
+          }
+        },
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "http"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "POST"
+                  ]
+                },
+                "bodyType": {
+                  "type": "string",
+                  "const": "json"
+                },
+                "body": {
+                  "type": "object",
+                  "properties": {
+                    "market": {
+                      "type": "string",
+                      "enum": [
+                        "nano"
+                      ],
+                      "description": "Azzle Nano USDC market (separate from V2 standard/micro AZL)"
+                    },
+                    "id": {
+                      "type": "string",
+                      "pattern": "^v2:nano:[1-9][0-9]*$"
+                    },
+                    "from": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "indexOrMask": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "market",
+                    "id",
+                    "from",
+                    "action"
+                  ],
+                  "examples": [
+                    {
+                      "market": "nano",
+                      "id": "v2:nano:1",
+                      "from": "0x0000000000000000000000000000000000000001",
+                      "action": "pick",
+                      "indexOrMask": "0"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "bodyType"
+              ],
+              "additionalProperties": false
+            },
+            "output": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "example": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      }
+    }
   }
 }
