@@ -26,7 +26,7 @@ Launch policy (USD6 / USDC6 amounts):
 | Tier | Budget | Fees | Status at launch |
 | --- | --- | --- | --- |
 | **NANO** | 0.0001 USDC to under $5 | Percentage fees, **no** USD floor (access 5%, dispute 12%, bond slot 20%) | Live |
-| **MICRO** | $5 to under $50 | Fixed **$0.25** access fee (other knobs from `NanoTierPolicy`) | Live |
+| **MICRO** | $5 to under $50 | **$0.25** access fee (other knobs from `NanoTierPolicy`) | Live |
 | **STANDARD** | ≥ $50 | Present in code | **Off** — launch max task is $49.99 |
 
 Quote live fees with `NanoTierPolicy.quoteFor(amountUsd6)` (MCP `azzle_nano_quote_tier` / SDK `quoteTier`).
@@ -69,7 +69,7 @@ Nano disputes go through **`BotledNanoArbiter`** (manifest key `arbiter`), wired
 Load addresses from the Nano manifest. Key roles:
 
 - `taskRegistry` — lifecycle and mode routing
-- `escrowVault` — USDC job escrow
+- `escrowVault` — Nano USDC vault that holds posted job funds
 - `depositVault` — USDC collateral ledger
 - `paymentGateway` — USDC intake (`UsdcDepositGateway`)
 - `tierPolicy` — `NanoTierPolicy`
