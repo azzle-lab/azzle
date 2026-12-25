@@ -833,6 +833,8 @@ html[data-theme="light"] .stack-wrap > .sl{
 .rb{font-size:13px;color:var(--muted);line-height:1.6}
 
 .tcol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}
+.tcol[hidden],
+.flow-wrap[hidden]{display:none}
 .ic{
   background:var(--surface);
   border:1px solid var(--b);
@@ -2345,7 +2347,7 @@ html:not([data-theme="light"]) .az-vslide-copy p{color:#c4c4cc}
   position:relative;
   z-index:1;
   margin:var(--phi21) 0 0;
-  max-width:14ch;
+  max-width:16ch;
   text-align:center;
   font-size:clamp(44px,6.2vw,92px);
   font-weight:500;
@@ -3181,3 +3183,149 @@ html[data-theme="light"] .page-home .bd{box-shadow:var(--phi13) var(--phi13) 0 #
 .legal-footer-links a:hover{color:var(--accent)}
 .legal-footer>span{grid-column:1/-1;color:var(--dim);font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 @media(max-width:700px){.legal-shell{width:min(100% - 28px,1040px);padding-top:calc(var(--nav-h,72px) + 56px)}.legal-toc{margin-bottom:48px}.legal-footer{display:flex}.legal-footer-links{justify-content:center}}
+
+/* Homepage Nano */
+.az-graph-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:var(--phi21);
+  flex-wrap:wrap;
+  margin-bottom:var(--phi13);
+}
+.az-graph-toggle{
+  display:flex;
+  border:1px solid #1a1a1a;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#fff;
+}
+.az-graph-toggle button{
+  min-height:42px;
+  padding:0 16px;
+  border:0;
+  border-right:1px solid #1a1a1a;
+  background:#fff;
+  color:#1f1d1e;
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.az-graph-toggle button:last-child{border-right:0}
+.az-graph-toggle button.on{background:#1a1a1a;color:#f7f6f3}
+.az-nano-stats,
+.az-nano-modes,
+.az-nano-split,
+.az-union-stats,
+.az-union-split{
+  display:grid;
+  gap:var(--phi13);
+  margin-top:var(--phi34);
+}
+.az-nano-stats,
+.az-union-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.az-nano-modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.az-nano-split,
+.az-union-split{grid-template-columns:1fr 1fr}
+.az-nano-stats article,
+.az-nano-modes article,
+.az-nano-split article,
+.az-union-stats article,
+.az-union-split article{
+  padding:var(--phi21);
+  border:1px solid #1a1a1a;
+  border-radius:var(--radius);
+  background:#fff;
+}
+.az-nano-stats b,
+.az-union-stats b{
+  display:block;
+  font-size:clamp(28px,3vw,40px);
+  font-weight:500;
+  letter-spacing:-.04em;
+}
+.az-nano-stats span,
+.az-nano-modes p,
+.az-nano-points,
+.az-union-stats span,
+.az-union-points,
+.az-union-status{
+  color:#4a4846;
+  font-size:14px;
+  line-height:1.45;
+}
+.az-nano-modes h3,
+.az-nano-split .sl,
+.az-union-split .sl{margin:0 0 8px}
+.az-nano-points,
+.az-union-points{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:12px;
+}
+.az-nano-points strong,
+.az-union-points strong{color:#1f1d1e}
+.az-nano-cta,
+.az-union-cta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--phi21);
+  margin-top:var(--phi34);
+}
+.az-union-status{margin:var(--phi13) 0 0}
+.az-contract-kicker{
+  margin:var(--phi34) 0 var(--phi13);
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.az-contract-status{margin:0;color:#4a4846}
+#nano .az-btn,
+#union .az-btn{--az-ink:#1a1a1a}
+html:not([data-theme="light"]) .az-graph-toggle,
+html:not([data-theme="light"]) .az-graph-toggle button,
+html:not([data-theme="light"]) .az-nano-stats article,
+html:not([data-theme="light"]) .az-nano-modes article,
+html:not([data-theme="light"]) .az-nano-split article,
+html:not([data-theme="light"]) .az-union-stats article,
+html:not([data-theme="light"]) .az-union-split article{
+  background:#111118;
+  border-color:rgba(255,255,255,.16);
+  color:#f4f4f1;
+}
+html:not([data-theme="light"]) .az-graph-toggle button{border-right-color:rgba(255,255,255,.16)}
+html:not([data-theme="light"]) .az-graph-toggle button.on{background:#f4f4f1;color:#111}
+html:not([data-theme="light"]) .az-nano-stats span,
+html:not([data-theme="light"]) .az-nano-modes p,
+html:not([data-theme="light"]) .az-nano-points,
+html:not([data-theme="light"]) .az-union-stats span,
+html:not([data-theme="light"]) .az-union-points,
+html:not([data-theme="light"]) .az-union-status,
+html:not([data-theme="light"]) .az-contract-status{color:#c8c6c2}
+html:not([data-theme="light"]) .az-nano-points strong,
+html:not([data-theme="light"]) .az-union-points strong{color:#f4f4f1}
+html:not([data-theme="light"]) #nano .az-btn,
+html:not([data-theme="light"]) #union .az-btn{--az-ink:#f4f4f1;color:#f4f4f1}
+html:not([data-theme="light"]) #nano .az-btn-fill,
+html:not([data-theme="light"]) #union .az-btn-fill{background:#f4f4f1;color:#111}
+@media (max-width:900px){
+  .az-nano-stats,
+  .az-nano-modes,
+  .az-nano-split,
+  .az-union-stats,
+  .az-union-split{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .az-hero-paths{max-width:calc(100% - 8px)}
+  .az-nano-stats,
+  .az-nano-modes,
+  .az-nano-split,
+  .az-union-stats,
+  .az-union-split{grid-template-columns:1fr}
+  .az-graph-head{align-items:stretch}
+}
