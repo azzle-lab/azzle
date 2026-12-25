@@ -91,6 +91,7 @@ const STATIC = [
   "sitemap.xml",
   "robots.txt",
   "docs-shell.js",
+  "docs-nav.js",
   "theme-init.js",
   "theme-toggle.js",
   "docs-bg.js",
@@ -198,6 +199,21 @@ await writeFile(
 const docsDir = join(site, "docs");
 try {
   await access(docsDir, constants.R_OK);
+  // Refresh Markdown siblings + search index before staging docs/
+  try {
+    const { spawnSync } = await import("node:child_process");
+    const gen = spawnSync(process.execPath, [join(root, "scripts", "generate-docs-markdown.mjs")], {
+      cwd: root,
+      encoding: "utf8",
+    });
+    if (gen.status !== 0) {
+      console.warn("[vercel-build] WARN: generate-docs-markdown failed", gen.stderr || gen.stdout);
+    } else {
+      console.log("[vercel-build] docs markdown siblings refreshed");
+    }
+  } catch (err) {
+    console.warn("[vercel-build] WARN: could not refresh docs markdown", err?.message || err);
+  }
   await copyDirRecursive(docsDir, join(stage, "docs"));
   console.log("[vercel-build] docs/ copied");
 } catch {

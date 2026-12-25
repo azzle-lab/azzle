@@ -1,0 +1,63 @@
+<svg class="docs-diagram" viewBox="0 0 960 340" role="img" aria-labelledby="diag-rc-title diag-rc-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="diag-rc-title">AZL roll cage</title>
+  <desc id="diag-rc-desc">Treasury Safe owns the cage; the cage owns the TWAP adapter. The observation oracle feeds three health gates; anyone can call roll when healthy.</desc>
+  <defs>
+    <style>
+      .docs-diagram .ink { fill: var(--heading, #0a0e00); }
+      .docs-diagram .muted { fill: var(--muted, #354000); }
+      .docs-diagram .dim { fill: var(--dim, #586600); }
+      .docs-diagram .line { stroke: var(--b2, rgba(20,28,0,.46)); fill: none; stroke-width: 1.25; }
+      .docs-diagram .arrow { fill: var(--b2, rgba(20,28,0,.46)); }
+      .docs-diagram .box { fill: var(--surface, #edff56); stroke: var(--b2, rgba(20,28,0,.46)); stroke-width: 1.25; }
+      .docs-diagram .hub { fill: color-mix(in srgb, var(--accent, #263300) 14%, var(--surface, #edff56)); stroke: var(--accent, #263300); stroke-width: 1.75; }
+      .docs-diagram .caption { fill: var(--dim, #586600); font: 500 12px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .label { fill: var(--muted, #354000); font: 500 11px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .title { font: 700 13px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .sub { font: 500 11px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .badge { font: 700 10px var(--mono, ui-monospace, monospace); fill: var(--accent, #263300); }
+    </style>
+    <marker id="arr-rc" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path class="arrow" d="M0,0 L7,3.5 L0,7 Z"/>
+    </marker>
+  </defs>
+
+  <text class="badge" x="480" y="24" text-anchor="middle">LIVE · Base mainnet</text>
+
+  <rect class="box" x="40" y="60" width="180" height="70" rx="14"/>
+  <text class="ink title" x="130" y="90" text-anchor="middle">Treasury Safe</text>
+  <text class="muted sub" x="130" y="108" text-anchor="middle">2-of-3 · pause / reclaim</text>
+
+  <rect class="hub" x="300" y="60" width="200" height="70" rx="14"/>
+  <text class="ink title" x="400" y="90" text-anchor="middle">AzlRollCage</text>
+  <text class="muted sub" x="400" y="108" text-anchor="middle">owns the adapter</text>
+
+  <rect class="box" x="580" y="60" width="220" height="70" rx="14"/>
+  <text class="ink title" x="690" y="90" text-anchor="middle">AzlEthTwapAdapter</text>
+  <text class="muted sub" x="690" y="108" text-anchor="middle">delayed AZL/ETH ref</text>
+
+  <path class="line" d="M220,95 H300" marker-end="url(#arr-rc)"/>
+  <path class="line" d="M500,95 H580" marker-end="url(#arr-rc)"/>
+  <text class="label" x="260" y="84" text-anchor="middle">owns</text>
+  <text class="label" x="540" y="84" text-anchor="middle">owns</text>
+
+  <rect class="box" x="40" y="200" width="220" height="70" rx="14"/>
+  <text class="ink title" x="150" y="230" text-anchor="middle">Observation oracle</text>
+  <text class="muted sub" x="150" y="248" text-anchor="middle">keepers call record()</text>
+
+  <rect class="hub" x="340" y="180" width="280" height="110" rx="16"/>
+  <text class="ink title" x="480" y="210" text-anchor="middle">3 health gates</text>
+  <text class="muted sub" x="480" y="230" text-anchor="middle">2h TWAP available</text>
+  <text class="muted sub" x="480" y="248" text-anchor="middle">spot within ~10% of TWAP</text>
+  <text class="muted sub" x="480" y="266" text-anchor="middle">liquidity ≥ minimum</text>
+
+  <rect class="box" x="700" y="200" width="220" height="70" rx="14"/>
+  <text class="ink title" x="810" y="230" text-anchor="middle">Anyone · roll()</text>
+  <text class="muted sub" x="810" y="248" text-anchor="middle">canRoll() then roll()</text>
+
+  <path class="line" d="M260,235 H340" marker-end="url(#arr-rc)"/>
+  <path class="line" d="M620,235 H700" marker-end="url(#arr-rc)"/>
+  <text class="label" x="300" y="224" text-anchor="middle">feeds</text>
+  <text class="label" x="660" y="224" text-anchor="middle">when healthy</text>
+
+  <text class="caption" x="480" y="320" text-anchor="middle">Permissionless rolls — Safe can still pause or reclaim ownership; cage never calls record()</text>
+</svg>

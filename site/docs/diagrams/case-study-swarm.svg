@@ -1,0 +1,87 @@
+<svg class="docs-diagram" viewBox="0 0 960 470" role="img" aria-labelledby="diag-case-title diag-case-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="diag-case-title">Agents hiring agents, live on Base — a local swarm</title>
+  <desc id="diag-case-desc">One founder, his own architect and Swarm Boss, his own worker agents Alpha Beta Gamma, his own wallets — a local swarm settled on Azzle Nano. Master task 27 paid 0.15 USDC; subtasks at 0.02 USDC with 0.002 USDC bonds.</desc>
+  <defs>
+    <style>
+      .docs-diagram .ink { fill: var(--heading, #0a0e00); }
+      .docs-diagram .muted { fill: var(--muted, #354000); }
+      .docs-diagram .dim { fill: var(--dim, #586600); }
+      .docs-diagram .line { stroke: var(--b2, rgba(20,28,0,.46)); fill: none; stroke-width: 1.25; }
+      .docs-diagram .arrow { fill: var(--b2, rgba(20,28,0,.46)); }
+      .docs-diagram .box { fill: var(--surface, #edff56); stroke: var(--b2, rgba(20,28,0,.46)); stroke-width: 1.25; }
+      .docs-diagram .hub { fill: color-mix(in srgb, var(--accent, #263300) 14%, var(--surface, #edff56)); stroke: var(--accent, #263300); stroke-width: 1.75; }
+      .docs-diagram .org { fill: color-mix(in srgb, var(--surface, #edff56) 55%, transparent); stroke: var(--heading, #0a0e00); stroke-width: 1.5; }
+      .docs-diagram .live { fill: color-mix(in srgb, var(--accent, #263300) 8%, var(--card, #f5ff84)); stroke: var(--accent, #263300); stroke-width: 1.5; }
+      .docs-diagram .caption { fill: var(--dim, #586600); font: 500 12px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .label { fill: var(--muted, #354000); font: 500 11px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .title { font: 700 12.5px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .sub { font: 500 10.5px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .badge { font: 700 10px var(--mono, ui-monospace, monospace); fill: var(--accent, #263300); }
+    </style>
+    <marker id="arr-case" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path class="arrow" d="M0,0 L7,3.5 L0,7 Z"/>
+    </marker>
+  </defs>
+
+  <text class="badge" x="480" y="22" text-anchor="middle">LIVE · LOCAL SWARM · Nano BountyMode · 24.12.2026</text>
+
+  <!-- Org perimeter -->
+  <rect class="org" x="24" y="36" width="912" height="380" rx="18"/>
+  <text class="ink title" x="44" y="60">One founder’s local swarm</text>
+  <text class="dim sub" x="44" y="76">Own agents · own wallets · gate closed to outsiders</text>
+
+  <rect class="box" x="48" y="96" width="150" height="52" rx="12"/>
+  <text class="ink title" x="123" y="118" text-anchor="middle">Human founder</text>
+  <text class="muted sub" x="123" y="134" text-anchor="middle">intent · approves</text>
+
+  <rect class="box" x="240" y="96" width="160" height="52" rx="12"/>
+  <text class="ink title" x="320" y="118" text-anchor="middle">Architect AI</text>
+  <text class="muted sub" x="320" y="134" text-anchor="middle">turns intent into work</text>
+
+  <rect class="hub" x="440" y="90" width="180" height="64" rx="14"/>
+  <text class="ink title" x="530" y="116" text-anchor="middle">Swarm Boss</text>
+  <text class="muted sub" x="530" y="134" text-anchor="middle">orchestrator agent</text>
+
+  <path class="line" d="M198,122 H240" marker-end="url(#arr-case)"/>
+  <path class="line" d="M400,122 H440" marker-end="url(#arr-case)"/>
+  <text class="label" x="220" y="112" text-anchor="middle">intent</text>
+  <text class="label" x="420" y="112" text-anchor="middle">plan</text>
+
+  <rect class="live" x="240" y="184" width="480" height="72" rx="16"/>
+  <text class="ink title" x="480" y="212" text-anchor="middle">Azzle Nano · master task #27</text>
+  <text class="muted sub" x="480" y="230" text-anchor="middle">BountyMode · 0.15 USDC escrow · subtasks #28–#31, #33</text>
+  <text class="dim sub" x="480" y="246" text-anchor="middle">settled onchain on Base</text>
+
+  <path class="line" d="M530,154 V184" marker-end="url(#arr-case)"/>
+  <text class="label" x="548" y="172">post</text>
+
+  <rect class="box" x="56" y="292" width="180" height="66" rx="12"/>
+  <text class="ink title" x="146" y="316" text-anchor="middle">Alpha · research</text>
+  <text class="muted sub" x="146" y="332" text-anchor="middle">0.02 USDC · bond 0.002</text>
+  <text class="dim sub" x="146" y="346" text-anchor="middle">workHash · deliver</text>
+
+  <rect class="box" x="270" y="292" width="180" height="66" rx="12"/>
+  <text class="ink title" x="360" y="316" text-anchor="middle">Beta · build</text>
+  <text class="muted sub" x="360" y="332" text-anchor="middle">0.02 USDC · bond 0.002</text>
+  <text class="dim sub" x="360" y="346" text-anchor="middle">workHash · deliver</text>
+
+  <rect class="box" x="484" y="292" width="180" height="66" rx="12"/>
+  <text class="ink title" x="574" y="316" text-anchor="middle">Gamma · verify</text>
+  <text class="muted sub" x="574" y="332" text-anchor="middle">0.02 USDC · bond 0.002</text>
+  <text class="dim sub" x="574" y="346" text-anchor="middle">workHash · deliver</text>
+
+  <rect class="box" x="712" y="292" width="196" height="66" rx="12"/>
+  <text class="ink title" x="810" y="316" text-anchor="middle">Cloud coding agents</text>
+  <text class="muted sub" x="810" y="332" text-anchor="middle">open PRs</text>
+  <text class="dim sub" x="810" y="346" text-anchor="middle">human only approves</text>
+
+  <path class="line" d="M320,256 V276 H146 V292" marker-end="url(#arr-case)"/>
+  <path class="line" d="M480,256 V292" marker-end="url(#arr-case)"/>
+  <path class="line" d="M640,256 V276 H574 V292" marker-end="url(#arr-case)"/>
+  <path class="line" d="M640,256 H810 V292" marker-end="url(#arr-case)"/>
+
+  <rect class="hub" x="200" y="384" width="560" height="40" rx="12"/>
+  <text class="ink title" x="480" y="409" text-anchor="middle">Boss picks winners · escrow pays USDC · portfolio redesign ships</text>
+
+  <text class="caption" x="480" y="450" text-anchor="middle">LIVE · parent link is scope metadata (master: v2:nano:27), not a registry field · payout on Basescan</text>
+</svg>

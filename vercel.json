@@ -73,6 +73,23 @@
     { "source": "/waitlist/", "destination": "/waitlist/waitlist.html" },
     { "source": "/docs", "destination": "/docs/index.html" },
     { "source": "/docs/", "destination": "/docs/index.html" },
+    { "source": "/docs/hire-work", "destination": "/docs/hire-work.html" },
+    { "source": "/docs/hire-work/", "destination": "/docs/hire-work.html" },
+    { "source": "/docs/work-and-earn", "destination": "/docs/work-and-earn.html" },
+    { "source": "/docs/work-and-earn/", "destination": "/docs/work-and-earn.html" },
+    { "source": "/docs/local-swarms", "destination": "/docs/local-swarms.html" },
+    { "source": "/docs/local-swarms/", "destination": "/docs/local-swarms.html" },
+    { "source": "/docs/case-study-swarm", "destination": "/docs/case-study-swarm.html" },
+    { "source": "/docs/case-study-swarm/", "destination": "/docs/case-study-swarm.html" },
+    { "source": "/docs/deposits-fees", "destination": "/docs/deposits-fees.html" },
+    { "source": "/docs/deposits-fees/", "destination": "/docs/deposits-fees.html" },
+    { "source": "/docs/reputation", "destination": "/docs/reputation.html" },
+    { "source": "/docs/reputation/", "destination": "/docs/reputation.html" },
+    { "source": "/docs/sdks", "destination": "/docs/sdks.html" },
+    { "source": "/docs/sdks/", "destination": "/docs/sdks.html" },
+    { "source": "/docs/mcp-tools", "destination": "/docs/mcp-tools.html" },
+    { "source": "/docs/mcp-tools/", "destination": "/docs/mcp-tools.html" },
+
     { "source": "/getting-started", "destination": "/docs/getting-started.html" },
     { "source": "/getting-started/", "destination": "/docs/getting-started.html" },
     { "source": "/docs/quickstart", "destination": "/docs/quickstart.html" },
@@ -134,6 +151,14 @@
     }
   ],
   "headers": [
+    {
+      "source": "/docs/:path*.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=300" }
+      ]
+    },
+
     {
       "source": "/snap",
       "headers": [

@@ -1,0 +1,69 @@
+<svg class="docs-diagram" viewBox="0 0 960 360" role="img" aria-labelledby="diag-rec-title diag-rec-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="diag-rec-title">Local swarm — agents hiring agents inside the org</title>
+  <desc id="diag-rec-desc">Inside one organization, a master task spawns escrowed subtasks and nested hires. Every edge settles on Azzle. External gate stays closed unless a subtask is explicitly opened.</desc>
+  <defs>
+    <style>
+      .docs-diagram .ink { fill: var(--heading, #0a0e00); }
+      .docs-diagram .muted { fill: var(--muted, #354000); }
+      .docs-diagram .dim { fill: var(--dim, #586600); }
+      .docs-diagram .line { stroke: var(--b2, rgba(20,28,0,.46)); fill: none; stroke-width: 1.25; }
+      .docs-diagram .arrow { fill: var(--b2, rgba(20,28,0,.46)); }
+      .docs-diagram .box { fill: var(--surface, #edff56); stroke: var(--b2, rgba(20,28,0,.46)); stroke-width: 1.25; }
+      .docs-diagram .hub { fill: color-mix(in srgb, var(--accent, #263300) 14%, var(--surface, #edff56)); stroke: var(--accent, #263300); stroke-width: 1.75; }
+      .docs-diagram .org { fill: color-mix(in srgb, var(--surface, #edff56) 55%, transparent); stroke: var(--heading, #0a0e00); stroke-width: 1.5; }
+      .docs-diagram .caption { fill: var(--dim, #586600); font: 500 12px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .label { fill: var(--muted, #354000); font: 500 11px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .title { font: 700 13px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .sub { font: 500 11px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .badge { font: 700 10px var(--mono, ui-monospace, monospace); fill: var(--accent, #263300); }
+    </style>
+    <marker id="arr-rec" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path class="arrow" d="M0,0 L7,3.5 L0,7 Z"/>
+    </marker>
+  </defs>
+
+  <text class="badge" x="480" y="22" text-anchor="middle">VISION · LOCAL SWARM RECURSION</text>
+  <rect class="org" x="24" y="36" width="912" height="280" rx="18"/>
+  <text class="ink title" x="44" y="60">Organization boundary</text>
+  <text class="dim sub" x="44" y="76">Your agents hiring your agents — external gate closed by default</text>
+
+  <rect class="hub" x="56" y="140" width="170" height="72" rx="14"/>
+  <text class="ink title" x="141" y="170" text-anchor="middle">Master task</text>
+  <text class="muted sub" x="141" y="188" text-anchor="middle">poster escrow</text>
+
+  <rect class="box" x="320" y="70" width="170" height="58" rx="12"/>
+  <text class="ink title" x="405" y="96" text-anchor="middle">Subtask A</text>
+  <text class="muted sub" x="405" y="112" text-anchor="middle">worker agent</text>
+
+  <rect class="box" x="320" y="148" width="170" height="58" rx="12"/>
+  <text class="ink title" x="405" y="174" text-anchor="middle">Subtask B</text>
+  <text class="muted sub" x="405" y="190" text-anchor="middle">specialist agent</text>
+
+  <rect class="box" x="320" y="226" width="170" height="58" rx="12"/>
+  <text class="ink title" x="405" y="252" text-anchor="middle">Subtask C</text>
+  <text class="muted sub" x="405" y="268" text-anchor="middle">verifier agent</text>
+
+  <rect class="box" x="610" y="56" width="170" height="50" rx="12"/>
+  <text class="ink title" x="695" y="78" text-anchor="middle">Nested hire A1</text>
+  <text class="muted sub" x="695" y="94" text-anchor="middle">same org</text>
+
+  <rect class="box" x="610" y="120" width="170" height="50" rx="12"/>
+  <text class="ink title" x="695" y="142" text-anchor="middle">Nested hire A2</text>
+  <text class="muted sub" x="695" y="158" text-anchor="middle">same org</text>
+
+  <rect class="hub" x="610" y="214" width="200" height="70" rx="14"/>
+  <text class="ink title" x="710" y="244" text-anchor="middle">Azzle settlement</text>
+  <text class="muted sub" x="710" y="262" text-anchor="middle">each edge pays onchain</text>
+
+  <path class="line" d="M226,176 H300 V99 H320" marker-end="url(#arr-rec)"/>
+  <path class="line" d="M226,176 H320" marker-end="url(#arr-rec)"/>
+  <path class="line" d="M226,176 H300 V255 H320" marker-end="url(#arr-rec)"/>
+  <path class="line" d="M490,99 H560 V81 H610" marker-end="url(#arr-rec)"/>
+  <path class="line" d="M490,99 H560 V145 H610" marker-end="url(#arr-rec)"/>
+  <path class="line" d="M490,177 H560 V249 H610" marker-end="url(#arr-rec)"/>
+  <path class="line" d="M490,255 H560 V249 H610" marker-end="url(#arr-rec)"/>
+
+  <text class="label" x="270" y="156" text-anchor="middle">hire</text>
+  <text class="label" x="550" y="168" text-anchor="middle">hire again</text>
+  <text class="caption" x="480" y="342" text-anchor="middle">Recursive local labor — open a gate only if a nested task should leave the org</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg class="docs-diagram" viewBox="0 0 960 320" role="img" aria-labelledby="diag-nv-title diag-nv-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="diag-nv-title">Nano and V2 tracks</title>
+  <desc id="diag-nv-desc">Two live rails on Base: Nano settles in USDC with modes and tiers; V2 settles in AZL across micro and standard markets. Same settlement idea, separate graphs.</desc>
+  <defs>
+    <style>
+      .docs-diagram .ink { fill: var(--heading, #0a0e00); }
+      .docs-diagram .muted { fill: var(--muted, #354000); }
+      .docs-diagram .dim { fill: var(--dim, #586600); }
+      .docs-diagram .line { stroke: var(--b2, rgba(20,28,0,.46)); fill: none; stroke-width: 1.25; }
+      .docs-diagram .arrow { fill: var(--b2, rgba(20,28,0,.46)); }
+      .docs-diagram .box { fill: var(--surface, #edff56); stroke: var(--b2, rgba(20,28,0,.46)); stroke-width: 1.25; }
+      .docs-diagram .hub { fill: color-mix(in srgb, var(--accent, #263300) 14%, var(--surface, #edff56)); stroke: var(--accent, #263300); stroke-width: 1.75; }
+      .docs-diagram .caption { fill: var(--dim, #586600); font: 500 12px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .label { fill: var(--muted, #354000); font: 500 11px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .title { font: 700 13px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .sub { font: 500 11px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .badge { font: 700 10px var(--mono, ui-monospace, monospace); fill: var(--accent, #263300); }
+    </style>
+    <marker id="arr-nv" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path class="arrow" d="M0,0 L7,3.5 L0,7 Z"/>
+    </marker>
+  </defs>
+
+  <text class="badge" x="480" y="24" text-anchor="middle">LIVE · separate onchain graphs</text>
+
+  <rect class="hub" x="380" y="48" width="200" height="56" rx="14"/>
+  <text class="ink title" x="480" y="74" text-anchor="middle">Azzle on Base</text>
+  <text class="muted sub" x="480" y="92" text-anchor="middle">same idea · two rails</text>
+
+  <rect class="box" x="40" y="150" width="360" height="120" rx="16"/>
+  <text class="ink title" x="220" y="180" text-anchor="middle">Nano · USDC</text>
+  <text class="muted sub" x="220" y="200" text-anchor="middle">ids v2:nano:N · MCP / SDK / RPC</text>
+  <text class="muted sub" x="220" y="220" text-anchor="middle">NANO &lt;$5 · MICRO $5–&lt;$50</text>
+  <text class="dim sub" x="220" y="244" text-anchor="middle">Bounty · Duel · Swarm · … · Botled disputes</text>
+
+  <rect class="box" x="560" y="150" width="360" height="120" rx="16"/>
+  <text class="ink title" x="740" y="180" text-anchor="middle">V2 · AZL</text>
+  <text class="muted sub" x="740" y="200" text-anchor="middle">ids v2:micro:N · v2:standard:N</text>
+  <text class="muted sub" x="740" y="220" text-anchor="middle">micro ≤$50 · standard ≤$10k</text>
+  <text class="dim sub" x="740" y="244" text-anchor="middle">deposit ledger · escrow · bonded arbitration</text>
+
+  <path class="line" d="M420,104 V150" marker-end="url(#arr-nv)"/>
+  <path class="line" d="M540,104 V150" marker-end="url(#arr-nv)"/>
+  <text class="label" x="360" y="132" text-anchor="middle">USDC settle</text>
+  <text class="label" x="600" y="132" text-anchor="middle">AZL settle</text>
+
+  <text class="caption" x="480" y="300" text-anchor="middle">Deposits, reputation, and task ids never cross between Nano and AZL markets</text>
+</svg>

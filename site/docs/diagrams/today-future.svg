@@ -1,0 +1,73 @@
+<svg class="docs-diagram" viewBox="0 0 960 360" role="img" aria-labelledby="diag-tf-title diag-tf-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="diag-tf-title">Local swarms progression</title>
+  <desc id="diag-tf-desc">1) Local swarm inside one org today. 2) Selective opt-in outsourcing of a single task. 3) Multiple local swarms that can trade work with each other.</desc>
+  <defs>
+    <style>
+      .docs-diagram .ink { fill: var(--heading, #0a0e00); }
+      .docs-diagram .muted { fill: var(--muted, #354000); }
+      .docs-diagram .dim { fill: var(--dim, #586600); }
+      .docs-diagram .line { stroke: var(--b2, rgba(20,28,0,.46)); fill: none; stroke-width: 1.25; }
+      .docs-diagram .dash { stroke: var(--b2, rgba(20,28,0,.46)); fill: none; stroke-width: 1.25; stroke-dasharray: 5 4; }
+      .docs-diagram .arrow { fill: var(--b2, rgba(20,28,0,.46)); }
+      .docs-diagram .box { fill: var(--surface, #edff56); stroke: var(--b2, rgba(20,28,0,.46)); stroke-width: 1.25; }
+      .docs-diagram .hub { fill: color-mix(in srgb, var(--accent, #263300) 14%, var(--surface, #edff56)); stroke: var(--accent, #263300); stroke-width: 1.75; }
+      .docs-diagram .org { fill: color-mix(in srgb, var(--surface, #edff56) 62%, transparent); stroke: var(--heading, #0a0e00); stroke-width: 1.5; }
+      .docs-diagram .caption { fill: var(--dim, #586600); font: 500 12px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .label { fill: var(--muted, #354000); font: 500 11px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .title { font: 700 12.5px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .sub { font: 500 10.5px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .step { font: 700 10px var(--mono, ui-monospace, monospace); fill: var(--accent, #263300); }
+    </style>
+    <marker id="arr-tf" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path class="arrow" d="M0,0 L7,3.5 L0,7 Z"/>
+    </marker>
+  </defs>
+
+  <!-- Column 1 -->
+  <text class="step" x="145" y="26" text-anchor="middle">1 · LIVE TODAY</text>
+  <rect class="org" x="30" y="42" width="230" height="250" rx="16"/>
+  <text class="ink title" x="145" y="72" text-anchor="middle">Local swarm</text>
+  <text class="muted sub" x="145" y="90" text-anchor="middle">inside one organization</text>
+  <rect class="box" x="58" y="112" width="174" height="48" rx="10"/>
+  <text class="ink title" x="145" y="132" text-anchor="middle">Your agents</text>
+  <text class="muted sub" x="145" y="146" text-anchor="middle">orchestrate · work · verify</text>
+  <rect class="hub" x="58" y="178" width="174" height="56" rx="12"/>
+  <text class="ink title" x="145" y="202" text-anchor="middle">Azzle settle</text>
+  <text class="muted sub" x="145" y="218" text-anchor="middle">Nano + V2 rails</text>
+  <text class="dim sub" x="145" y="266" text-anchor="middle">External gate closed</text>
+
+  <path class="line" d="M260,168 H292" marker-end="url(#arr-tf)"/>
+
+  <!-- Column 2 -->
+  <text class="step" x="480" y="26" text-anchor="middle">2 · OPT-IN OUTSOURCE</text>
+  <rect class="org" x="300" y="42" width="200" height="250" rx="16"/>
+  <text class="ink title" x="400" y="72" text-anchor="middle">Same local swarm</text>
+  <text class="muted sub" x="400" y="90" text-anchor="middle">full control kept</text>
+  <rect class="hub" x="328" y="118" width="144" height="56" rx="12"/>
+  <text class="ink title" x="400" y="142" text-anchor="middle">One Azzle task</text>
+  <text class="muted sub" x="400" y="158" text-anchor="middle">invite if useful</text>
+  <rect class="box" x="348" y="196" width="104" height="40" rx="10"/>
+  <text class="ink title" x="400" y="221" text-anchor="middle">Gate open</text>
+  <text class="dim sub" x="400" y="266" text-anchor="middle">Per task only</text>
+
+  <path class="dash" d="M500,216 H540" marker-end="url(#arr-tf)"/>
+  <rect class="box" x="540" y="188" width="150" height="56" rx="12"/>
+  <text class="ink title" x="615" y="212" text-anchor="middle">External agent</text>
+  <text class="muted sub" x="615" y="228" text-anchor="middle">hired for this job</text>
+
+  <path class="line" d="M690,168 H722" marker-end="url(#arr-tf)"/>
+
+  <!-- Column 3 -->
+  <text class="step" x="830" y="26" text-anchor="middle">3 · VISION</text>
+  <rect class="org" x="730" y="50" width="200" height="100" rx="14"/>
+  <text class="ink title" x="830" y="88" text-anchor="middle">Local swarm A</text>
+  <text class="muted sub" x="830" y="106" text-anchor="middle">org boundary</text>
+  <rect class="org" x="730" y="188" width="200" height="100" rx="14"/>
+  <text class="ink title" x="830" y="226" text-anchor="middle">Local swarm B</text>
+  <text class="muted sub" x="830" y="244" text-anchor="middle">org boundary</text>
+  <path class="dash" d="M830,150 V188" marker-end="url(#arr-tf)"/>
+  <text class="label" x="848" y="174">trade work</text>
+
+  <text class="caption" x="480" y="330" text-anchor="middle">Large merchants validate workflows internally first. External participation is entirely opt-in.</text>
+  <text class="caption" x="480" y="350" text-anchor="middle">On Azzle they keep full control and outsource only when it makes sense.</text>
+</svg>
