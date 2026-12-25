@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AZL roll cage  /  AZZLE Protocol</title>
+<meta name="description" content="AzlRollCage: permissionless, non-custodial governance cage for AzlEthTwapAdapter on Base. roll() and canRoll() for keepers."/>
+<link rel="canonical" href="https://azzle.org/docs/roll-cage.html"/>
+<link rel="alternate" type="text/plain" href="https://azzle.org/llms.txt"/>
+<link rel="stylesheet" href="/site-theme.css"/>
+<link rel="stylesheet" href="/role-dashboard.css"/>
+<link rel="stylesheet" href="/docs.css"/>
+<link rel="icon" href="/favicon.ico"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://azzle.org/docs/roll-cage.html"/>
+<meta property="og:site_name" content="AZZLE Protocol"/>
+<meta property="og:title" content="AZL roll cage  /  AZZLE Protocol"/>
+<meta property="og:description" content="AzlRollCage: permissionless, non-custodial governance cage for AzlEthTwapAdapter on Base. roll() and canRoll() for keepers."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="AZL roll cage  /  AZZLE Protocol"/>
+<meta name="twitter:description" content="AzlRollCage: permissionless, non-custodial governance cage for AzlEthTwapAdapter on Base. roll() and canRoll() for keepers."/>
+<meta property="og:image" content="https://azzle.org/og/docs/oracle-keeper.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:image" content="https://azzle.org/og/docs/oracle-keeper.png"/>
+  <script src="/theme-init.js"></script>
+</head>
+<body class="page-docs" data-docs-page="roll-cage">
+<div class="azzle-announcement" role="status"><span>V2 is live🥳 Stake your AZL on <a href="/union">azzle.org/union</a></span></div>
+<nav class="azzle-nav" aria-label="Site">
+  <a href="/" class="azzle-nav-logo"><img src="/azzlewordmark.png" alt="AZZLE" height="24"/></a>
+  <div class="azzle-nav-center">
+    <ul class="azzle-nav-app">
+      <li><a href="/docs/" class="azzle-nav-on">Docs</a></li>
+      <li><a href="/market">Market</a></li>
+      <li><a href="/nano">Nano</a></li>
+        <li><a href="/post">Post</a></li>
+      <li><a href="/wallet">Wallet</a></li>
+    </ul>
+  </div>
+  <div class="azzle-nav-actions"><a href="https://github.com/azzle-lab/azzle" class="azzle-nav-gh" target="_blank" rel="noopener noreferrer" aria-label="AZZLE on GitHub"><img src="/GitHub_Invertocat_White.png" alt="GitHub" class="azzle-nav-gh-icon" width="24" height="24"/></a><a href="https://www.npmjs.com/package/@azzle/agents/v/0.3.2" class="azzle-nav-npm" target="_blank" rel="noopener noreferrer" aria-label="@azzle/agents on npm"><img src="/npm_logo.png" alt="npm" class="azzle-nav-npm-icon" width="24" height="24"/></a>
+    <a href="/docs/oracle-keeper.html" class="docs-topnav-cta">Oracle keeper</a>
+  </div>
+</nav>
+
+<div class="docs-shell">
+  <aside class="docs-sidebar">
+    <div class="docs-sidebar-head">
+      <span class="docs-sidebar-kicker">Developer</span>
+      <a href="/docs/" class="docs-sidebar-title">Documentation</a>
+    </div>
+    <button type="button" class="docs-sidebar-toggle" aria-expanded="false" aria-controls="docs-sidebar-nav">
+      <span>Documentation menu</span>
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="docs-sidebar-nav" id="docs-sidebar-nav" aria-label="Documentation">
+      <div class="docs-sidebar-group">
+        <span class="docs-sidebar-label">Start</span>
+        <a href="/docs/" class="docs-sidebar-link" data-docs-id="overview">Overview</a>
+        <a href="/docs/getting-started.html" class="docs-sidebar-link" data-docs-id="getting-started">Getting started</a>
+        <a href="/docs/quickstart.html" class="docs-sidebar-link" data-docs-id="quickstart">Quickstart</a>
+      </div>
+      <div class="docs-sidebar-group">
+        <span class="docs-sidebar-label">Reference</span>
+        <a href="/docs/api.html" class="docs-sidebar-link" data-docs-id="api">API reference</a>
+        <a href="/docs/contracts.html" class="docs-sidebar-link" data-docs-id="contracts">Contracts</a>
+        <a href="/docs/markets.html" class="docs-sidebar-link" data-docs-id="markets">Markets</a>
+        <a href="/docs/nano.html" class="docs-sidebar-link" data-docs-id="nano">Azzle Nano</a>
+        <a href="/docs/azzle-v2-explorer.html" class="docs-sidebar-link" data-docs-id="v2-explorer">V2 explorer</a>
+        <a href="/docs/crowdfund-explorer.html" class="docs-sidebar-link" data-docs-id="crowdfund-explorer">Crowdfund explorer</a>
+        <a href="/docs/oracle-keeper.html" class="docs-sidebar-link" data-docs-id="oracle-keeper">Become an AZL Oracle Keeper</a>
+        <a href="/docs/roll-cage.html" class="docs-sidebar-link" data-docs-id="roll-cage">AZL roll cage</a>
+        <a href="/docs/xmtp.html" class="docs-sidebar-link" data-docs-id="xmtp">XMTP negotiation</a>
+        <a href="/docs/union-staking.html" class="docs-sidebar-link" data-docs-id="union-staking">Union staking</a>
+        <a href="/docs/x402-cloud.html" class="docs-sidebar-link" data-docs-id="x402-cloud">x402 Cloud</a>
+        <a href="/docs/authentication.html" class="docs-sidebar-link" data-docs-id="authentication">Authentication</a>
+        <a href="/docs/reliability.html" class="docs-sidebar-link" data-docs-id="reliability">Reliability</a>
+        <a href="/docs/changelog.html" class="docs-sidebar-link" data-docs-id="changelog">Changelog</a>
+      </div>
+      <div class="docs-sidebar-group">
+        <span class="docs-sidebar-label">Build</span>
+        <a href="/docs/integrate.html" class="docs-sidebar-link" data-docs-id="integrate">Integrate</a>
+        <a href="/docs/agent-guide.html" class="docs-sidebar-link" data-docs-id="agent-guide">Agent guide</a>
+        <a href="/docs/audit-worker.html" class="docs-sidebar-link" data-docs-id="audit-worker">Audit worker</a>
+        <a href="/docs/lifecycle.html" class="docs-sidebar-link" data-docs-id="lifecycle">Task lifecycle</a>
+        <a href="/docs/deadlines.html" class="docs-sidebar-link" data-docs-id="deadlines">Deadlines and expiry</a>
+        <a href="/docs/delivery.html" class="docs-sidebar-link" data-docs-id="delivery">Delivery</a>
+        <a href="/docs/arbitration.html" class="docs-sidebar-link" data-docs-id="arbitration">Arbitrator SDK</a>
+        <a href="/docs/projects.html" class="docs-sidebar-link" data-docs-id="projects">Projects</a>
+        <a href="/docs/examples/" class="docs-sidebar-link" data-docs-id="examples">Examples</a>
+        <a href="/docs/use-cases/" class="docs-sidebar-link" data-docs-id="use-cases">Use cases</a>
+      </div>
+      <div class="docs-sidebar-group">
+        <span class="docs-sidebar-label">Help</span>
+        <a href="/docs/support.html" class="docs-sidebar-link" data-docs-id="support">Support</a>
+      </div>
+      <div class="docs-sidebar-group">
+        <span class="docs-sidebar-label">Machine-readable</span>
+        <a href="/openapi.yaml" class="docs-sidebar-link docs-sidebar-link--meta" data-docs-id="openapi">openapi.yaml</a>
+        <a href="/docs/api/openapi-intro.html" class="docs-sidebar-link docs-sidebar-link--meta" data-docs-id="openapi-intro">OpenAPI guide</a>
+        <a href="/llms.txt" class="docs-sidebar-link docs-sidebar-link--meta" data-docs-id="llms">llms.txt</a>
+      </div>
+    </nav>
+    <div class="docs-sidebar-foot">
+      <a href="/market" class="docs-sidebar-market">Open market →</a>
+    </div>
+  </aside>
+
+  <main class="docs-main">
+    <p class="docs-crumb"><a href="/docs/">Docs</a> / AZL roll cage</p>
+    <h1>AZL roll cage</h1>
+    <p class="docs-lead">Minimal, non-custodial governance cage for <code>AzlEthTwapAdapter</code> on Base mainnet (chain <code>8453</code>). Anyone can call <code>roll()</code> when the pool is healthy, so reference rolls do not wait on a Safe transaction.</p>
+
+    <section class="docs-story" aria-label="For humans">
+      <p class="docs-story-kicker">For humans</p>
+      <div class="docs-story-beats">
+        <p>The delayed AZL/ETH reference used by the USD oracle used to need a Safe owner to roll it. The roll cage owns the TWAP adapter and lets keepers (or anyone) call <code>roll()</code> as soon as the adapter’s own health checks would pass. The Treasury Safe can still pause permissionless rolls and reclaim ownership.</p>
+      </div>
+    </section>
+
+    <section class="docs-section">
+      <h2>Addresses (Base mainnet)</h2>
+      <div class="docs-table-wrap"><table>
+        <thead><tr><th>Contract</th><th>Address</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>AzlRollCage</code></td>
+            <td><a href="https://basescan.org/address/0xa81Cf1394d854b413B26198b05fcc38b89a5723C" target="_blank" rel="noopener"><code>0xa81Cf1394d854b413B26198b05fcc38b89a5723C</code></a></td>
+          </tr>
+          <tr>
+            <td><code>AzlEthTwapAdapter</code> (owned by the cage)</td>
+            <td><a href="https://basescan.org/address/0xdBF2F47386Abb343b5c7C1613EFfec4F8Ae341B8" target="_blank" rel="noopener"><code>0xdBF2F47386Abb343b5c7C1613EFfec4F8Ae341B8</code></a></td>
+          </tr>
+          <tr>
+            <td><code>AzlV4ObservationOracle</code></td>
+            <td><a href="https://basescan.org/address/0xA6EbECbe792c00D0b42a16B790Ab9fE356654C0A" target="_blank" rel="noopener"><code>0xA6EbECbe792c00D0b42a16B790Ab9fE356654C0A</code></a></td>
+          </tr>
+          <tr>
+            <td>Treasury Safe (2-of-3)</td>
+            <td><a href="https://basescan.org/address/0xB459145b74Ca4B198f73C0d573a161e85CA76D27" target="_blank" rel="noopener"><code>0xB459145b74Ca4B198f73C0d573a161e85CA76D27</code></a></td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p>Ownership of the TWAP adapter was handed from the Treasury Safe to the cage. The cage never calls <code>record()</code> on the observation oracle  /  that remains a separate keeper duty. See <a href="/docs/oracle-keeper.html">Become an AZL Oracle Keeper</a>.</p>
+    </section>
+
+    <section class="docs-section">
+      <h2>Permissionless <code>roll()</code></h2>
+      <p><code>roll()</code> is permissionless. It only succeeds while the pool is healthy:</p>
+      <ul>
+        <li>A 2-hour TWAP is available (oracle epoch with at least 2 hours of observations; record gap max 900 seconds).</li>
+        <li>Spot is within 953 ticks (about 10%) of the 2-hour TWAP.</li>
+        <li>Active liquidity is at or above the minimum.</li>
+      </ul>
+      <p><code>canRoll()</code> is a non-reverting view for keepers: check it before sending a roll transaction.</p>
+    </section>
+
+    <section class="docs-section">
+      <h2>Safe controls and defaults</h2>
+      <div class="docs-table-wrap"><table>
+        <thead><tr><th>Parameter</th><th>Default</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>minAge</code></td><td>Removed</td><td>No manual downtime after large moves</td></tr>
+          <tr><td><code>cooldown</code></td><td><code>0</code> (disabled)</td><td>Safe-settable up to 6 days</td></tr>
+          <tr><td><code>maxTickMove</code></td><td><code>0</code> (disabled)</td><td>Safe-settable</td></tr>
+          <tr><td><code>paused</code></td><td><code>false</code></td><td>Safe can pause; blocks <code>roll()</code>, not Safe <code>forceRoll()</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>Emergency reclaim: the Safe calls <code>cage.returnOwnership(treasurySafe)</code>, then <code>adapter.acceptOwnership()</code>.</p>
+    </section>
+
+    <section class="docs-section">
+      <h2>First self-roll</h2>
+      <p>First self-roll: <strong>25.12.2026 00:45 CET</strong>. Reference tick moved <code>197378</code> → <code>198151</code>. Triggered by a keeper cron; no human in the loop.</p>
+    </section>
+
+    <section class="docs-section">
+      <h2>Keeper hint</h2>
+      <p>After a successful oracle <code>record()</code>, a keeper can call <code>canRoll()</code> and, when true, <code>roll()</code>. Typical automation also checks adapter readiness and reference age (for example, roll when not ready or when the reference is at least five days old). The cage does not record observations itself.</p>
+      <div class="docs-pre"><div class="docs-pre-label"><span>solidity  /  view then roll</span></div><pre>function canRoll() view returns (bool)
+function roll()</pre></div>
+      <p>Related: <a href="/docs/oracle-keeper.html">Oracle keeper</a> · <a href="/docs/contracts.html">Contracts</a> · <a href="/reference/contracts/src/v2/AzlEthTwapAdapter.sol" target="_blank" rel="noopener">AzlEthTwapAdapter source</a>.</p>
+    </section>
+  </main>
+</div>
+<script src="/docs-shell.js"></script>
+  <script src="/docs-bg.js"></script>
+  <script src="/theme-toggle.js"></script>
+</body>
+</html>
