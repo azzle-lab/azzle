@@ -10,6 +10,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
 const docsDir = join(root, "site", "docs");
 const fragment = await readFile(join(docsDir, "_sidebar-nav.fragment.html"), "utf8");
+if (/<aside[\s>]/.test(fragment) || /<\/nav>/.test(fragment)) {
+  throw new Error(
+    "_sidebar-nav.fragment.html must be inner nav HTML only (no <aside> or </nav>)"
+  );
+}
 const navRe = /(<nav class="docs-sidebar-nav"[^>]*>)[\s\S]*?(<\/nav>)/;
 
 async function walk(dir) {

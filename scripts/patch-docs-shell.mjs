@@ -5,6 +5,7 @@
 import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildDocsSidebarFragment } from "./docs-sidebar-fragment.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const docsDir = join(root, "site", "docs");
@@ -149,5 +150,6 @@ for (const row of search) {
 }
 
 await writeFile(join(docsDir, "search-index.json"), JSON.stringify(search, null, 2) + "\n");
-await writeFile(join(docsDir, "_sidebar-nav.fragment.html"), SIDEBAR + "\n");
+const fragment = await buildDocsSidebarFragment(root);
+await writeFile(join(docsDir, "_sidebar-nav.fragment.html"), fragment);
 console.log("wrote search-index.json (", search.length, "pages)");
