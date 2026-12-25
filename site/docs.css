@@ -1,6 +1,15 @@
 /* ── Docs layout  /  matches AZZLE dark theme + pill nav ── */
 body.page-docs{
-  padding-top:var(--nav-h);
+  /*
+   * Fixed chrome stack: announcement + site nav. Tab bar sticks under that
+   * stack (not under --nav-h alone, which clips Docs|Contracts|Community).
+   */
+  --docs-announcement-h:var(--azzle-announcement-h,26px);
+  --docs-nav-h:var(--nav-h,64px);
+  --docs-chrome-h:calc(var(--docs-announcement-h) + var(--docs-nav-h));
+  --docs-tabs-h:48px;
+  /* Chrome (announcement+nav) + fixed tab bar. */
+  padding-top:calc(var(--docs-chrome-h) + var(--docs-tabs-h));
   min-height:100vh;
   /*
    * Documentation is intentionally a fixed reading surface. It does not
@@ -250,7 +259,7 @@ body.page-docs .azzle-theme-toggle--floating{display:none}
   width:100%;
   max-width:1440px;
   margin:0 auto;
-  min-height:calc(100vh - var(--nav-h));
+  min-height:calc(100vh - var(--docs-chrome-h));
 }
 
 .docs-sidebar-backdrop{
@@ -260,9 +269,9 @@ body.page-docs .azzle-theme-toggle--floating{display:none}
 /* Sidebar */
 .docs-sidebar{
   position:sticky;
-  top:var(--nav-h);
+  top:var(--docs-chrome-h);
   align-self:start;
-  height:calc(100vh - var(--nav-h));
+  height:calc(100vh - var(--docs-chrome-h));
   padding:20px 12px 28px 16px;
   border-right:1px solid var(--b);
   display:flex;
@@ -463,7 +472,7 @@ body.page-docs .azzle-theme-toggle--floating{display:none}
   margin:0 0 12px;
   padding-top:8px;
   letter-spacing:-.02em;
-  scroll-margin-top:calc(var(--nav-h) + 16px);
+  scroll-margin-top:calc(var(--docs-chrome-h) + var(--docs-tabs-h) + 16px);
 }
 .docs-section h3,
 .docs-main h3{
@@ -471,7 +480,7 @@ body.page-docs .azzle-theme-toggle--floating{display:none}
   font-weight:600;
   color:var(--heading);
   margin:28px 0 8px;
-  scroll-margin-top:calc(var(--nav-h) + 16px);
+  scroll-margin-top:calc(var(--docs-chrome-h) + var(--docs-tabs-h) + 16px);
 }
 .docs-section p,
 .docs-section li,
@@ -499,10 +508,10 @@ body.page-docs .azzle-theme-toggle--floating{display:none}
 /* Right TOC */
 .docs-toc{
   position:sticky;
-  top:calc(var(--nav-h) + 24px);
+  top:calc(var(--docs-chrome-h) + var(--docs-tabs-h) + 24px);
   align-self:start;
   padding:24px 16px 32px 8px;
-  max-height:calc(100vh - var(--nav-h) - 32px);
+  max-height:calc(100vh - var(--docs-chrome-h) - var(--docs-tabs-h) - 32px);
   overflow:auto;
 }
 .docs-toc-label{
@@ -920,7 +929,7 @@ body.page-docs .azzle-theme-toggle--floating{display:none}
   .docs-sidebar-head{display:none}
   .docs-sidebar-toggle{display:flex}
   .docs-sidebar-nav{
-    display:none;position:fixed;top:calc(var(--nav-h) + 48px);left:0;right:0;bottom:0;
+    display:none;position:fixed;top:calc(var(--docs-chrome-h) + var(--docs-tabs-h));left:0;right:0;bottom:0;
     z-index:40;padding:12px 16px 32px;background:var(--surface);overflow:auto;
   }
   .docs-sidebar-nav.open{display:flex}
@@ -935,7 +944,12 @@ body.page-docs .azzle-theme-toggle--floating{display:none}
 @media (max-width:640px){
   :root{--nav-h:92px;--azzle-nav-h:92px;--azzle-announcement-h:30px}
   body.page-docs{
-    padding-top:calc(30px + 54px + env(safe-area-inset-top));
+    /* Docs keeps a compact top chrome on small screens (not --nav-h:92). */
+    --docs-announcement-h:calc(30px + env(safe-area-inset-top,0px));
+    --docs-nav-h:54px;
+    --docs-chrome-h:calc(var(--docs-announcement-h) + var(--docs-nav-h));
+    --docs-tabs-h:41px;
+    padding-top:calc(var(--docs-chrome-h) + var(--docs-tabs-h));
     padding-bottom:0;
   }
   body.page-docs .azzle-announcement{
@@ -949,7 +963,7 @@ body.page-docs .azzle-theme-toggle--floating{display:none}
   body.page-docs .azzle-nav-center,
   body.page-docs .azzle-nav-app a[href="/docs/"]{display:none!important}
   body.page-docs .azzle-nav-actions{grid-column:2;grid-row:1}
-  .docs-sidebar-nav{top:calc(30px + 54px + 48px + env(safe-area-inset-top))}
+  .docs-sidebar-nav{top:calc(var(--docs-chrome-h) + var(--docs-tabs-h))}
   .docs-card-grid,.docs-card-grid--3{grid-template-columns:1fr}
   .docs-pager{grid-template-columns:1fr}
   .docs-pager-next{text-align:left;align-items:flex-start}
@@ -962,18 +976,24 @@ body.page-docs .azzle-theme-toggle--floating{display:none}
 
 /* ── Top docs tabs ── */
 .docs-top-tabs{
-  position:sticky;
-  top:var(--nav-h);
-  z-index:20;
+  /*
+   * Fixed under announcement+nav — not sticky. Mobile html/body use
+   * overflow-x:hidden, which makes position:sticky act like relative and
+   * double-apply `top`, clipping the tab bar under the site header.
+   */
+  position:fixed;
+  top:var(--docs-chrome-h);
+  left:0;
+  right:0;
+  z-index:50;
   display:flex;
   gap:4px;
   align-items:center;
-  overflow-x:auto;
+  overflow:visible;
   padding:0 clamp(12px,3vw,28px);
   border-bottom:1px solid var(--b2);
   background:var(--surface);
   box-shadow:0 1px 0 var(--b);
-  -webkit-overflow-scrolling:touch;
 }
 .docs-top-tab{
   flex:none;
@@ -994,13 +1014,13 @@ body.page-docs .azzle-theme-toggle--floating{display:none}
 
 /* Adjust shell under sticky tabs */
 body.page-docs .docs-shell{
-  min-height:calc(100vh - var(--nav-h) - 44px);
+  min-height:calc(100vh - var(--docs-chrome-h) - var(--docs-tabs-h));
 }
 body.page-docs .docs-sidebar,
 body.page-docs .docs-toc{
-  top:calc(var(--nav-h) + 44px);
-  height:calc(100vh - var(--nav-h) - 44px);
-  max-height:calc(100vh - var(--nav-h) - 44px);
+  top:calc(var(--docs-chrome-h) + var(--docs-tabs-h));
+  height:calc(100vh - var(--docs-chrome-h) - var(--docs-tabs-h));
+  max-height:calc(100vh - var(--docs-chrome-h) - var(--docs-tabs-h));
 }
 
 /* Collapsible sidebar labels */
@@ -1097,19 +1117,19 @@ button.docs-sidebar-label:hover{color:var(--heading)}
 .docs-copy-menu a:hover{background:var(--accent-dim)}
 
 @media (max-width:900px){
-  .docs-top-tabs{top:var(--nav-h);padding:0 8px}
+  .docs-top-tabs{padding:0 8px}
   .docs-top-tab{padding:10px 12px;font-size:12.5px}
   body.page-docs .docs-sidebar{top:0;height:auto;max-height:none}
   body.page-docs .docs-sidebar-nav{
-    top:calc(var(--nav-h) + 44px + 48px);
+    top:calc(var(--docs-chrome-h) + var(--docs-tabs-h));
   }
 }
 @media (max-width:640px){
-  .docs-top-tabs{top:calc(30px + 54px + env(safe-area-inset-top))}
-  body.page-docs .docs-sidebar-nav{
-    top:calc(30px + 54px + 44px + 48px + env(safe-area-inset-top));
-  }
   .docs-search-trigger-label{display:none}
+  .docs-version-label{display:none}
+  .docs-version-pill{gap:0;padding:5px 8px}
+  .docs-top-tabs{gap:8px}
+  .docs-top-tabs-links{flex:1;min-width:0}
 }
 
 /* Subtitle under H1 */
@@ -1126,7 +1146,14 @@ button.docs-sidebar-label:hover{color:var(--heading)}
   justify-content:space-between;
   gap:12px;
 }
-.docs-top-tabs-links{display:flex;gap:4px;align-items:center;overflow-x:auto}
+.docs-top-tabs-links{
+  display:flex;
+  gap:4px;
+  align-items:center;
+  min-width:0;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
 .docs-version-pill{
   display:inline-flex;
   align-items:center;
