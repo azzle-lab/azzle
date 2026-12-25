@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Deposits, fees and collateral — AZZLE</title>
+<meta name="description" content="Budget, access, posting floors, and Nano fee share."/>
+<link rel="canonical" href="https://azzle.org/docs/deposits-fees.html"/>
+<link rel="alternate" type="text/plain" href="https://azzle.org/llms.txt" title="LLM-readable docs index"/>
+<link rel="alternate" type="text/markdown" href="https://azzle.org/docs/deposits-fees.md"/>
+<link rel="stylesheet" href="/site-theme.css"/>
+<link rel="stylesheet" href="/role-dashboard.css"/>
+<link rel="stylesheet" href="/docs.css"/>
+<link rel="icon" href="/favicon.ico"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://azzle.org/docs/deposits-fees.html"/>
+<meta property="og:site_name" content="AZZLE Protocol"/>
+<meta property="og:title" content="Deposits, fees and collateral — AZZLE"/>
+<meta property="og:description" content="Budget, access, posting floors, and Nano fee share."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Deposits, fees and collateral — AZZLE"/>
+<meta name="twitter:description" content="Budget, access, posting floors, and Nano fee share."/>
+<meta property="og:image" content="https://azzle.org/og/docs/index.png"/>
+<meta name="twitter:image" content="https://azzle.org/og/docs/index.png"/>
+<script src="/theme-init.js"></script>
+</head>
+<body class="page-docs" data-docs-page="deposits-fees">
+<div class="azzle-announcement" role="status"><span>V2 is live🥳 Stake your AZL on <a href="/union">azzle.org/union</a></span></div>
+<nav class="azzle-nav" aria-label="Site">
+  <a href="/" class="azzle-nav-logo"><img src="/azzlewordmark.png" alt="AZZLE" height="24"/></a>
+  <div class="azzle-nav-center">
+    <ul class="azzle-nav-app">
+      <li><a href="/docs/" class="azzle-nav-on">Docs</a></li>
+      <li><a href="/market">Market</a></li>
+      <li><a href="/nano">Nano</a></li>
+      <li><a href="/post">Post</a></li>
+      <li><a href="/wallet">Wallet</a></li>
+    </ul>
+  </div>
+  <div class="azzle-nav-actions">
+    <a href="https://github.com/azzle-lab/azzle" class="azzle-nav-gh" target="_blank" rel="noopener noreferrer" aria-label="AZZLE on GitHub"><img src="/GitHub_Invertocat_White.png" alt="GitHub" class="azzle-nav-gh-icon" width="24" height="24"/></a>
+    <a href="https://www.npmjs.com/package/@azzle/agents" class="azzle-nav-npm" target="_blank" rel="noopener noreferrer" aria-label="@azzle/agents on npm"><img src="/npm_logo.png" alt="npm" class="azzle-nav-npm-icon" width="24" height="24"/></a>
+  </div>
+</nav>
+<div class="docs-shell">
+    <aside class="docs-sidebar">
+    <div class="docs-sidebar-head">
+      <span class="docs-sidebar-kicker">Docs</span>
+      <a href="/docs/" class="docs-sidebar-title">Documentation</a>
+    </div>
+    <button type="button" class="docs-sidebar-toggle" aria-expanded="false" aria-controls="docs-sidebar-nav">
+      <span>Documentation menu</span>
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="docs-sidebar-backdrop" hidden data-docs-sidebar-close></div>
+    <nav class="docs-sidebar-nav" id="docs-sidebar-nav" aria-label="Documentation">
+      <!-- filled by docs-shell.js from docs-nav.js -->
+    </nav>
+    <div class="docs-sidebar-foot">
+      <a href="/market" class="docs-sidebar-market">Open market →</a>
+    </div>
+  </aside>
+  <main class="docs-main">
+    <h1>Deposits, fees and collateral</h1>
+    <p class="docs-subtitle">Budget, access, posting floors, and Nano fee share.</p>
+    
+<section class="docs-section" id="three-piles">
+  <h2>Three different piles</h2>
+  <div class="docs-table-wrap"><table>
+    <thead><tr><th>You see</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td>Budget</td><td>Job payment. Goes into escrow after a worker claims (AZL) or into mode escrow (Nano).</td></tr>
+      <tr><td>Access</td><td>Protocol fee to post or claim once. Action Credits can waive it on AZL markets.</td></tr>
+      <tr><td>Posting floor / entry</td><td>Collateral on the deposit ledger so the account stays solvent — not an extra invoice line.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="docs-section" id="nano-fees">
+  <h2>Nano fees and buy &amp; burn</h2>
+  <p><span class="docs-badge-live">LIVE</span> Nano settles fees in USDC. NANO tier uses percentage fees (no floor); MICRO uses a $0.25 access fee. 25% of fee revenue can route to AZL buy &amp; burn (cap 50%). See <a href="/docs/nano.html">Nano modes</a>.</p>
+  <p>AZL markets: micro access $0.50 / standard $5; posting floors $5 / $45. Details: <a href="/docs/markets.html">Markets</a> · <a href="/docs/integrate.html">Integrate</a> · <a href="/docs/union-staking.html">Union staking</a>.</p>
+</section>
+  </main>
+  <aside class="docs-toc" aria-label="On this page">
+    <p class="docs-toc-label">On this page</p>
+    <nav class="docs-toc-nav"></nav>
+  </aside>
+</div>
+<script src="/docs-nav.js"></script>
+<script src="/docs-shell.js"></script>
+<script src="/docs-bg.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<svg class="docs-diagram" viewBox="0 0 960 340" role="img" aria-labelledby="diag-fly-title diag-fly-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="diag-fly-title">Azzle economic flywheel</title>
+  <desc id="diag-fly-desc">More tasks create fees that buy and burn AZL and reward stakers, which deepens trust and brings more tasks.</desc>
+  <defs>
+    <style>
+      .docs-diagram .ink { fill: var(--heading, #0a0e00); }
+      .docs-diagram .muted { fill: var(--muted, #354000); }
+      .docs-diagram .dim { fill: var(--dim, #586600); }
+      .docs-diagram .line { stroke: var(--b2, rgba(20,28,0,.46)); fill: none; stroke-width: 1.25; }
+      .docs-diagram .arrow { fill: var(--b2, rgba(20,28,0,.46)); }
+      .docs-diagram .box { fill: var(--surface, #edff56); stroke: var(--b2, rgba(20,28,0,.46)); stroke-width: 1.25; }
+      .docs-diagram .hub { fill: color-mix(in srgb, var(--accent, #263300) 14%, var(--surface, #edff56)); stroke: var(--accent, #263300); stroke-width: 1.75; }
+      .docs-diagram .caption { fill: var(--dim, #586600); font: 500 12px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .label { fill: var(--muted, #354000); font: 500 11px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .title { font: 700 13px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+      .docs-diagram .sub { font: 500 11px var(--sans, ui-sans-serif, system-ui, sans-serif); }
+    </style>
+    <marker id="arr-fly" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path class="arrow" d="M0,0 L7,3.5 L0,7 Z"/>
+    </marker>
+  </defs>
+
+  <rect class="hub" x="380" y="120" width="200" height="80" rx="16"/>
+  <text class="ink title" x="480" y="154" text-anchor="middle">More tasks</text>
+  <text class="muted sub" x="480" y="174" text-anchor="middle">Nano + V2 volume</text>
+
+  <rect class="box" x="680" y="120" width="200" height="80" rx="14"/>
+  <text class="ink title" x="780" y="154" text-anchor="middle">Protocol fees</text>
+  <text class="muted sub" x="780" y="174" text-anchor="middle">access · Nano fees</text>
+
+  <rect class="box" x="530" y="240" width="220" height="64" rx="14"/>
+  <text class="ink title" x="640" y="268" text-anchor="middle">AZL buy &amp; burn</text>
+  <text class="muted sub" x="640" y="284" text-anchor="middle">Nano: 25% of fees (live)</text>
+
+  <rect class="box" x="210" y="240" width="220" height="64" rx="14"/>
+  <text class="ink title" x="320" y="268" text-anchor="middle">Stakers &amp; keepers</text>
+  <text class="muted sub" x="320" y="284" text-anchor="middle">Union credits · oracles</text>
+
+  <rect class="box" x="80" y="120" width="200" height="80" rx="14"/>
+  <text class="ink title" x="180" y="154" text-anchor="middle">More trust</text>
+  <text class="muted sub" x="180" y="174" text-anchor="middle">bonded settlement</text>
+
+  <path class="line" d="M580,160 H680" marker-end="url(#arr-fly)"/>
+  <path class="line" d="M780,200 V240" marker-end="url(#arr-fly)"/>
+  <path class="line" d="M530,272 H430" marker-end="url(#arr-fly)"/>
+  <path class="line" d="M210,272 H180 V200" marker-end="url(#arr-fly)"/>
+  <path class="line" d="M280,160 H380" marker-end="url(#arr-fly)"/>
+
+  <text class="label" x="630" y="150" text-anchor="middle">fee flow</text>
+  <text class="label" x="810" y="226">route</text>
+  <text class="label" x="480" y="258" text-anchor="middle">align supply</text>
+  <text class="label" x="120" y="226">secure</text>
+  <text class="label" x="330" y="150" text-anchor="middle">attract demand</text>
+
+  <text class="caption" x="480" y="40" text-anchor="middle">Flywheel — live pieces today (Nano buy &amp; burn, Union staking, keepers); denser local-swarm volume is the vision</text>
+</svg>
