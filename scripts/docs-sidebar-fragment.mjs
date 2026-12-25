@@ -4,11 +4,12 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import vm from "node:vm";
 
 export async function buildDocsSidebarFragment(root) {
   const src = await readFile(join(root, "site", "docs-nav.js"), "utf8");
   const window = {};
-  new Function("window", src)(window);
+  vm.runInNewContext(src, { window }, { filename: "docs-nav.js" });
   const groups = window.AZZLE_DOCS_NAV?.groups || [];
   const parts = [];
   for (const group of groups) {
