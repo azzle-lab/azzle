@@ -1,7 +1,8 @@
 ﻿/**
- * Docs shell: top tabs, collapsible sidebar, search (Cmd-K), breadcrumbs,
- * TOC, prev/next, Mintlify-style Copy page split, code copy, mobile drawer.
- * Requires docs-nav.js first.
+ * Docs shell: top tabs (Docs|Contracts|Community), collapsible sidebar,
+ * search (Cmd-K), group eyebrow (no breadcrumb trail), TOC, prev/next,
+ * Mintlify Copy page (exactly 2 options), code copy, mobile drawer.
+ * No Ask Assistant. Requires docs-nav.js first.
  */
 (function () {
   "use strict";
@@ -9,8 +10,37 @@
   const pageId = document.body.dataset.docsPage || "";
   const flat = window.AZZLE_DOCS_FLAT || [];
   const nav = window.AZZLE_DOCS_NAV;
-  const meta = flat.find((p) => p.id === pageId);
+  const tabKey = "azzle-docs-active-tab";
   const collapseKey = "azzle-docs-collapsed-groups";
+
+  function pagesForHref(href) {
+    return flat.filter((p) => p.href === href && !p.meta);
+  }
+
+  function resolveMeta() {
+    const path = location.pathname.replace(/\/index\.html$/, "/");
+    const byId = flat.filter((p) => p.id === pageId);
+    const byHref = pagesForHref(
+      byId[0]?.href ||
+        (path.endsWith("/") ? path : path.endsWith(".html") ? path : path + ".html")
+    );
+    const candidates = byId.length ? byId : byHref;
+    if (!candidates.length) return null;
+    let preferred = null;
+    try {
+      preferred = sessionStorage.getItem(tabKey);
+    } catch (_) {}
+    if (preferred) {
+      const match =
+        candidates.find((p) => p.tab === preferred) ||
+        byHref.find((p) => p.tab === preferred);
+      if (match) return match;
+    }
+    // Prefer Docs-tab listing when the same page appears in multiple tabs
+    return candidates.find((p) => p.tab === "docs") || candidates[0];
+  }
+
+  const meta = resolveMeta();
 
   function readCollapsed() {
     try {
@@ -40,7 +70,7 @@
     bar.className = "docs-top-tabs";
     bar.setAttribute("role", "navigation");
     bar.setAttribute("aria-label", "Docs sections");
-    const activeTab = meta?.tab || nav.tabs[0].id;
+    const activeTab = meta?.tab || sessionStorage.getItem(tabKey) || nav.tabs[0].id;
     const tabsHtml = nav.tabs
       .map(
         (t) =>
@@ -60,6 +90,13 @@
     }
     bar.innerHTML = `<div class="docs-top-tabs-links">${tabsHtml}</div>${versionHtml}`;
     shell.parentNode.insertBefore(bar, shell);
+    bar.querySelectorAll(".docs-top-tab").forEach((a) => {
+      a.addEventListener("click", () => {
+        try {
+          sessionStorage.setItem(tabKey, a.dataset.tab || "");
+        } catch (_) {}
+      });
+    });
     const select = bar.querySelector("select");
     if (select) {
       select.addEventListener("change", () => {
@@ -70,15 +107,24 @@
     }
   }
 
-  /* ── Sidebar from IA (collapsible) ── */
+  /* ── Sidebar from IA (collapsible); only groups for the active tab ── */
   function renderSidebar() {
     const host = document.getElementById("docs-sidebar-nav");
     if (!host || !nav) return;
     host.innerHTML = "";
     const collapsed = readCollapsed();
-    const activeTab = meta?.tab;
+    let preferredTab = null;
+    try {
+      preferredTab = sessionStorage.getItem(tabKey);
+    } catch (_) {}
+    const activeTab = meta?.tab || preferredTab || "docs";
+    const tabDef = (nav.tabs || []).find((t) => t.id === activeTab);
+    const allowed = tabDef?.groups ? new Set(tabDef.groups) : null;
 
     nav.groups.forEach((group) => {
+      if (allowed && !allowed.has(group.label) && !(group.meta && activeTab === "docs")) return;
+      if (group.tab && group.tab !== activeTab && !group.meta) return;
+
       const wrap = document.createElement("div");
       wrap.className = "docs-sidebar-group";
       wrap.dataset.group = group.label;
@@ -86,7 +132,7 @@
       const hasActive = group.items.some((i) => i.id === pageId);
       const isCollapsed =
         collapsed[group.label] === true ||
-        (collapsed[group.label] == null && activeTab && group.tab && group.tab !== activeTab && !hasActive);
+        (collapsed[group.label] == null && !hasActive && group.meta);
 
       const btn = document.createElement("button");
       btn.type = "button";
@@ -108,10 +154,12 @@
         a.href = item.href;
         a.className = "docs-sidebar-link" + (item.meta || group.meta ? " docs-sidebar-link--meta" : "");
         a.dataset.docsId = item.id;
-        a.textContent = item.title;
-        if (item.id === pageId) {
-          a.classList.add("on");
-          a.setAttribute("aria-current", "page");
+        a.textContent = item.sidebarTitle || item.title;
+        if (item.id === pageId || (meta && item.href === meta.href && !item.meta)) {
+          if (item.id === pageId || a.getAttribute("aria-current") !== "page") {
+            a.classList.add("on");
+            a.setAttribute("aria-current", "page");
+          }
         }
         list.appendChild(a);
       });
@@ -153,13 +201,15 @@
     });
   }
 
-  /* ── Breadcrumbs + Mintlify copy split + TOC + prev/next ── */
+  /* ── Eyebrow + Mintlify copy split + TOC + prev/next ── */
   function pageToMarkdown() {
     const main = document.querySelector("main.docs-main");
     if (!main) return "";
     const clone = main.cloneNode(true);
     clone
-      .querySelectorAll(".docs-page-actions, .docs-pager, .docs-breadcrumbs, .docs-section-label, script, style, .docs-copy-menu")
+      .querySelectorAll(
+        ".docs-page-actions, .docs-pager, .docs-breadcrumbs, .docs-crumb, .docs-eyebrow, .docs-section-label, script, style, .docs-copy-menu, .docs-feedback"
+      )
       .forEach((n) => n.remove());
     let md = "";
     const walk = (node) => {
@@ -191,44 +241,49 @@
     const main = document.querySelector("main.docs-main");
     if (!main) return;
 
-    // Breadcrumbs
-    if (!main.querySelector(".docs-breadcrumbs") && meta) {
-      const old = main.querySelector(".docs-crumb, .docs-section-label");
-      const crumbs = document.createElement("nav");
-      crumbs.className = "docs-breadcrumbs";
-      crumbs.setAttribute("aria-label", "Breadcrumb");
-      crumbs.innerHTML =
-        `<a href="/docs/">Docs</a><span class="docs-crumb-sep">/</span>` +
-        `<a href="${(nav.tabs.find((t) => t.id === meta.tab) || {}).href || "/docs/"}">${meta.section || meta.group || ""}</a>` +
-        `<span class="docs-crumb-sep">/</span><span aria-current="page">${meta.title}</span>`;
-      if (old) old.replaceWith(crumbs);
-      else main.insertBefore(crumbs, main.firstChild);
+    // Eyebrow = sidebar group name (MCP pattern). No breadcrumb trail.
+    const groupLabel = meta?.section || meta?.group || "";
+    if (groupLabel && !main.querySelector(".docs-eyebrow")) {
+      const old = main.querySelector(".docs-crumb, .docs-breadcrumbs, .docs-section-label");
+      const eye = document.createElement("p");
+      eye.className = "docs-eyebrow";
+      eye.textContent = groupLabel;
+      if (old) old.replaceWith(eye);
+      else main.insertBefore(eye, main.firstChild);
+    } else {
+      main.querySelectorAll(".docs-crumb, .docs-breadcrumbs").forEach((n) => n.remove());
     }
 
     const h1 = main.querySelector("h1");
-    if (h1 && meta?.subtitle && !main.querySelector(".docs-subtitle")) {
+    // Subtitle under H1 only when the page already has docs-lead or we want it for tutorials
+    const skipSubtitle = pageId === "overview" || main.querySelector(".docs-lead, .docs-subtitle");
+    if (h1 && meta?.subtitle && !skipSubtitle) {
       const sub = document.createElement("p");
       sub.className = "docs-subtitle";
       sub.textContent = meta.subtitle;
       h1.insertAdjacentElement("afterend", sub);
     }
 
-    const anchor = main.querySelector(".docs-subtitle") || h1;
-    if (h1 && !main.querySelector(".docs-page-actions")) {
+    // H1 row + Copy page split (exactly 2 options: Copy page | View as Markdown)
+    if (h1 && !main.querySelector(".docs-page-header")) {
+      const header = document.createElement("div");
+      header.className = "docs-page-header";
+      h1.parentNode.insertBefore(header, h1);
+      header.appendChild(h1);
+
       const actions = document.createElement("div");
       actions.className = "docs-page-actions";
       actions.innerHTML =
-        `<div class="docs-copy-split">` +
-        `<button type="button" class="docs-copy-main" data-docs-copy-md>Copy page</button>` +
-        `<button type="button" class="docs-copy-caret" aria-expanded="false" aria-haspopup="menu" aria-label="Copy page options">` +
+        `<div class="docs-copy-split" id="page-context-menu">` +
+        `<button type="button" class="docs-copy-main" data-docs-copy-md aria-label="Copy page">Copy page</button>` +
+        `<button type="button" class="docs-copy-caret" aria-expanded="false" aria-haspopup="menu" aria-label="More actions">` +
         `<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>` +
         `</button>` +
         `<div class="docs-copy-menu" role="menu" hidden>` +
         `<button type="button" role="menuitem" data-docs-copy-md><span>Copy page</span><small>Copy page as Markdown for LLMs</small></button>` +
         `<a role="menuitem" class="docs-view-md" href="${markdownHref()}" target="_blank" rel="noopener"><span>View as Markdown <span aria-hidden="true">↗</span></span><small>View this page as plain text</small></a>` +
-        `</div></div>` +
-        `<a class="docs-llms-link" href="/llms.txt">llms.txt</a>`;
-      anchor.insertAdjacentElement("afterend", actions);
+        `</div></div>`;
+      header.appendChild(actions);
 
       const split = actions.querySelector(".docs-copy-split");
       const caret = actions.querySelector(".docs-copy-caret");
@@ -253,28 +308,64 @@
       const toc = document.createElement("aside");
       toc.className = "docs-toc";
       toc.setAttribute("aria-label", "On this page");
-      toc.innerHTML = '<p class="docs-toc-label">On this page</p><nav class="docs-toc-nav"></nav>';
+      toc.innerHTML =
+        '<button type="button" class="docs-toc-label" data-docs-back-top>On this page<span class="visually-hidden"> Back to top</span></button><nav class="docs-toc-nav"></nav>';
       document.querySelector(".docs-shell")?.appendChild(toc);
+      toc.querySelector("[data-docs-back-top]")?.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" })
+      );
     }
 
-    if (!main.querySelector(".docs-pager")) {
-      const readable = flat.filter((p) => !p.meta && !p.href.endsWith(".yaml") && !p.href.endsWith(".txt"));
-      const rIdx = readable.findIndex((p) => p.id === pageId);
+    // Prev/next uses short sidebar titles; walk unique hrefs in the active tab only
+    if (!main.querySelector(".docs-pager") && meta) {
+      const seen = new Set();
+      const readable = flat.filter((p) => {
+        if (p.meta) return false;
+        if (p.tab !== meta.tab) return false;
+        if (!p.href || p.href.startsWith("http") || p.href.endsWith(".yaml") || p.href.endsWith(".txt")) return false;
+        if (seen.has(p.href)) return false;
+        seen.add(p.href);
+        return true;
+      });
+      const rIdx = readable.findIndex((p) => p.href === meta.href || p.id === pageId);
       if (rIdx >= 0) {
         const prev = readable[rIdx - 1];
         const next = readable[rIdx + 1];
+        const labelOf = (p) => p.sidebarTitle || p.title;
         const pager = document.createElement("nav");
         pager.className = "docs-pager";
-        pager.setAttribute("aria-label", "Previous and next");
+        pager.id = "pagination";
+        pager.setAttribute("aria-label", "Pagination");
         pager.innerHTML =
           (prev
-            ? `<a class="docs-pager-link docs-pager-prev" href="${prev.href}"><span class="docs-pager-kicker">Previous</span><span class="docs-pager-title">${prev.title}</span></a>`
+            ? `<a class="docs-pager-link docs-pager-prev" href="${prev.href}" aria-label="Previous: ${labelOf(prev)}"><span class="docs-pager-kicker">←</span><span class="docs-pager-title">${labelOf(prev)}</span></a>`
             : `<span class="docs-pager-link docs-pager-prev is-empty"></span>`) +
           (next
-            ? `<a class="docs-pager-link docs-pager-next" href="${next.href}"><span class="docs-pager-kicker">Next</span><span class="docs-pager-title">${next.title}</span></a>`
+            ? `<a class="docs-pager-link docs-pager-next" href="${next.href}" aria-label="Next: ${labelOf(next)}"><span class="docs-pager-title">${labelOf(next)}</span><span class="docs-pager-kicker">→</span></a>`
             : `<span class="docs-pager-link docs-pager-next is-empty"></span>`);
         main.appendChild(pager);
       }
+    }
+
+    // Feedback row (NICE)
+    if (!main.querySelector(".docs-feedback") && meta && !meta.meta) {
+      const fb = document.createElement("div");
+      fb.className = "docs-feedback";
+      fb.innerHTML =
+        `<p class="docs-feedback-q">Was this page helpful?</p>` +
+        `<div class="docs-feedback-actions">` +
+        `<button type="button" class="docs-feedback-btn" data-fb="yes" aria-label="Yes, helpful">Yes</button>` +
+        `<button type="button" class="docs-feedback-btn" data-fb="no" aria-label="No, not helpful">No</button>` +
+        `</div>`;
+      const pager = main.querySelector(".docs-pager");
+      if (pager) main.insertBefore(fb, pager);
+      else main.appendChild(fb);
+      fb.querySelectorAll("[data-fb]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          fb.querySelectorAll(".docs-feedback-btn").forEach((b) => (b.disabled = true));
+          fb.querySelector(".docs-feedback-q").textContent = "Thanks for the feedback.";
+        });
+      });
     }
   }
 
@@ -369,8 +460,27 @@
       el.classList.add("docs-callout--" + kind);
       const title = document.createElement("p");
       title.className = "docs-callout-title";
-      title.textContent = kind === "warning" ? "Warning" : kind === "tip" ? "Tip" : "Note";
+      title.textContent =
+        kind === "warning" ? "Warning" : kind === "tip" ? "Tip" : kind === "vision" ? "Vision" : kind === "info" ? "Info" : "Note";
       el.insertBefore(title, el.firstChild);
+    });
+  }
+
+  function enhanceCodeTabs() {
+    document.querySelectorAll(".docs-code-tabs").forEach((root) => {
+      if (root.dataset.wired) return;
+      root.dataset.wired = "1";
+      const tabs = [...root.querySelectorAll('[role="tab"]')];
+      const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const id = tab.getAttribute("aria-controls");
+          tabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+          panels.forEach((p) => {
+            p.hidden = p.id !== id;
+          });
+        });
+      });
     });
   }
 
@@ -500,6 +610,7 @@
   renderTopTabs();
   renderSidebar();
   wireMobileNav();
+  enhanceCodeTabs();
   ensureChrome();
   buildToc();
   enhanceCode();
