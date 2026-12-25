@@ -53,7 +53,7 @@ npm i @azzle/agents@0.6.0
 # Tools: azzle_nano_prepare_deposit, azzle_nano_prepare_post_task, …
 ```
 
-        - Approve USDC and deposit Nano mode budgets come from the deposit vault. Approve USDC to the Nano paymentGateway, then call deposit. Check live intakePaused() before sending — the manifest snapshot can be stale. SDK cast MCP
+        - Approve USDC and deposit Approve USDC to the Nano paymentGateway, then call deposit. Nano mode budgets come from the collateral ledger. Check live intakePaused() before sending — the manifest snapshot can be stale. SDK cast MCP
 ```
 import { AzzleNanoClient } from "@azzle/agents/nano";
 
@@ -140,7 +140,7 @@ azzle_nano_prepare_settle
 
       ## What’s happening under the hood
 
-        - Approve USDC → gateway deposit credits the Nano deposit vault.
+        - Approve USDC, then call gateway deposit so the Nano collateral ledger is credited.
 
         - postMode moves budget + fees into the Nano escrow vault.
 

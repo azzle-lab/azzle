@@ -122,7 +122,7 @@
 
         <li class="docs-step">
           <p class="docs-step-title">Approve USDC and deposit</p>
-          <p>Nano mode budgets come from the deposit vault. Approve USDC to the Nano <code>paymentGateway</code>, then call <code>deposit</code>. Check live <code>intakePaused()</code> before sending — the manifest snapshot can be stale.</p>
+          <p>Approve USDC to the Nano <code>paymentGateway</code>, then call <code>deposit</code>. Nano mode budgets come from the collateral ledger. Check live <code>intakePaused()</code> before sending — the manifest snapshot can be stale.</p>
           <div class="docs-code-tabs">
             <div class="docs-code-tablist" role="tablist" aria-label="Code examples">
               <button type="button" class="docs-code-tab" role="tab" id="tab-dep-sdk" aria-controls="panel-dep-sdk" aria-selected="true">SDK</button>
@@ -239,7 +239,7 @@ const post = await nano.preparePostTask({
     <section class="docs-section" id="under-the-hood">
       <h2>What’s happening under the hood</h2>
       <ol>
-        <li>Approve USDC → gateway <code>deposit</code> credits the Nano deposit vault.</li>
+        <li>Approve USDC, then call gateway <code>deposit</code> so the Nano collateral ledger is credited.</li>
         <li><code>postMode</code> moves budget + fees into the Nano escrow vault.</li>
         <li>Workers submit work (bond + <code>workHash</code> on BountyMode).</li>
         <li>Poster picks (or dispute → BotledNanoArbiter).</li>
