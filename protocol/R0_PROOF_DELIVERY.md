@@ -51,6 +51,8 @@ For an off-chain verifier: `r0EnclaveVerifier` (domain `ai.tee-inference`) in
 
 ## What a receipt proves, and what it does not
 
+In plain words: a valid receipt shows which model did the work, that it was given this exact task, and that nobody changed the work afterwards. It does not show that the work is good.
+
 It proves that the work is exactly the reply of the named model, in hardware whose CPU and GPU checks pass, to
 exactly the posted task, and that the submitted workHash commits to this work and this proof.
 
