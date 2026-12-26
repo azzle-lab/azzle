@@ -2,6 +2,8 @@
  * Shared KV for Herd / posting. Prefers Vercel Redis TCP URL
  * (REDIS_URL_ or REDIS_URL), then Upstash / Vercel KV REST.
  */
+import { createClient } from "redis";
+
 function redisUrl() {
   return process.env.REDIS_URL_
     || process.env.REDIS_URL
@@ -35,9 +37,7 @@ async function getTcp() {
   if (tcpClient?.isOpen) return tcpClient;
   const url = redisUrl();
   if (!url) throw new Error("redis_url_missing");
-  const mod = await import("redis").catch(() => null);
-  if (!mod?.createClient) throw new Error("redis_package_missing");
-  tcpClient = mod.createClient({ url });
+  tcpClient = createClient({ url });
   tcpClient.on("error", () => { /* serverless blips */ });
   await tcpClient.connect();
   return tcpClient;
@@ -57,16 +57,12 @@ export async function kvGet(key) {
     return (await getRest()).get(key);
   }
   if (redisUrl()) {
+    const raw = await (await getTcp()).get(key);
+    if (raw == null) return null;
     try {
-      const raw = await (await getTcp()).get(key);
-      if (raw == null) return null;
-      try {
-        return JSON.parse(raw);
-      } catch {
-        return raw;
-      }
+      return JSON.parse(raw);
     } catch {
-      return null;
+      return raw;
     }
   }
   return null;
@@ -78,12 +74,8 @@ export async function kvSet(key, value) {
     return;
   }
   if (redisUrl()) {
-    try {
-      const payload = typeof value === "string" ? value : JSON.stringify(value);
-      await (await getTcp()).set(key, payload);
-    } catch {
-      /* TCP redis is optional when the redis package is not installed */
-    }
+    const payload = typeof value === "string" ? value : JSON.stringify(value);
+    await (await getTcp()).set(key, payload);
   }
 }
 

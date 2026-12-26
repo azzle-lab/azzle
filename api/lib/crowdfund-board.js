@@ -283,19 +283,14 @@ export function contributeCampaign(state, input) {
   return viewOf(campaign);
 }
 
-function useKv() {
-  return Boolean(
-    (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN)
-    || (process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN)
-    || process.env.REDIS_URL
-    || process.env.REDIS_URL_,
-  );
+async function kvStore() {
+  return import("./kv.js");
 }
 
 async function readState() {
-  if (useKv()) {
-    const { kvGet } = await import("./kv.js");
-    const stored = await kvGet(KV_KEY);
+  const kv = await kvStore();
+  if (kv.useKv()) {
+    const stored = await kv.kvGet(KV_KEY);
     if (stored && Array.isArray(stored.campaigns)) return stored;
     return { campaigns: [] };
   }
@@ -314,9 +309,9 @@ async function readState() {
 
 async function writeState(state) {
   memory = state;
-  if (useKv()) {
-    const { kvSet } = await import("./kv.js");
-    await kvSet(KV_KEY, state);
+  const kv = await kvStore();
+  if (kv.useKv()) {
+    await kv.kvSet(KV_KEY, state);
     return;
   }
   await mkdir(dirname(storePath), { recursive: true });
